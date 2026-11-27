@@ -38,3 +38,9 @@ No celular, o cabeçalho deve permanecer no início do documento, sem acompanhar
 **Why:** O usuário pediu “fixo, não deve seguir a tela”; foi interpretado como parado no topo da página, não preso à janela durante a rolagem.
 
 **How to apply:** Não reintroduzir cabeçalho sticky/fixed no mobile. Preservar a legibilidade da faixa de Natal sem cortar o texto em telas pequenas.
+
+O dourado no topo deve ficar na barra superior ao cabeçalho apenas no mobile; o cabeçalho deve manter o fundo escuro.
+
+**Why:** O usuário corrigiu a aplicação anterior de dourado no cabeçalho e especificou que queria essa cor na barra superior do celular.
+
+**How to apply:** Preservar o logotipo branco no cabeçalho escuro; não propagar o fundo dourado da barra mobile para o menu nem para a barra desktop.

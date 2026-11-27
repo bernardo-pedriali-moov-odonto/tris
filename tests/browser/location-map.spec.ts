@@ -106,7 +106,7 @@ test("abas e fachada funcionam com as duas incorporações vazias", async ({ pag
 test("trocar as abas carrega o iframe local correto e mantém os links externos", async ({ page, isMobile }) => {
   await page.goto("/?embeds=both");
   await expect(page.getByRole("tab", { name: views[0].tab, exact: true })).toHaveAttribute("aria-selected", "true");
-  if (isMobile) await expectProtected(page, views[0]);
+  await expect(page.getByTitle(views[0].title, { exact: true })).toHaveCSS("pointer-events", "auto");
   for (const view of [views[0], views[1], views[0]]) {
     await page.getByRole("tab", { name: view.tab, exact: true }).click();
     await expect(page.getByRole("tab", { name: view.tab, exact: true })).toHaveAttribute("aria-selected", "true");
@@ -119,7 +119,7 @@ test("trocar as abas carrega o iframe local correto e mantém os links externos"
   }
 });
 
-for (const view of views) {
+for (const view of views.filter((view) => view.key === "map")) {
   test(`${view.tab}: toque ativa, permite interagir e encerra a navegação`, async ({ page, isMobile }) => {
     test.skip(!isMobile, "O bloqueio por toque é validado no projeto mobile.");
     await page.goto("/?embeds=both");
@@ -145,11 +145,20 @@ for (const view of views) {
   });
 }
 
-test("trocar de aba reativa a proteção em ambas as direções", async ({ page, isMobile }) => {
+test("Street View aceita toque direto e o mapa mantém sua proteção ao trocar abas", async ({ page, isMobile }) => {
   test.skip(!isMobile, "O bloqueio por toque é validado no projeto mobile.");
   await page.goto("/?embeds=both");
-  for (const view of [views[0], views[1], views[0]]) {
+  for (const view of [views[0], views[1], views[0], views[1]]) {
     await page.getByRole("tab", { name: view.tab, exact: true }).tap();
+    if (view.key === "street") {
+      await expect(page.getByRole("button", { name: /Toque para navegar|Encerrar/ })).toHaveCount(0);
+      await expect(page.getByTitle(view.title, { exact: true })).toHaveCSS("pointer-events", "auto");
+      await expect(page.getByTitle(view.title, { exact: true })).toHaveAttribute("tabindex", "0");
+      const inside = page.frameLocator("iframe").getByRole("button");
+      await inside.tap();
+      await expect(inside).toHaveText("Interações: 1");
+      continue;
+    }
     await expectProtected(page, view);
     await swipeOverMap(page);
     await page.getByRole("button", { name: view.activate, exact: true }).tap();
@@ -163,7 +172,7 @@ for (const configured of views) {
     await page.goto(`/?embeds=${configured.key}`);
     await page.getByRole("tab", { name: configured.tab, exact: true }).click();
     await expect(page.getByTitle(configured.title, { exact: true })).toBeVisible();
-    if (isMobile) {
+    if (isMobile && configured.key === "map") {
       await page.getByRole("button", { name: configured.activate, exact: true }).tap();
     }
     const empty = views.find((view) => view.key !== configured.key)!;
@@ -172,7 +181,11 @@ for (const configured of views) {
     await expect(page.getByRole("tabpanel")).toContainText(empty.fallback);
     await expectLink(page, empty);
     await page.getByRole("tab", { name: configured.tab, exact: true }).click();
-    if (isMobile) await expectProtected(page, configured);
+    if (isMobile && configured.key === "map") await expectProtected(page, configured);
+    if (configured.key === "street") {
+      await expect(page.getByTitle(configured.title, { exact: true })).toHaveCSS("pointer-events", "auto");
+      await expect(page.getByRole("button", { name: configured.activate, exact: true })).toHaveCount(0);
+    }
     await expectLink(page, configured);
   });
 }

@@ -20,7 +20,9 @@ export function LocationMap() {
   }, []);
 
   const frameUrl = tab === "street" ? siteConfig.streetViewEmbedUrl : siteConfig.mapsEmbedUrl;
-  const blocked = touchDevice && !interactive;
+  // Street View is immediately interactive, including touch devices.
+  // Keep the optional traditional map's scroll protection separate.
+  const blocked = tab === "map" && touchDevice && !interactive;
   const mapsLink = siteConfig.googleMapsLink;
   const tabs = [
     { value: "street" as const, label: "Street View 360°" },
@@ -74,13 +76,13 @@ export function LocationMap() {
               <div className="absolute inset-0 flex items-center justify-center bg-[#16120f]/55 p-6 text-center backdrop-blur-[2px]">
                 <button type="button" onClick={() => setInteractive(true)} className="flex max-w-xs flex-col items-center gap-4 rounded-2xl border border-[#e6c38a]/50 bg-[#221b16]/95 px-6 py-5 text-center text-sm leading-relaxed text-[#f7f2ea]">
                   <Rotate3D size={27} strokeWidth={1.5} className="text-[#e6c38a]" />
-                  {tab === "street" ? "Toque para navegar no Street View 360°" : "Toque para navegar no mapa"}
+                  Toque para navegar no mapa
                 </button>
               </div>
             )}
-            {touchDevice && interactive && (
+            {tab === "map" && touchDevice && interactive && (
                 <button type="button" onClick={() => setInteractive(false)} className="absolute right-3 top-3 inline-flex min-h-11 items-center gap-2 rounded-full border border-[#e6c38a]/50 bg-[#16120f]/95 px-4 py-2 text-xs text-[#f7f2ea]">
-                <X size={14} /> {tab === "street" ? "Encerrar 360°" : "Encerrar navegação"}
+                <X size={14} /> Encerrar navegação
               </button>
             )}
           </>

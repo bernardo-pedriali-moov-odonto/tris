@@ -49,8 +49,7 @@ O link enviado foi configurado em `googleMapsLink`: <https://maps.app.goo.gl/kG6
 
 O Street View já está incorporado e permite movimentar a visão dentro da página.
 O endereço oficial foi copiado do compartilhamento do panorama da clínica no
-Google Maps, sem necessidade de chave de API. Em desktop, a navegação é direta;
-em celular, toque primeiro no botão de ativação.
+Google Maps, sem necessidade de chave de API. A navegação é direta no desktop e no celular, sem botão de ativação.
 
 Para substituir o panorama futuramente:
 
@@ -64,7 +63,7 @@ contém o panorama oficial; `mapsEmbedUrl` continua vazio. A aba Mapa / Rotas
 mantém a foto real da fachada e o botão de rotas enquanto não houver endereço de
 incorporação do mapa tradicional.
 
-Em celular/touch, o iframe começa bloqueado para não prender a rolagem. “Toque para navegar no Street View 360°” ativa a navegação; “Encerrar 360°” devolve a rolagem da página. Ao trocar de aba, a proteção é reativada. O mapa tradicional recebe a mesma proteção.
+O Street View aceita gestos diretamente no celular, sem barreira de ativação. Somente o mapa tradicional, caso configurado, mantém a proteção por toque para não prender a rolagem; ao voltar para essa aba, a proteção é reativada.
 
 ## Relatos — todos aguardando envio e autorização
 

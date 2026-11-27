@@ -61,9 +61,10 @@ test("updated header, treatment cards and minimal footer remain responsive", asy
   await expect(footer.getByText("Explore", { exact: true })).toHaveCount(0);
   await expect(footer.getByText("Acompanhe", { exact: true })).toHaveCount(0);
   await expect(footer.getByRole("link", { name: "Protocolos", exact: true })).toHaveCount(0);
-  await expect(nav).toHaveCSS("background-color", "rgb(197, 154, 91)");
+  await expect(nav).toHaveCSS("background-color", "rgb(22, 18, 15)");
   if (isMobile) {
     await expect(page.locator(".campaign-topbar")).toContainText("Condição especial de Natal");
+    await expect(page.locator(".campaign-topbar")).toHaveCSS("background-color", "rgb(197, 154, 91)");
     await expect(hero.locator("h1")).toHaveCSS("text-align", "center");
     await page.getByRole("button", { name: "Abrir menu", exact: true }).click();
     await expect(nav.getByRole("link", { name: /^Início/ })).toBeVisible();
@@ -79,8 +80,25 @@ test("updated header, treatment cards and minimal footer remain responsive", asy
       await expect(button).toHaveCSS("text-align", "center");
       expect(await button.evaluate((element) => parseFloat(getComputedStyle(element).fontSize))).toBeGreaterThanOrEqual(12);
     }
+    const galleryPhotos = page.locator("#experience .light-border-frame");
+    await galleryPhotos.first().scrollIntoViewIfNeeded();
+    const first = await galleryPhotos.nth(0).boundingBox();
+    const second = await galleryPhotos.nth(1).boundingBox();
+    expect(first).not.toBeNull();
+    expect(second).not.toBeNull();
+    expect(Math.abs(first!.y - second!.y)).toBeLessThan(2);
+    expect(first!.width).toBeLessThan(160);
+    expect(first!.height).toBeLessThan(300);
   } else {
+    await expect(page.locator(".campaign-topbar")).toHaveCSS("background-color", "rgb(34, 27, 22)");
     await expect(nav.getByRole("link", { name: "Início", exact: true })).toBeVisible();
+  }
+  const contact = page.locator("#contact");
+  await expect(contact.getByRole("link", { name: "(44) 98846-8852", exact: true })).toHaveCSS("font-size", "16px");
+  for (const label of ["Endereço", "Horários"]) {
+    const value = contact.getByText(label, { exact: true }).locator("..").locator("p").last();
+    await expect(value).toHaveCSS("font-size", "16px");
+    await expect(value).toHaveCSS("margin-top", "8px");
   }
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
 });
@@ -219,9 +237,9 @@ test("one continuous beam reaches the footer after FAQ changes and viewport resi
   await expect.poll(async () => (await dimensions()).endGap).toBeLessThan(2);
 });
 
-test("official Street View is embedded in the real landing page with touch protection", async ({ page, isMobile }) => {
+test("official Street View is immediately interactive in the real landing page", async ({ page }) => {
   // External requests are blocked in this suite; assert production wiring and
-  // interaction gating here, while the Google panorama is checked separately.
+  // immediate interaction here, while the Google panorama is checked separately.
   const panorama = page.getByTitle("Street View 360° da clínica TRIS", { exact: true });
   await expect(panorama).toHaveCount(1);
   const source = new URL((await panorama.getAttribute("src"))!);
@@ -229,13 +247,7 @@ test("official Street View is embedded in the real landing page with touch prote
   expect(source.pathname).toBe("/maps/embed");
   expect(source.searchParams.get("pb")).toContain("!1sCAoSHENJQUJJaEFRYWNjX2xGRTVVMU05U3ktSzdCc1A.");
   await panorama.scrollIntoViewIfNeeded();
-  if (isMobile) {
-    await expect(panorama).toHaveCSS("pointer-events", "none");
-    await page.getByRole("button", { name: "Toque para navegar no Street View 360°", exact: true }).click();
-    await expect(panorama).toHaveCSS("pointer-events", "auto");
-    await page.getByRole("button", { name: "Encerrar 360°", exact: true }).click();
-    await expect(panorama).toHaveCSS("pointer-events", "none");
-  } else {
-    await expect(panorama).toHaveCSS("pointer-events", "auto");
-  }
+  await expect(panorama).toHaveCSS("pointer-events", "auto");
+  await expect(panorama).toHaveAttribute("tabindex", "0");
+  await expect(page.getByRole("button", { name: /Toque para navegar no Street View|Encerrar 360°/ })).toHaveCount(0);
 });

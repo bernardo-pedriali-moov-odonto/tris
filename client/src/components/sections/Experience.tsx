@@ -19,15 +19,15 @@ export function Experience() {
           <div><span className="editorial-label">{siteConfig.copy.experienceEyebrow}</span><h2 className="section-title mt-5">{siteConfig.copy.experienceTitle} <em className="text-[#a77b4b]">{siteConfig.copy.experienceEmphasis}</em></h2></div>
           <div className="flex items-end justify-center gap-6 md:justify-between"><p className="max-w-md text-sm leading-[1.9] text-[#6a5b4e]">{siteConfig.copy.experienceIntro}</p><span className="hidden font-mono text-[9px] text-[#a77b4b] md:block">01 — 05</span></div>
         </FadeIn>
-        <div className="mt-12 grid items-start gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+        <div className="mt-10 grid grid-cols-2 items-start gap-3 sm:mt-12 sm:gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {siteConfig.clinicGallery.map((item, index) => <FadeIn key={item.src} delay={index * .06}>
             <button type="button" onClick={() => openImage(item)} aria-label={`Ampliar: ${item.title}`} className="group block w-full bg-[#f3ece2] text-center transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c59a5b] md:text-left">
-              <LightBorderFrame className="aspect-[9/16] w-full" innerClassName="bg-[#f3ece2]">
+              <LightBorderFrame className="aspect-[4/5] w-full sm:aspect-[9/16]" innerClassName="bg-[#f3ece2]">
                 <SmartImage src={item.src} label={item.title} alt={`${item.title}. ${item.caption}`} fit="contain" tone="light" className="absolute inset-0" />
               </LightBorderFrame>
-              <span className="block px-4 py-5">
-                <span className="flex items-start justify-center gap-2 md:justify-between"><span className="display-serif text-xl leading-tight">{item.title}</span><ArrowUpRight size={15} strokeWidth={1.4} className="mt-1 hidden shrink-0 text-[#8a6844] md:block" /></span>
-                <span className="mt-3 block text-xs leading-relaxed text-[#6a5b4e]">{item.caption}</span>
+              <span className="block px-2.5 py-3 sm:px-4 sm:py-5">
+                <span className="flex items-start justify-center gap-2 md:justify-between"><span className="display-serif text-base leading-tight sm:text-xl">{item.title}</span><ArrowUpRight size={15} strokeWidth={1.4} className="mt-1 hidden shrink-0 text-[#8a6844] md:block" /></span>
+                <span className="mt-2 block text-[11px] leading-relaxed text-[#6a5b4e] sm:mt-3 sm:text-xs">{item.caption}</span>
               </span>
             </button>
           </FadeIn>)}
