@@ -41,7 +41,7 @@ export function BeforeAfter() {
   const whatsappHref = getWhatsAppHref("beforeAfter", "Quero avaliar o que é indicado para o meu rosto");
   return (
     <section id="results" className="relative overflow-hidden bg-[#f3ece2] px-5 py-24 text-[#3b2d23] md:px-10 md:py-32">
-      <BrandLightArc tone="light" direction="left-to-right" className="left-[-29%] top-[-10%] h-[120%] w-[82%] opacity-70" />
+      <BrandLightArc tone="light" direction="left-to-right" className="left-[-29%] top-[-10%] h-[120%] w-[82%] opacity-100" />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(197,154,91,.1),transparent_55%)]" />
       <div className="relative z-10 mx-auto max-w-[1280px]">
         <FadeIn className="flex flex-col justify-between gap-8 md:flex-row md:items-end">

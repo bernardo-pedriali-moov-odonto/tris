@@ -18,17 +18,17 @@ export function BrandLightArc({ className = "", tone = "dark", direction = "righ
         <defs>
           <linearGradient id={`${id}-line`} x1="90" y1="90" x2="640" y2="840" gradientUnits="userSpaceOnUse">
             <stop offset="0" stopColor="#C59A5B" stopOpacity="0" />
-            <stop offset=".36" stopColor="#C59A5B" stopOpacity={light ? ".35" : ".75"} />
-            <stop offset=".57" stopColor="#FFF3D6" stopOpacity={light ? ".7" : "1"} />
-            <stop offset=".76" stopColor="#E6C38A" stopOpacity={light ? ".4" : ".8"} />
+            <stop offset=".36" stopColor="#C59A5B" stopOpacity={light ? ".65" : ".75"} />
+            <stop offset=".57" stopColor="#FFF3D6" stopOpacity="1" />
+            <stop offset=".76" stopColor="#E6C38A" stopOpacity={light ? ".75" : ".8"} />
             <stop offset="1" stopColor="#E6C38A" stopOpacity="0" />
           </linearGradient>
           <filter id={`${id}-blur`} x="-300%" y="-300%" width="700%" height="700%">
             <feGaussianBlur stdDeviation="3" />
           </filter>
         </defs>
-        <path className="arc-glow brand-arc-halo" d={ARC_PATH} stroke="#C59A5B" strokeWidth="7" />
-        <path d={ARC_PATH} stroke={`url(#${id}-line)`} strokeWidth="1.8" />
+        <path className="arc-glow brand-arc-halo" d={ARC_PATH} stroke="#C59A5B" strokeWidth={light ? "10" : "7"} />
+        <path d={ARC_PATH} stroke={`url(#${id}-line)`} strokeWidth={light ? "2.2" : "1.8"} />
         <path d="M812 102C624 129 496 214 445 340C382 495 448 619 383 754C338 849 238 888 100 906" stroke={`url(#${id}-line)`} strokeWidth="1" opacity=".34" />
         <circle className="arc-glint" cx="0" cy="0" r="5" fill="#FFF3D6" filter={`url(#${id}-blur)`} style={{ offsetPath: `path("${ARC_PATH}")` }} />
       </svg>
