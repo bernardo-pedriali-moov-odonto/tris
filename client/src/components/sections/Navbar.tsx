@@ -25,8 +25,8 @@ export function Navbar() {
       </div>
       <nav className={`fixed left-0 right-0 z-50 border-b transition-all duration-300 ${scrolled ? "top-0 border-[#e6c38a]/15 bg-[#16120f]/95 shadow-[0_10px_30px_rgba(22,18,15,.2)] backdrop-blur-lg" : "top-8 border-transparent bg-[#16120f]/55 backdrop-blur-sm"}`} aria-label="Navegação principal">
         <div className="mx-auto flex h-[76px] max-w-[1440px] items-center justify-between px-5 md:px-10">
-          <a href="#hero" className="relative flex h-[56px] w-[128px] items-center overflow-hidden" aria-label={`${siteConfig.clinicName}, início`}>
-            <img src="/brand/logo-escura.jpg" alt="TRIS Odontologia e Harmonização" className="absolute left-[5px] top-[-80px] h-[208px] w-[117px] max-h-none object-contain" />
+          <a href="#hero" className="flex h-[56px] w-[128px] items-center justify-start" aria-label={`${siteConfig.clinicName}, início`}>
+            <img src="/brand/logo-transparente-branca.png" alt="TRIS Odontologia e Harmonização" className="h-full w-auto object-contain" />
           </a>
           <div className="hidden items-center gap-6 xl:flex">
             {siteConfig.navigation.map((item) => <a key={item.href} href={item.href} className="shine-link text-[10px] uppercase tracking-[.13em] text-[#f7f2ea]/75 transition hover:text-[#e6c38a]">{item.label}</a>)}

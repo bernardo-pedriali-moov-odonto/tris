@@ -10,6 +10,8 @@ Imagens são carregadas automaticamente na próxima visita/recarregamento. Não 
 | --- | --- | --- |
 | `brand/logo-escura.jpg` | Recebido — logo original escuro, sem distorção | Original 9:16 |
 | `brand/logo-clara.jpg` | Recebido — logo claro, favicon e imagem social | 1:1 |
+| `brand/logo-transparente-branca.png` | Recebido — aplicado no cabeçalho e rodapé escuros | Original preservada, com margens transparentes removidas |
+| `brand/logo-transparente-preta.png` | Recebido — disponível para fundos claros | Original preservada, com margens transparentes removidas |
 | `images/dr-gabriel-lalla.jpg` | Recebido — seção do profissional | Enquadramento 3:4 |
 | `images/destaque-editorial-tris.jpg` | Recebido — opcional, ativar `showAdditionalSpotlight` | 3:4 |
 | `images/hero-harmonizacao.jpg` | Aguardando — retrato principal e fundo mobile | 4:5 ou 3:4 |
