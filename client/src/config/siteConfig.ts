@@ -126,11 +126,11 @@ export const siteConfig = {
     }
   ],
   clinicGallery: [
-    { title: "Arquitetura pensada para acolher desde a chegada", caption: "A experiência começa na chegada", src: "/images/clinica-fachada.jpg", imageClassName: "object-center" },
-    { title: "Ambiente Amplo e Design em Arcos", caption: "Privacidade, divisórias contemporâneas e iluminação acolhedora", src: "/images/clinica-sala-arcos.jpg", imageClassName: "object-center" },
-    { title: "Vista para o Jardim de Inverno", caption: "Luz natural e contato visual com o verde durante o atendimento", src: "/images/clinica-jardim-inverno.jpg", imageClassName: "object-center" },
-    { title: "Cadeira de Massagem e TV no Teto", caption: "Conforto para relaxar durante o atendimento", src: "/images/clinica-sala-harmonizacao.jpg", imageClassName: "object-right-top scale-[1.06]" },
-    { title: "Menu Exclusivo e Detalhes de Acolhimento", caption: "Cuidado em cada detalhe", src: "/images/clinica-detalhe-acolhimento.jpg", imageClassName: "object-top" }
+    { title: "Arquitetura pensada para acolher desde a chegada", caption: "A experiência começa na chegada", src: "/images/clinica-fachada.jpg" },
+    { title: "Ambiente Amplo e Design em Arcos", caption: "Privacidade, divisórias contemporâneas e iluminação acolhedora", src: "/images/clinica-sala-arcos.jpg" },
+    { title: "Vista para o Jardim de Inverno", caption: "Luz natural e contato visual com o verde durante o atendimento", src: "/images/clinica-jardim-inverno.jpg" },
+    { title: "Cadeira de Massagem e TV no Teto", caption: "Conforto para relaxar durante o atendimento", src: "/images/clinica-sala-harmonizacao.jpg" },
+    { title: "Menu Exclusivo e Detalhes de Acolhimento", caption: "Cuidado em cada detalhe", src: "/images/clinica-detalhe-acolhimento.jpg" }
   ],
   featuredBeforeAfter: {
     frontBefore: "/images/antes-depois-frontal-antes.jpg",

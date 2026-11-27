@@ -23,11 +23,11 @@ Imagens são carregadas automaticamente na próxima visita/recarregamento. Não 
 | `clinica-fachada.jpg` | Destaque largo da galeria e fallback da localização |
 | `clinica-sala-arcos.jpg` | Ambiente amplo com divisórias em arcos |
 | `clinica-jardim-inverno.jpg` | Sala com vista para o jardim de inverno |
-| `clinica-sala-harmonizacao.jpg` | Cadeira e TV: `object-right-top scale-[1.06]` |
-| `clinica-detalhe-acolhimento.jpg` | Luminária, painel e jardim: `object-top` |
+| `clinica-sala-harmonizacao.jpg` | Cadeira e TV, fotografia inteira sem recorte |
+| `clinica-detalhe-acolhimento.jpg` | Luminária, painel e jardim, fotografia inteira sem recorte |
 | `dr-gabriel-atendimento.jpg` | Manifesto, enquadramento 4:5 com posição central |
 
-As cinco fotos da clínica vieram em WebP e foram convertidas para os nomes JPEG solicitados. Todas podem ser ampliadas, mostrando a foto inteira sem o recorte do card.
+As cinco fotos da clínica vieram em WebP e foram convertidas para os nomes JPEG solicitados. A galeria apresenta todas por inteiro com `object-contain`, sem zoom e com as legendas abaixo das imagens. Todas também podem ser ampliadas.
 
 ## Antes e depois — único caso real recebido
 
