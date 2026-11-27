@@ -1,38 +1,52 @@
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
-import brandLogo from "@assets/729648989_17979701607046022_4830402795257935377_n_-_Editado-re_1788614102834.png";
-import brandMark from "@assets/Code_Generated_Image_1788616777320.png";
+import { Menu, X, ArrowUpRight } from "lucide-react";
+import { siteConfig, getWhatsAppHref } from "@/config/siteConfig";
 
-const whatsapp = "https://wa.me/5585999378716?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Hadiant%20Clinic%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o.";
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const links = [["A clínica", "#about"], ["Tratamentos", "#treatments"], ["Equipe", "#specialist"], ["Contato", "#contact"]];
-
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 8);
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  return <nav className={`sticky left-0 right-0 top-0 z-50 px-5 py-4 transition-[background-color,box-shadow,border-color] duration-500 ease-out md:px-10 ${
-    scrolled
-      ? "border-b border-[#3f3730]/10 bg-[#EFEEEB]/90 shadow-[0_8px_30px_rgba(63,55,48,0.08)] backdrop-blur-md"
-      : "border-b border-transparent bg-[#EFEEEB]"
-  }`}>
-    <div className="mx-auto flex max-w-7xl items-center justify-between">
-      <a href="#hero" aria-label="Hadiant Clinic, início">
-        <img src={brandMark} alt="Hadiant Clinic" className="h-10 w-10 object-contain md:hidden" />
-        <img src={brandLogo} alt="Hadiant Clinic" className="hidden h-16 w-auto object-contain md:block" />
-      </a>
-      <div className="hidden items-center gap-8 md:flex">{links.map(([name, href]) => <a key={name} href={href} className="shine-link text-xs uppercase tracking-[0.13em] text-[#3f3730]/75 hover:text-[#9a6e3e]">{name}</a>)}</div>
-      <a href={whatsapp} target="_blank" rel="noreferrer" className="hidden rounded-full bg-[#3f3730] px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.15em] text-[#EFDCB5] transition hover:bg-[#9a6e3e] md:block">Agendar avaliação</a>
-      <button className="text-[#3f3730] md:hidden" onClick={() => setOpen(!open)} aria-label={open ? "Fechar menu" : "Abrir menu"}>{open ? <X /> : <Menu />}</button>
-    </div>
-    <div className={`${open ? "max-h-96 py-4 opacity-100" : "max-h-0 opacity-0"} overflow-hidden transition-all md:hidden`}>
-      {links.map(([name, href]) => <a key={name} href={href} onClick={() => setOpen(false)} className="block border-t border-[#3f3730]/10 py-4 text-sm text-[#3f3730]">{name}</a>)}
-      <a href={whatsapp} target="_blank" rel="noreferrer" className="mt-2 block rounded-full bg-[#3f3730] px-5 py-3 text-center text-xs uppercase tracking-[0.12em] text-[#EFDCB5]">Agendar avaliação</a>
-    </div>
-  </nav>;
+  useEffect(() => {
+    if (!open) return;
+    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape") setOpen(false); };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [open]);
+  const cta = getWhatsAppHref("hero");
+  return (
+    <>
+      <div className="campaign-topbar relative z-[60] flex min-h-8 items-center justify-center border-b border-[#e6c38a]/15 bg-[#221b16] px-4 text-center text-[9px] uppercase tracking-[.16em] text-[#e6c38a] sm:text-[10px]">
+        {siteConfig.campaignLabel} <span className="mx-2 opacity-45">/</span> Condições especiais em harmonização até {siteConfig.campaignDeadline}
+      </div>
+      <nav className={`fixed left-0 right-0 z-50 border-b transition-all duration-300 ${scrolled ? "top-0 border-[#e6c38a]/15 bg-[#16120f]/95 shadow-[0_10px_30px_rgba(22,18,15,.2)] backdrop-blur-lg" : "top-8 border-transparent bg-[#16120f]/55 backdrop-blur-sm"}`} aria-label="Navegação principal">
+        <div className="mx-auto flex h-[76px] max-w-[1440px] items-center justify-between px-5 md:px-10">
+          <a href="#hero" className="relative flex h-[56px] w-[128px] items-center overflow-hidden" aria-label={`${siteConfig.clinicName}, início`}>
+            <img src="/brand/logo-escura.jpg" alt="TRIS Odontologia e Harmonização" className="absolute left-[5px] top-[-80px] h-[208px] w-[117px] max-h-none object-contain" />
+          </a>
+          <div className="hidden items-center gap-6 xl:flex">
+            {siteConfig.navigation.map((item) => <a key={item.href} href={item.href} className="shine-link text-[10px] uppercase tracking-[.13em] text-[#f7f2ea]/75 transition hover:text-[#e6c38a]">{item.label}</a>)}
+          </div>
+          <a href={cta} className="hidden items-center gap-2 border border-[#e6c38a]/65 px-5 py-3 text-[9px] font-semibold uppercase tracking-[.16em] text-[#e6c38a] transition hover:bg-[#c59a5b] hover:text-[#16120f] sm:flex">
+            Agendar avaliação <ArrowUpRight size={14} strokeWidth={1.5} />
+          </a>
+          <button type="button" className="flex h-11 w-11 items-center justify-center border border-[#e6c38a]/25 text-[#f7f2ea] xl:hidden" onClick={() => setOpen((value) => !value)} aria-expanded={open} aria-label={open ? "Fechar menu" : "Abrir menu"}>
+            {open ? <X size={19} strokeWidth={1.5} /> : <Menu size={19} strokeWidth={1.5} />}
+          </button>
+        </div>
+        <div hidden={!open} className={`overflow-hidden border-t border-[#e6c38a]/10 bg-[#16120f] transition-[max-height,opacity] duration-300 xl:hidden ${open ? "max-h-[540px] opacity-100" : "max-h-0 opacity-0"}`}>
+          <div className="space-y-0 px-5 pb-5">
+            {siteConfig.navigation.map((item, index) => <a key={item.href} href={item.href} onClick={() => setOpen(false)} className="flex items-center justify-between border-b border-[#e6c38a]/10 py-4 text-sm text-[#f7f2ea]/85">
+              <span className="display-serif text-xl">{item.label}</span><span className="font-mono text-[9px] text-[#c59a5b]">0{index + 1}</span>
+            </a>)}
+            <a href={cta} onClick={() => setOpen(false)} className="mt-5 block bg-[#c59a5b] px-5 py-4 text-center text-[10px] font-semibold uppercase tracking-[.15em] text-[#16120f]">Agendar avaliação</a>
+          </div>
+        </div>
+      </nav>
+    </>
+  );
 }

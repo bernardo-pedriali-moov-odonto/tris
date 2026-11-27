@@ -1,10 +1,29 @@
+import * as Accordion from "@radix-ui/react-accordion";
+import { ChevronDown } from "lucide-react";
 import { FadeIn } from "@/components/FadeIn";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-const faqs = [
-  ["Como funciona a avaliação?", "Desde a sua chegada, pensamos na experiência: você pode aproveitar um café ou cappuccino e escolher sua música preferida. Durante a avaliação, usamos uma câmera intraoral para que você acompanhe as imagens e veja de perto o que estamos avaliando. Também utilizamos um programa de simulação para visualizar como seu sorriso poderá ficar ao final do tratamento. Essa simulação é uma referência para o planejamento; as possibilidades são conversadas com você e dependem das características de cada caso."],
-  ["A Hadiant atende quais tratamentos?", "Oferecemos avaliação, prevenção, estética, reabilitação, implantes, próteses, endodontia, periodontia, ortodontia, alinhadores transparentes, odontopediatria, cirurgia oral, placas para bruxismo e harmonização orofacial."],
-  ["Como vocês trabalham com naturalidade?", "Naturalidade é um critério desde o planejamento: respeitamos proporções, função, individualidade e o que faz sentido para o seu sorriso — sem promessas prontas."],
-  ["Como funciona o investimento e o pagamento?", "Depois da avaliação, apresentamos as possibilidades com transparência. As condições de pagamento são conversadas individualmente com a equipe, sem publicar valores que não considerem a complexidade de cada caso."],
-  ["A tecnologia substitui o cuidado humano?", "Não. Ela ajuda a visualizar, planejar e comunicar melhor. As decisões continuam sendo construídas com escuta, responsabilidade e acompanhamento próximo."],
-];
-export function FAQ() { return <section id="faq" className="bg-[#EFEEEB] py-24 md:py-32"><div className="mx-auto max-w-4xl px-5 md:px-10"><FadeIn><span className="editorial-label">PARA COMEÇAR COM CLAREZA</span><h2 className="section-title mt-5 mb-12">Perguntas honestas, respostas cuidadosas.</h2><Accordion type="single" collapsible>{faqs.map(([q, a], i) => <AccordionItem key={q} value={`faq-${i}`} className="border-[#3f3730]/15"><AccordionTrigger className="text-left text-lg text-[#3f3730] hover:text-[#9a6e3e]">{q}</AccordionTrigger><AccordionContent className="max-w-2xl text-base leading-relaxed text-[#3f3730]/70">{a}</AccordionContent></AccordionItem>)}</Accordion></FadeIn></div></section>; }
+import { siteConfig } from "@/config/siteConfig";
+
+export function FAQ() {
+  return (
+    <section id="faq" className="bg-[#faf6f0] px-5 py-24 text-[#3b2d23] md:px-10 md:py-32">
+      <div className="mx-auto grid max-w-[1280px] gap-12 md:grid-cols-[.7fr_1.3fr] md:gap-24">
+        <FadeIn><span className="editorial-label">{siteConfig.copy.faqEyebrow}</span><h2 className="section-title mt-5">{siteConfig.copy.faqTitle}</h2><p className="mt-5 max-w-sm text-sm leading-relaxed text-[#6a5b4e]">{siteConfig.copy.faqIntro}</p></FadeIn>
+        <FadeIn delay={.08}>
+          <Accordion.Root type="single" collapsible className="border-t border-[#3b2d23]/20">
+            {siteConfig.faq.map((item, index) => <Accordion.Item key={item.question} value={`faq-${index}`} className="border-b border-[#3b2d23]/20">
+              <Accordion.Header>
+                <Accordion.Trigger className="group flex w-full items-center justify-between gap-6 py-5 text-left">
+                  <span className="flex items-start gap-4"><span className="mt-1 font-mono text-[9px] text-[#a77b4b]">0{index + 1}</span><span className="display-serif text-xl leading-snug md:text-2xl">{item.question}</span></span>
+                  <ChevronDown size={17} className="shrink-0 text-[#a77b4b] transition-transform duration-200 group-data-[state=open]:rotate-180" strokeWidth={1.4} />
+                </Accordion.Trigger>
+              </Accordion.Header>
+              <Accordion.Content className="overflow-hidden data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down">
+                <p className="max-w-2xl pb-6 pl-8 text-sm leading-[1.85] text-[#6a5b4e]">{item.answer.replaceAll("{deadline}", siteConfig.campaignDeadline)}</p>
+              </Accordion.Content>
+            </Accordion.Item>)}
+          </Accordion.Root>
+        </FadeIn>
+      </div>
+    </section>
+  );
+}

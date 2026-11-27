@@ -1,24 +1,34 @@
+import { ArrowUpRight, Instagram } from "lucide-react";
 import { FadeIn } from "@/components/FadeIn";
-import helanoPhoto from "@assets/db665036-7865-4a55-bbdf-d28eb2a83e16.JPG_1788613519827.jpeg";
-import helloysePhoto from "@assets/956A0203.jpg_1788613519831.jpeg";
+import { SmartImage } from "@/components/SmartImage";
+import { siteConfig } from "@/config/siteConfig";
 
 export function Specialist() {
-  const people = [
-    {
-      name: "Dr. Helano Martins",
-      credential: "Cirurgião-dentista · CRO 4735",
-      photo: helanoPhoto,
-      position: "object-center",
-      description: "Com 20 anos de profissão, é especialista em Ortodontia e Estética Avançada e possui pós-graduação em Harvard. Como Invisalign Doctor, combina lentes de contato dental, tecnologia e planejamento cuidadoso para criar sorrisos naturais e personalizados.",
-    },
-    {
-      name: "Dra. Helloyse Lira",
-      credential: "Cirurgiã-dentista · CRO 17893",
-      photo: helloysePhoto,
-      position: "object-[center_28%]",
-      description: "Expert em clareamento dental, conduz cada tratamento com atenção individual para realçar a beleza do sorriso com leveza, cuidado e naturalidade.",
-    },
-  ];
-
-  return <section id="specialist" data-nav-theme="light" className="border-y border-[#3f3730]/10 bg-[#EFEEEB] py-24 md:py-32"><div className="mx-auto max-w-7xl px-5 md:px-10"><div className="grid gap-14 lg:grid-cols-[.8fr_1.2fr]"><FadeIn><span className="editorial-label">PESSOAS POR TRÁS DO CUIDADO</span><h2 className="section-title mt-5 max-w-lg">Experiência que começa antes da cadeira.</h2><p className="mt-6 max-w-md leading-relaxed text-[#3f3730]/70">Na Hadiant, cada plano nasce de escuta, estudo contínuo e uma visão integrada do sorriso. Sem excessos: apenas decisões cuidadosas e resultados que pertencem a você.</p></FadeIn><div className="grid gap-4 sm:grid-cols-2">{people.map(({ name, credential, photo, position, description }, i) => <FadeIn key={name} delay={i * .1}><div className="overflow-hidden border-t-2 border-[#B8874A] bg-[#EFDCB5]/45"><div className="aspect-[4/5] overflow-hidden"><img src={photo} alt={`Retrato de ${name}`} className={`h-full w-full object-cover ${position}`} /></div><div className="p-7 md:p-9"><span className="display-serif text-6xl italic text-[#B8874A]/60">0{i + 1}</span><h3 className="mt-8 text-2xl">{name}</h3><p className="mt-3 text-xs uppercase tracking-[.14em] text-[#9a6e3e]">{credential}</p><p className="mt-6 text-sm leading-relaxed text-[#3f3730]/70">{description}</p></div></div></FadeIn>)}</div></div></div></section>;
+  return (
+    <section id="specialist" className="relative overflow-hidden bg-[#181310] px-5 py-24 text-[#f7f2ea] md:px-10 md:py-32">
+      <div className="pointer-events-none absolute -right-[20%] top-[-30%] h-[900px] w-[58%] rounded-[50%] border border-[#e6c38a]/15" />
+      <div className="relative mx-auto grid max-w-[1180px] items-center gap-12 md:grid-cols-[.82fr_1.18fr] md:gap-20">
+        <FadeIn className="relative mx-auto w-full max-w-[430px]">
+          <div className="absolute -left-3 -top-3 h-full w-full border border-[#e6c38a]/35" />
+          <SmartImage src="/images/dr-gabriel-lalla.jpg" alt="Dr. Gabriel Lalla" label="Retrato real: Dr. Gabriel Lalla" className="relative aspect-[3/4] w-full" imageClassName="object-cover" />
+          <p className="relative mt-3 text-[9px] uppercase tracking-[.16em] text-[#bfb4a6]/65">Retrato fornecido pela clínica</p>
+        </FadeIn>
+        <FadeIn delay={0.12}>
+          <span className="editorial-label !text-[#e6c38a]">{siteConfig.copy.specialistEyebrow}</span>
+          <h2 className="mt-5 text-5xl leading-[.98] md:text-7xl">{siteConfig.leadDoctor}<span className="block display-serif mt-1 italic text-[#e6c38a]">{siteConfig.copy.specialistEmphasis}</span></h2>
+          {siteConfig.copy.specialistParagraphs.map((paragraph) => <p key={paragraph} className="mt-7 max-w-[600px] text-sm leading-[1.95] text-[#bfb4a6]">{paragraph}</p>)}
+          {siteConfig.specialties.length > 0 && <p className="mt-5 text-sm text-[#e6c38a]">{siteConfig.specialties.join(" · ")}</p>}
+          <div className="mt-8 flex flex-wrap items-center gap-5 border-t border-[#e6c38a]/15 pt-6">
+            <span className="border border-[#e6c38a]/25 px-3 py-2 font-mono text-[9px] text-[#e6c38a]">{siteConfig.cro}</span>
+            <a href={siteConfig.instagramDoctor} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[.12em] text-[#f7f2ea]/75 hover:text-[#e6c38a]"><Instagram size={15} strokeWidth={1.4} /> @drgabriel.lalla <ArrowUpRight size={12} /></a>
+            <a href={siteConfig.instagramClinic} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[.12em] text-[#f7f2ea]/75 hover:text-[#e6c38a]"><Instagram size={15} strokeWidth={1.4} /> @tris.odontologia <ArrowUpRight size={12} /></a>
+          </div>
+        </FadeIn>
+      </div>
+      {siteConfig.showAdditionalSpotlight && <div className="relative mx-auto mt-16 grid max-w-[1180px] items-center gap-8 border-t border-[#e6c38a]/20 pt-12 sm:grid-cols-[240px_1fr]">
+        <SmartImage src="/images/destaque-editorial-tris.jpg" label="Destaque editorial TRIS" className="aspect-[3/4]" />
+        <div><span className="editorial-label !text-[#e6c38a]">Destaque editorial TRIS</span><p className="mt-4 text-sm text-[#bfb4a6]">Cuidado individual e acolhimento em cada etapa.</p></div>
+      </div>}
+    </section>
+  );
 }

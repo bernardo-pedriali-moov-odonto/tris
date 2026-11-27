@@ -1,1 +1,1 @@
-- [Trilho de tratamentos](treatment-scroll-rail.md) — preservar o trilho em tela cheia controlado pelo scroll vertical, com prévia à direita e textos sempre visíveis.
+- [Direção da campanha TRIS](tris-campaign-direction.md) — ordem exata do briefing confirmada; manter as fontes atuais e remover imagens da clínica anterior.

@@ -11,6 +11,13 @@ export default {
         sm: ".1875rem", /* 3px */
       },
       colors: {
+        espresso: { DEFAULT: "var(--espresso)", raised: "var(--espresso-raised)" },
+        bronze: "var(--bronze)",
+        ivory: "var(--ivory)",
+        sand: "var(--sand)",
+        linen: "var(--linen)",
+        champagne: "var(--champagne)",
+        amber: { DEFAULT: "var(--amber)", hover: "#B08546" },
         // Flat / base colors (regular buttons)
         background: "hsl(var(--background) / <alpha-value>)",
         foreground: "hsl(var(--foreground) / <alpha-value>)",

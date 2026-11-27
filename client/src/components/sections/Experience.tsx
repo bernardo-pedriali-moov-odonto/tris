@@ -1,80 +1,27 @@
-import { Activity, Heart, Monitor, Users } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { FadeIn } from "@/components/FadeIn";
-
-const highlights = [
-  {
-    icon: Monitor,
-    title: "Tecnologia avançada",
-    text: "Equipamentos de última geração para diagnósticos precisos e procedimentos com mais segurança.",
-  },
-  {
-    icon: Activity,
-    title: "Planejamento digital",
-    text: "Cada caso é planejado individualmente com tecnologia e cuidado em todas as etapas.",
-  },
-  {
-    icon: Users,
-    title: "Equipe especializada",
-    text: "Profissionais experientes trabalhando de forma integrada para cuidar do seu sorriso.",
-  },
-  {
-    icon: Heart,
-    title: "Atendimento exclusivo",
-    text: "Tempo, escuta e atenção genuína para uma experiência mais tranquila e personalizada.",
-  },
-];
+import { SmartImage } from "@/components/SmartImage";
+import { siteConfig } from "@/config/siteConfig";
 
 export function Experience() {
   return (
-    <section id="experience" data-nav-theme="light" className="relative z-10 bg-white py-28 md:py-36">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-16 lg:grid-cols-[0.82fr_1.18fr] lg:gap-24">
-          <FadeIn>
-            <div className="max-w-md">
-              <span className="editorial-label mb-5 block">POR QUE O INSTITUTO?</span>
-              <h2 className="section-title mb-7 text-[#3f3730]">
-                Uma experiência pensada{" "}
-                <span className="display-serif font-light italic">do início ao fim.</span>
-              </h2>
-              <div className="mb-8 h-px w-10 bg-[#EFDCB5]" />
-              <p className="mb-8 text-sm leading-relaxed text-[#3f3730]/75 md:text-base">
-                Cada detalhe importa — da recepção ao atendimento. Unimos tecnologia,
-                experiência e cuidado humano para oferecer uma odontologia precisa,
-                acolhedora e contemporânea.
-              </p>
-              <a
-                href="https://wa.me/5585999378716?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Hadiant%20Clinic%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center rounded-full bg-[#EFDCB5] px-7 py-3.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#3f3730] transition-colors hover:bg-[#3f3730] hover:text-white"
-              >
-                Agendar avaliação
-              </a>
-            </div>
-          </FadeIn>
-
-          <div className="grid grid-cols-1 border-t border-[#3f3730]/15 sm:grid-cols-2 sm:border-l">
-            {highlights.map((highlight, index) => {
-              const Icon = highlight.icon;
-
-              return (
-                <FadeIn key={highlight.title} delay={index * 0.1} direction="up">
-                  <article
-                      className={`min-h-[190px] border-b border-[#3f3730]/15 p-6 sm:min-h-[205px] sm:p-8 ${
-                      index % 2 === 0 ? "sm:border-r" : ""
-                    }`}
-                  >
-                    <div className="mb-5 flex h-8 w-8 items-center justify-center border border-[#EFDCB5] bg-[#EFDCB5] text-[#3f3730]">
-                      <Icon size={15} strokeWidth={1.5} />
-                    </div>
-                    <h3 className="mb-2 text-base font-medium text-[#3f3730]">{highlight.title}</h3>
-                    <p className="max-w-xs text-xs leading-relaxed text-[#3f3730]/75">{highlight.text}</p>
-                  </article>
-                </FadeIn>
-              );
-            })}
-          </div>
+    <section id="experience" className="bg-[#faf6f0] px-5 py-24 text-[#3b2d23] md:px-10 md:py-32">
+      <div className="mx-auto max-w-[1280px]">
+        <FadeIn className="grid gap-8 md:grid-cols-[.8fr_1.2fr] md:items-end">
+          <div><span className="editorial-label">{siteConfig.copy.experienceEyebrow}</span><h2 className="section-title mt-5">{siteConfig.copy.experienceTitle} <em className="text-[#a77b4b]">{siteConfig.copy.experienceEmphasis}</em></h2></div>
+          <div className="flex items-end justify-between gap-6"><p className="max-w-md text-sm leading-[1.9] text-[#6a5b4e]">{siteConfig.copy.experienceIntro}</p><span className="hidden font-mono text-[9px] text-[#a77b4b] md:block">01 — 04</span></div>
+        </FadeIn>
+        <div className="mt-12 grid gap-5 sm:grid-cols-2">
+          {siteConfig.experience.map((item, index) => <FadeIn key={item.file} delay={index * .06} className={`${index === 0 ? "sm:row-span-2" : ""}`}>
+            <figure className={`${index === 0 ? "h-[480px] md:h-full" : "h-[240px] md:h-[286px]"} relative overflow-hidden border border-[#3b2d23]/10`}>
+              <SmartImage src={`/images/${item.file}`} label={`Foto real: ${item.title}`} tone="light" className="h-full w-full" />
+              <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-[#16120f]/75 to-transparent px-5 pb-5 pt-16 text-[#f7f2ea]">
+                <span><span className="block text-[8px] uppercase tracking-[.17em] text-[#e6c38a]">{item.caption}</span><span className="display-serif mt-1 block text-2xl">{item.title}</span></span><ArrowUpRight size={16} strokeWidth={1.4} />
+              </figcaption>
+            </figure>
+          </FadeIn>)}
         </div>
+        <p className="mt-6 text-[9px] uppercase tracking-[.15em] text-[#6a5b4e]/70">Fotografias dos ambientes ainda não enviadas pela clínica.</p>
       </div>
     </section>
   );

@@ -1,174 +1,70 @@
-import { KeyboardEvent, PointerEvent, useRef, useState } from "react";
-import { ChevronsUpDown } from "lucide-react";
+import { useState } from "react";
+import * as Dialog from "@radix-ui/react-dialog";
+import { ArrowUpRight, X, ChevronsLeftRight } from "lucide-react";
 import { FadeIn } from "@/components/FadeIn";
+import { SmartImage } from "@/components/SmartImage";
+import { getAssetPath, getWhatsAppHref, siteConfig } from "@/config/siteConfig";
 
-import beforeOne from "@assets/Captura_de_Tela_2026-09-05_às_10.26.20_1788614785006.png";
-import afterOne from "@assets/Captura_de_Tela_2026-09-05_às_10.29.23_1788614976380.png";
-import beforeTwo from "@assets/Captura_de_Tela_2026-09-05_às_10.27.24_1788614868555.png";
-import afterTwo from "@assets/Captura_de_Tela_2026-09-05_às_10.27.25_1788614983019.png";
-import beforeThree from "@assets/Design_sem_nome_(7)_1792069313137.jpg";
-import afterThree from "@assets/Design_sem_nome_(8)_1792069365334.jpg";
+type CaseItem = (typeof siteConfig.beforeAfterCases)[number];
 
-const cases = [
-  { before: beforeOne, after: afterOne, label: "Clareamento" },
-  { before: beforeTwo, after: afterTwo, label: "Lentes em resina" },
-  { before: beforeThree, after: afterThree, label: "Protocolo" },
-];
-
-interface ComparisonProps {
-  before: string;
-  after: string;
-  label: string;
-}
-
-function VerticalComparison({ before, after, label }: ComparisonProps) {
-  const frameRef = useRef<HTMLDivElement>(null);
+function CompareCase({ item, index, onOpen }: { item: CaseItem; index: number; onOpen: (item: CaseItem) => void }) {
   const [position, setPosition] = useState(50);
-  const [dragging, setDragging] = useState(false);
-
-  const updateFromPointer = (event: PointerEvent<HTMLDivElement>) => {
-    const frame = frameRef.current;
-    if (!frame) return;
-    const bounds = frame.getBoundingClientRect();
-    const nextPosition = ((event.clientY - bounds.top) / bounds.height) * 100;
-    setPosition(Math.min(92, Math.max(8, nextPosition)));
-  };
-
-  const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
-    event.currentTarget.setPointerCapture(event.pointerId);
-    setDragging(true);
-    updateFromPointer(event);
-  };
-
-  const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
-    if (dragging) updateFromPointer(event);
-  };
-
-  const handlePointerEnd = (event: PointerEvent<HTMLDivElement>) => {
-    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
-      event.currentTarget.releasePointerCapture(event.pointerId);
-    }
-    setDragging(false);
-  };
-
-  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.key === "ArrowUp") {
-      event.preventDefault();
-      setPosition((current) => Math.max(8, current - 5));
-    }
-    if (event.key === "ArrowDown") {
-      event.preventDefault();
-      setPosition((current) => Math.min(92, current + 5));
-    }
-    if (event.key === "Home") {
-      event.preventDefault();
-      setPosition(8);
-    }
-    if (event.key === "End") {
-      event.preventDefault();
-      setPosition(92);
-    }
-  };
-
   return (
-    <article>
-      <div
-        ref={frameRef}
-        role="slider"
-        tabIndex={0}
-        aria-label={`${label}: comparar antes e depois`}
-        aria-valuemin={8}
-        aria-valuemax={92}
-        aria-valuenow={Math.round(position)}
-        aria-valuetext={`${Math.round(position)}% da imagem de antes visível`}
-        onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={handlePointerEnd}
-        onPointerCancel={handlePointerEnd}
-        onKeyDown={handleKeyDown}
-        className={`relative aspect-[2/1] touch-none select-none overflow-hidden rounded-[22px] border border-[#EFDCB5]/20 bg-[#171411] outline-none ring-offset-4 ring-offset-[#211d19] transition focus-visible:ring-2 focus-visible:ring-[#EFDCB5] ${
-          dragging ? "cursor-grabbing" : "cursor-row-resize"
-        }`}
-      >
-        <img
-          src={after}
-          alt={`${label}, resultado depois do tratamento`}
-          className="absolute inset-0 h-full w-full object-contain"
-          draggable={false}
-        />
-
-        <div
-          className="absolute inset-x-0 top-0 overflow-hidden"
-          style={{ height: `${position}%` }}
-          aria-hidden="true"
-        >
-          <img
-            src={before}
-            alt=""
-            className="absolute inset-x-0 top-0 h-[calc(10000%/var(--comparison-position))] min-h-full w-full object-contain"
-            style={
-              {
-                "--comparison-position": position,
-                height: `${10000 / position}%`,
-              } as React.CSSProperties
-            }
-            draggable={false}
-          />
+    <article className="group">
+      <div className="relative block aspect-[4/5] w-full touch-pan-y overflow-hidden border border-[#e6c38a]/20 bg-[#221b16] text-left">
+        <SmartImage src={getAssetPath(item.after)} label="Foto real: depois do procedimento" className="absolute inset-0" />
+        <div className="absolute inset-y-0 left-0 overflow-hidden" style={{ width: `${position}%` }}>
+          <div className="absolute inset-y-0 left-0" style={{ width: `${10000 / position}%` }}>
+            <SmartImage src={getAssetPath(item.before)} label="Foto real: antes do procedimento" className="h-full w-full" />
+          </div>
         </div>
-
-        <span className="absolute left-4 top-4 rounded-full bg-[#211d19]/75 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.18em] text-[#EFEEEB] backdrop-blur-sm">
-          Antes
+        <span className="absolute left-3 top-3 border border-[#e6c38a]/35 bg-[#16120f]/75 px-3 py-1.5 text-[8px] uppercase tracking-[.17em] text-[#f7f2ea]">Antes</span>
+        <span className="absolute right-3 top-3 border border-[#e6c38a]/40 bg-[#16120f]/80 px-3 py-1.5 text-[8px] uppercase tracking-[.17em] text-[#e6c38a]">Depois</span>
+        <span className="pointer-events-none absolute inset-y-0 z-10 w-px bg-[#e6c38a]" style={{ left: `${position}%` }}>
+          <span className="absolute left-1/2 top-1/2 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#e6c38a] bg-[#221b16] text-[#e6c38a]"><ChevronsLeftRight size={16} strokeWidth={1.4} /></span>
         </span>
-        <span className="absolute right-4 top-4 rounded-full border border-[#EFDCB5]/70 bg-[#211d19]/80 px-3 py-1.5 text-[8px] font-semibold uppercase tracking-[0.16em] text-[#EFDCB5] backdrop-blur-sm">
-          {label}
-        </span>
-        <span className="absolute bottom-4 right-4 rounded-full bg-[#EFDCB5] px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.18em] text-[#3f3730]">
-          Depois
-        </span>
-
-        <div
-          className="pointer-events-none absolute inset-x-0 z-10 h-px bg-[#EFDCB5] shadow-[0_0_18px_rgba(239,220,181,0.65)]"
-          style={{ top: `${position}%` }}
-        >
-          <span className="absolute left-1/2 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#EFDCB5] bg-[#EFDCB5] text-[#3f3730] shadow-[0_8px_24px_rgba(33,29,25,0.28)]">
-            <ChevronsUpDown size={18} strokeWidth={1.5} />
-          </span>
-        </div>
+        <input type="range" min="4" max="96" value={position} aria-label={`Comparar antes e depois: ${item.title}`} onChange={(event) => setPosition(Number(event.currentTarget.value))} className="comparison-range absolute inset-0 z-20 h-full w-full cursor-ew-resize opacity-0" />
+        <button type="button" onClick={() => onOpen(item)} aria-label={`Ampliar comparador: ${item.title}`} className="absolute bottom-3 right-3 z-30 bg-[#16120f]/85 px-2 py-1 text-[8px] uppercase tracking-[.14em] text-[#f7f2ea] hover:text-[#e6c38a]">Ampliar</button>
       </div>
-      <p className="mt-4 text-center text-[10px] uppercase tracking-[0.2em] text-[#EFEEEB]/55">{label}</p>
+      <div className="mt-5 flex items-start justify-between gap-4">
+        <div><p className="text-[9px] uppercase tracking-[.18em] text-[#e6c38a]">{item.category}</p><h3 className="display-serif mt-2 text-2xl text-[#f7f2ea]">{item.title}</h3><p className="mt-2 max-w-sm text-xs leading-relaxed text-[#bfb4a6]">{item.description}</p></div>
+        <span className="pt-1 font-mono text-[9px] text-[#bfb4a6]/55">0{index + 1}</span>
+      </div>
+      <a href={getWhatsAppHref("beforeAfter", `Tenho interesse em conversar sobre ${item.title}.`)} className="mt-4 inline-flex items-center gap-2 text-[9px] uppercase tracking-[.13em] text-[#e6c38a] transition hover:text-[#f7f2ea]">{siteConfig.copy.resultCta} <ArrowUpRight size={13} strokeWidth={1.5} /></a>
     </article>
   );
 }
 
 export function BeforeAfter() {
+  const [filter, setFilter] = useState(siteConfig.copy.resultFilters[0]);
+  const [selected, setSelected] = useState<CaseItem | null>(null);
+  const cases = siteConfig.beforeAfterCases.filter((item) => filter === siteConfig.copy.resultFilters[0] || item.category === filter);
   return (
-    <section id="results" data-nav-theme="dark" className="bg-[#211d19] py-24 text-[#EFEEEB] md:py-32">
-      <div className="mx-auto max-w-7xl px-5 md:px-10">
-        <FadeIn className="mx-auto mb-12 max-w-3xl text-center md:mb-16">
-          <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#EFDCB5]">
-            Transformações reais
-          </span>
-          <h2 className="display-serif mt-4 text-4xl font-normal leading-[1.05] text-[#EFEEEB] md:text-6xl">
-            Arraste para ver
-            <span className="block italic text-[#EFDCB5]">cada resultado.</span>
-          </h2>
-          <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-[#EFEEEB]/65 md:text-base">
-            Mova a divisão para cima ou para baixo e compare cada transformação.
-          </p>
+    <section id="results" className="relative overflow-hidden bg-[#16120f] px-5 py-24 text-[#f7f2ea] md:px-10 md:py-32">
+      <div className="pointer-events-none absolute -left-[25%] top-0 h-[680px] w-[60%] rounded-[50%] border border-[#e6c38a]/10" />
+      <div className="arch-grid pointer-events-none absolute inset-0 opacity-60" />
+      <div className="relative mx-auto max-w-[1280px]">
+        <FadeIn className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
+          <div><span className="editorial-label !text-[#e6c38a]">{siteConfig.copy.resultEyebrow}</span><h2 className="section-title mt-5 max-w-[760px]">{siteConfig.copy.resultTitle} <em className="text-[#e6c38a]">{siteConfig.copy.resultEmphasis}</em></h2><p className="mt-5 max-w-xl text-sm leading-relaxed text-[#bfb4a6]">{siteConfig.copy.resultIntro}</p></div>
+          <p className="max-w-[190px] border-l border-[#e6c38a]/35 pl-4 text-[9px] uppercase leading-[1.8] tracking-[.16em] text-[#bfb4a6]">Imagens reais aguardando autorização e envio</p>
         </FadeIn>
-
-        <div className="grid gap-8 md:grid-cols-3 md:gap-5">
-          {cases.map((item, index) => (
-            <FadeIn key={item.label} delay={index * 0.1}>
-              <VerticalComparison {...item} />
-            </FadeIn>
-          ))}
+        <div className="mt-9 flex gap-2 overflow-x-auto pb-2" role="group" aria-label="Filtrar resultados">
+          {siteConfig.copy.resultFilters.map((item) => <button type="button" key={item} onClick={() => setFilter(item)} aria-pressed={filter === item} className={`shrink-0 border px-4 py-2.5 text-[9px] uppercase tracking-[.12em] transition ${filter === item ? "border-[#c59a5b] bg-[#c59a5b] text-[#16120f]" : "border-[#e6c38a]/20 text-[#bfb4a6] hover:border-[#e6c38a]/60 hover:text-[#e6c38a]"}`}>{item}</button>)}
         </div>
-
-        <p className="mx-auto mt-12 max-w-3xl text-center text-[10px] leading-relaxed tracking-[0.08em] text-[#EFEEEB]/40">
-          Imagens de casos reais autorizados. Os resultados variam de acordo com as características e necessidades de cada paciente.
-        </p>
+        <div className="mt-8 grid gap-x-6 gap-y-12 sm:grid-cols-2 xl:grid-cols-4">
+          {cases.map((item, index) => <FadeIn key={item.id} delay={index * .06}><CompareCase item={item} index={index} onOpen={setSelected} /></FadeIn>)}
+        </div>
+        <p className="mt-14 border-t border-[#e6c38a]/15 pt-5 text-[10px] leading-relaxed text-[#bfb4a6]/70">{siteConfig.copy.resultDisclaimer}</p>
       </div>
+      <Dialog.Root open={!!selected} onOpenChange={(open) => { if (!open) setSelected(null); }}>
+        <Dialog.Portal>
+          <Dialog.Overlay className="fixed inset-0 z-[90] bg-[#100d0b]/90 backdrop-blur-sm" />
+          <Dialog.Content className="fixed left-1/2 top-1/2 z-[91] max-h-[90dvh] w-[min(94vw,940px)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto border border-[#e6c38a]/30 bg-[#221b16] p-5 text-[#f7f2ea] md:p-8">
+            <div className="mb-5 flex items-start justify-between"><div><Dialog.Title className="display-serif text-3xl">{selected?.title}</Dialog.Title><Dialog.Description className="mt-1 text-xs text-[#bfb4a6]">Comparação demonstrativa. Imagens reais aguardando envio.</Dialog.Description></div><Dialog.Close className="p-2 text-[#e6c38a]" aria-label="Fechar"><X size={19} /></Dialog.Close></div>
+            {selected && <div className="grid gap-4 sm:grid-cols-2"><SmartImage src={getAssetPath(selected.before)} label="Foto real: antes" className="aspect-[4/5]" /><SmartImage src={getAssetPath(selected.after)} label="Foto real: depois" className="aspect-[4/5]" /></div>}
+          </Dialog.Content>
+        </Dialog.Portal>
+      </Dialog.Root>
     </section>
   );
 }

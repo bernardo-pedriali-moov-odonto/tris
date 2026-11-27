@@ -1,5 +1,15 @@
 # Replit.md
 
+## Current campaign
+
+The active page is TRIS Odontologia e Harmonização's year-end campaign, replacing the legacy clinic presentation described below. All campaign configuration is in `client/src/config/siteConfig.ts`; asset filenames, supplied images and pending media are documented in root `GUIA_ASSETS.md`. The active home page renders only TRIS components.
+
+`POST /api/leads` validates the shared campaign schema and persists in the existing PostgreSQL `inquiries` store: interest is stored in `service`, while period and contact consent metadata are stored in `message` as JSON. It never uses an ephemeral JSON file. The old `/api/inquiries` endpoint is preserved for compatibility. Run campaign regression checks using `npx tsx --test server/leads.test.ts`.
+
+Official WhatsApp, CRO, address, hours and patient-authorized media are still pending client input. Unconfigured WhatsApp links route to the form instead of a fictional number. Never represent pending patient media as real published outcomes.
+
+The remaining overview is historical context from the previous website.
+
 ## Overview
 
 This is a one-page website for "Nuráli Odontologia" (originally spec'd as "Unionn Odontologia"), a premium dental clinic located in Sarandi, PR, Brazil. The site is a sophisticated, elegant landing page with sections for Hero, About, Treatments, Specialist, Testimonials, FAQ, Contact, and Footer. It features a contact form that submits inquiries to a PostgreSQL database, and a floating WhatsApp button as the primary CTA. The content is entirely in Brazilian Portuguese.
