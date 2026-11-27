@@ -38,7 +38,7 @@ export function Experience() {
           <Dialog.Overlay className="fixed inset-0 z-[90] bg-[#100d0b]/85 backdrop-blur-sm" />
           <Dialog.Content className="fixed left-1/2 top-1/2 z-[91] flex max-h-[94dvh] w-[min(94vw,1100px)] -translate-x-1/2 -translate-y-1/2 flex-col border border-[#c59a5b]/35 bg-[#221b16] p-4 text-[#f7f2ea] md:p-7">
             <div className="mb-4 flex shrink-0 items-start justify-between gap-4"><div><Dialog.Title className="display-serif text-2xl md:text-3xl">{selected?.title}</Dialog.Title><Dialog.Description className="mt-1 text-xs text-[#bfb4a6]">{selected?.caption}</Dialog.Description></div><Dialog.Close className="p-2 text-[#e6c38a] transition hover:text-[#f7f2ea]" aria-label="Fechar fotografia"><X size={19} /></Dialog.Close></div>
-            {selected && <div className="flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-[#16120f]"><img src={selected.src} alt={`${selected.title}. ${selected.caption}`} className="max-h-[calc(94dvh-110px)] max-w-full object-contain" /></div>}
+            {selected && <LightBorderFrame className="min-h-0 flex-1" innerClassName="flex min-h-0 items-center justify-center bg-[#16120f]"><img src={selected.src} alt={`${selected.title}. ${selected.caption}`} className="max-h-[calc(94dvh-140px)] max-w-full object-contain" /></LightBorderFrame>}
           </Dialog.Content>
         </Dialog.Portal>
       </Dialog.Root>

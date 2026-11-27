@@ -35,7 +35,7 @@ export function Specialist() {
         </FadeIn>
       </div>
       {siteConfig.showAdditionalSpotlight && <div className="relative mx-auto mt-16 grid max-w-[1180px] items-center gap-8 border-t border-[#e6c38a]/20 pt-12 sm:grid-cols-[240px_1fr]">
-        <SmartImage src="/images/destaque-editorial-tris.jpg" label="Destaque editorial TRIS" className="aspect-[3/4]" />
+        <LightBorderFrame className="aspect-[3/4]" innerClassName="bg-[#221b16]"><SmartImage src="/images/destaque-editorial-tris.jpg" label="Destaque editorial TRIS" className="h-full w-full" /></LightBorderFrame>
         <div><span className="editorial-label !text-[#e6c38a]">Destaque editorial TRIS</span><p className="mt-4 text-sm text-[#bfb4a6]">Cuidado individual e acolhimento em cada etapa.</p></div>
       </div>}
     </section>

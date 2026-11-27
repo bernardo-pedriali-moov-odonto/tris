@@ -43,6 +43,7 @@ test("comparison, lightboxes, complete gallery photos and deadline FAQ stay usab
   await expect(slider).toHaveValue("51");
   await page.getByRole("button", { name: "Ampliar comparação em ângulo de 45 graus" }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
+  await expect(page.getByRole("dialog").locator(".light-border-frame")).toHaveCount(1);
   await page.getByRole("button", { name: "Fechar", exact: true }).click();
   await expect(page.getByRole("dialog")).toHaveCount(0);
 
@@ -56,6 +57,7 @@ test("comparison, lightboxes, complete gallery photos and deadline FAQ stay usab
   }
   await gallery.getByRole("button", { name: /^Ampliar:/ }).first().click();
   await expect(page.getByRole("dialog")).toBeVisible();
+  await expect(page.getByRole("dialog").locator(".light-border-frame")).toHaveCount(1);
   await page.getByRole("button", { name: "Fechar fotografia" }).click();
 
   const timing = page.getByRole("button", { name: /Dá pra fazer até sábado/ });
@@ -85,8 +87,24 @@ test("decorative effects respect reduced motion", async ({ page }) => {
 
 test("light moves along the border without rotating it over the photographs", async ({ page, isMobile }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await expect(page.locator(".light-border-frame")).toHaveCount(9);
+  await expect(page.locator(".light-border-frame")).toHaveCount(10);
   await expect(page.locator(".brand-arc-breathe")).toHaveCount(4);
+  for (const section of ["hero", "results"]) {
+    const positions = await page.locator(`#${section} .arc-glint`).evaluate((element) => {
+      const animation = element.getAnimations().find(
+        (item) => item instanceof CSSAnimation && item.animationName === "arc-glint-forward",
+      );
+      if (!animation) throw new Error("O arco deve avançar da esquerda para a direita.");
+      animation.pause();
+      animation.currentTime = 800;
+      const start = element.getBoundingClientRect().x;
+      animation.currentTime = 6400;
+      const end = element.getBoundingClientRect().x;
+      animation.play();
+      return { start, end };
+    });
+    expect(positions.end).toBeGreaterThan(positions.start);
+  }
   const frame = page.locator("#results .light-border-frame").first();
   await frame.scrollIntoViewIfNeeded();
   const border = () => frame.evaluate((element) => {

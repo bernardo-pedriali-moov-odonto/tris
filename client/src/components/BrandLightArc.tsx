@@ -3,16 +3,17 @@ import { useId } from "react";
 type BrandLightArcProps = {
   className?: string;
   tone?: "dark" | "light";
+  direction?: "right-to-left" | "left-to-right";
 };
 
 const ARC_PATH = "M790 82C602 109 474 194 423 320C360 475 426 599 361 734C316 829 216 868 78 886";
 
-export function BrandLightArc({ className = "", tone = "dark" }: BrandLightArcProps) {
+export function BrandLightArc({ className = "", tone = "dark", direction = "right-to-left" }: BrandLightArcProps) {
   const reactId = useId();
   const id = `brand-arc-${reactId.replace(/:/g, "")}`;
   const light = tone === "light";
   return (
-    <div aria-hidden="true" className={`pointer-events-none absolute z-0 overflow-hidden ${className}`}>
+    <div aria-hidden="true" className={`pointer-events-none absolute z-0 overflow-hidden ${direction === "left-to-right" ? "brand-arc-left-to-right -scale-x-100" : ""} ${className}`}>
       <svg className="brand-arc-breathe h-full w-full overflow-visible" viewBox="0 0 720 920" fill="none" preserveAspectRatio="xMidYMid meet">
         <defs>
           <linearGradient id={`${id}-line`} x1="90" y1="90" x2="640" y2="840" gradientUnits="userSpaceOnUse">

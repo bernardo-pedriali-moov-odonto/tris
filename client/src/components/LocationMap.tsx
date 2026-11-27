@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { ArrowUpRight, Navigation, Rotate3D, X } from "lucide-react";
 import { siteConfig } from "@/config/siteConfig";
 import { SmartImage } from "@/components/SmartImage";
+import { LightBorderFrame } from "@/components/LightBorderFrame";
 
 type MapTab = "street" | "map";
 
@@ -55,7 +56,8 @@ export function LocationMap() {
           >{label}</button>
         ))}
       </div>
-      <div id="location-map-panel" role="tabpanel" aria-labelledby={`location-tab-${tab}`} className="relative h-[300px] w-full overflow-hidden rounded-2xl border border-[#e6c38a]/25 bg-[#221b16] sm:h-[360px]">
+      <LightBorderFrame className="rounded-2xl" innerClassName="rounded-[15px] bg-[#221b16]">
+      <div id="location-map-panel" role="tabpanel" aria-labelledby={`location-tab-${tab}`} className="relative h-[300px] w-full overflow-hidden bg-[#221b16] sm:h-[360px]">
         {frameUrl ? (
           <>
             <iframe
@@ -96,6 +98,7 @@ export function LocationMap() {
           </>
         )}
       </div>
+      </LightBorderFrame>
       {frameUrl && <a href={tab === "street" ? mapsLink : siteConfig.googleMapsDirectionsLink} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-2 text-xs text-[#e6c38a] underline underline-offset-4"><Navigation size={13} /> {tab === "street" ? "Abrir no Google Maps" : "Traçar rota no Google Maps"}</a>}
     </div>
   );
