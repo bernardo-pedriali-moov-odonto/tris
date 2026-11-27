@@ -8,7 +8,7 @@ import { getWhatsAppHref, siteConfig } from "@/config/siteConfig";
 
 export function Hero() {
   return (
-    <section id="hero" className="relative min-h-[700px] overflow-hidden bg-[#16120f] pb-14 pt-7 text-center text-[#f7f2ea] md:min-h-[820px] md:pb-20 md:pt-12 md:text-left">
+    <section id="hero" className="relative min-h-[700px] overflow-hidden bg-[#16120f] pb-14 pt-3 text-center text-[#f7f2ea] md:min-h-[820px] md:pb-20 md:pt-4 md:text-left">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_48%,rgba(197,154,91,.13),transparent_40%)] md:hidden" />
       <div className="absolute inset-0 md:hidden">
         <SmartImage src={siteConfig.doctorCareImage} loading="eager" label="Dr. Gabriel em atendimento" alt="Dr. Gabriel Lalla realizando um atendimento na TRIS" className="h-full w-full" imageClassName="object-center" />
@@ -17,7 +17,7 @@ export function Hero() {
       <div className="absolute inset-0 bg-gradient-to-b from-[#16120f]/80 via-[#16120f]/60 to-[#16120f] md:hidden" />
       <SeasonalBokeh className="opacity-80" />
       <div className="relative z-10 mx-auto grid max-w-[1440px] items-center gap-12 px-5 md:grid-cols-[1.06fr_.94fr] md:gap-8 md:px-10">
-        <div className="relative z-10 mx-auto max-w-[720px] py-4 md:mx-0 md:py-10">
+        <div className="relative z-10 mx-auto max-w-[720px] py-2 md:mx-0 md:py-3">
           <FadeIn><SeasonalBadge className="mb-6" /></FadeIn>
           <FadeIn delay={0.08}><h1 className="max-w-[740px] text-[clamp(3.2rem,7vw,6.7rem)] leading-[.91] text-[#f7f2ea]">
             {siteConfig.copy.heroTitle} <span className="italic text-[#e6c38a]">{siteConfig.copy.heroEmphasis}</span>

@@ -44,3 +44,9 @@ O dourado no topo deve ficar na barra superior ao cabeçalho apenas no mobile; o
 **Why:** O usuário corrigiu a aplicação anterior de dourado no cabeçalho e especificou que queria essa cor na barra superior do celular.
 
 **How to apply:** Preservar o logotipo branco no cabeçalho escuro; não propagar o fundo dourado da barra mobile para o menu nem para a barra desktop.
+
+Manter curta a distância entre o cabeçalho e o primeiro conteúdo, no celular e no desktop.
+
+**Why:** O usuário repetiu o pedido de reduzir esse espaço após os ajustes anteriores.
+
+**How to apply:** Evitar somar espaços superiores grandes na primeira seção e em seu bloco de texto; preservar a proximidade com o cabeçalho em ajustes futuros.
