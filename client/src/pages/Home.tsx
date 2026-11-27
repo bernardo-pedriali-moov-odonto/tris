@@ -9,11 +9,13 @@ import { FAQ } from "@/components/sections/FAQ";
 import { Contact } from "@/components/sections/Contact";
 import { Footer } from "@/components/sections/Footer";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
+import { ContinuousPageBeam } from "@/components/ContinuousPageBeam";
 
 export default function Home() {
   return (
-    <main className="min-h-[100dvh] font-sans">
+    <main className="tris-page-shell min-h-[100dvh] font-sans">
       <Navbar />
+      <ContinuousPageBeam />
       <Hero />
       <BeforeAfter />
       <Treatments />

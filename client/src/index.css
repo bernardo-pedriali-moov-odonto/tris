@@ -173,6 +173,16 @@
   @keyframes badge-hairline { 0%, 100% { opacity: .45; } 50% { opacity: .9; } }
   .editorial-divider { display: flex; align-items: center; gap: 12px; color: #e6c38a; }
   .editorial-divider::before, .editorial-divider::after { content: ""; height: 1px; flex: 1; background: linear-gradient(90deg, transparent, currentColor, transparent); opacity: .42; }
+  .tris-page-shell { position: relative; isolation: isolate; }
+  .tris-page-shell > section, .tris-page-shell > footer { position: relative; }
+  .tris-page-shell > section > :not(.absolute), .tris-page-shell > footer > :not(.absolute) { position: relative; z-index: 2; }
+  .tris-continuous-beam { position: absolute; z-index: 1; top: 0; left: 0; display: block; overflow: hidden; pointer-events: none; opacity: .76; }
+  .tris-beam-halo { opacity: .11; }
+  .tris-beam-core { opacity: .78; animation: tris-beam-breathe 9s ease-in-out infinite; }
+  .tris-beam-trace { opacity: .2; }
+  .tris-beam-highlight { opacity: .16; animation: tris-beam-travel 40s linear infinite; }
+  @keyframes tris-beam-travel { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes tris-beam-breathe { 0%, 100% { opacity: .64; } 50% { opacity: .88; } }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   }

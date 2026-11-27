@@ -39,18 +39,30 @@ As cinco fotos da clínica vieram em WebP e foram convertidas para os nomes JPEG
 
 Os JPEGs do caso clínico foram preservados sem retoque, alteração de cor ou recompressão. O arquivo recebido como `antes-depos-angulo-45` foi normalizado para o nome solicitado. A seção utiliza apenas `featuredBeforeAfter`, sem filtros ou casos adicionais.
 
+No comparador frontal, o enquadramento é alinhado pela altura e distância entre
+as pupilas, usando apenas deslocamento, rotação e escala uniformes de exibição.
+Não há alteração dos traços da paciente; as ampliações mostram os arquivos originais.
+
 ## Street View 360° e mapa
 
 O link enviado foi configurado em `googleMapsLink`: <https://maps.app.goo.gl/kG6uJMbMzxTd4DCc8>. O botão de rotas usa as coordenadas do mesmo link. Este link abre o Google Maps, mas **não é um endereço de incorporação**.
 
-Para incorporar o 360° dentro da página:
+O Street View já está incorporado e permite movimentar a visão dentro da página.
+O endereço oficial foi copiado do compartilhamento do panorama da clínica no
+Google Maps, sem necessidade de chave de API. Em desktop, a navegação é direta;
+em celular, toque primeiro no botão de ativação.
+
+Para substituir o panorama futuramente:
 
 1. Abra o panorama no Google Maps e procure **Compartilhar / Incorporar imagem**.
 2. Copie apenas o valor `src` do iframe gerado pelo Google.
 3. Cole-o em `streetViewEmbedUrl` em `client/src/config/siteConfig.ts`.
 4. Para o mapa tradicional, use **Compartilhar > Incorporar um mapa** e cole o `src` em `mapsEmbedUrl`.
 
-Não cole o iframe completo nem o link curto nesses campos. Ambos permanecem vazios até receber os endereços próprios de incorporação. Enquanto isso, a foto real da fachada aparece com links para o 360° e as rotas no Google Maps.
+Não cole o iframe completo nem o link curto nesses campos. `streetViewEmbedUrl`
+contém o panorama oficial; `mapsEmbedUrl` continua vazio. A aba Mapa / Rotas
+mantém a foto real da fachada e o botão de rotas enquanto não houver endereço de
+incorporação do mapa tradicional.
 
 Em celular/touch, o iframe começa bloqueado para não prender a rolagem. “Toque para navegar no Street View 360°” ativa a navegação; “Encerrar 360°” devolve a rolagem da página. Ao trocar de aba, a proteção é reativada. O mapa tradicional recebe a mesma proteção.
 
@@ -70,7 +82,7 @@ Configure `videoTestimonials[].source` em `client/src/config/siteConfig.ts` com 
 
 ## Dados a confirmar antes da campanha
 
-Em `client/src/config/siteConfig.ts`, confirmar WhatsApp oficial, endereço, horários, CRO, especialidades e prazo da campanha. Enquanto o telefone estiver sem configuração, os CTAs levam à seção de contato, sem abrir um número fictício.
+WhatsApp oficial e endereço já foram informados pela clínica e configurados em `client/src/config/siteConfig.ts`. Confirmar ainda horários, CRO, especialidades e prazo da campanha. Se o telefone for removido da configuração, os CTAs levam à seção de contato, sem abrir um número fictício.
 
-O contato da página acontece diretamente pelo WhatsApp, sem formulário ou cadastro. Configure o número oficial para ativar o botão. A seção de histórias reais foi retirada da página; os arquivos de relatos acima ficam apenas como referência caso a clínica decida reativá-la.
+O contato da página acontece diretamente pelo WhatsApp, sem formulário ou cadastro. Os botões estão ativos com o número oficial; o telefone exibido também permite iniciar uma ligação. A seção de histórias reais foi retirada da página; os arquivos de relatos acima ficam apenas como referência caso a clínica decida reativá-la.
 O retrato editorial extra fica desativado por padrão: não atribuir nome ou profissão sem confirmação.

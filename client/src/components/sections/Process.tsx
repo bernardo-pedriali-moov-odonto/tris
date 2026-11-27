@@ -1,6 +1,5 @@
 import { ArrowUpRight, CalendarClock, ClipboardList, MessageCircleMore } from "lucide-react";
 import { FadeIn } from "@/components/FadeIn";
-import { BrandLightArc } from "@/components/BrandLightArc";
 import { ShimmerButton } from "@/components/ShimmerButton";
 import { EditorialStar, SeasonalBadge, SeasonalBokeh } from "@/components/SeasonalDetails";
 import { getWhatsAppHref, siteConfig } from "@/config/siteConfig";
@@ -9,9 +8,9 @@ const icons = [MessageCircleMore, ClipboardList, CalendarClock];
 
 export function Process() {
   return (
-    <section className="relative overflow-hidden bg-[#16120f] px-5 py-24 text-[#f7f2ea] md:px-10 md:py-32">
+    <section id="process" className="relative overflow-hidden bg-[#16120f] px-5 py-24 text-[#f7f2ea] md:px-10 md:py-32">
       <div className="pointer-events-none absolute -right-[26%] top-[-26%] h-[850px] w-[65%] rounded-[50%] border border-[#e6c38a]/15" />
-      <div className="relative mx-auto max-w-[1280px]">
+      <div className="relative z-10 mx-auto max-w-[1280px]">
         <FadeIn><span className="editorial-label !text-[#e6c38a]">{siteConfig.copy.processEyebrow}</span><h2 className="section-title mt-5 max-w-[700px]">{siteConfig.copy.processTitle} <em className="text-[#e6c38a]">{siteConfig.copy.processEmphasis}</em></h2></FadeIn>
         <div className="mt-14 grid gap-8 md:grid-cols-3">
           {siteConfig.copy.processSteps.map(({ title, text }, index) => { const Icon = icons[index]; return <FadeIn key={title} delay={index * .1} className="relative border-t border-[#e6c38a]/35 pt-6">
@@ -21,7 +20,6 @@ export function Process() {
           </FadeIn>; })}
         </div>
         <div className="relative isolate mt-20 grid items-center gap-7 overflow-hidden border border-[#e6c38a]/25 bg-[#221b16]/80 p-6 md:grid-cols-[1fr_auto] md:p-9">
-          <BrandLightArc className="right-[-35%] top-[-65%] h-[230%] w-[80%] opacity-70" />
           <SeasonalBokeh className="opacity-75" />
           <div className="relative z-10">
             <SeasonalBadge className="mb-5" />

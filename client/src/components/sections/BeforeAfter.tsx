@@ -3,7 +3,6 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { ArrowUpRight, X, ChevronsLeftRight, Check } from "lucide-react";
 import { FadeIn } from "@/components/FadeIn";
 import { SmartImage } from "@/components/SmartImage";
-import { BrandLightArc } from "@/components/BrandLightArc";
 import { LightBorderFrame } from "@/components/LightBorderFrame";
 import { ShimmerButton } from "@/components/ShimmerButton";
 import { getWhatsAppHref, siteConfig } from "@/config/siteConfig";
@@ -16,10 +15,10 @@ function FrontComparison({ onOpen }: { onOpen: (image: LightboxImage) => void })
   return (
     <div>
       <LightBorderFrame className="group relative aspect-[3/4] w-full touch-pan-y" innerClassName="bg-[#eee5d9]">
-        <SmartImage src={images.frontAfter} label="Foto de resultado frontal, depois" alt="Paciente após o tratamento, vista frontal" className="absolute inset-0" imageClassName="object-top" />
+        <SmartImage src={images.frontAfter} label="Foto de resultado frontal, depois" alt="Paciente após o tratamento, vista frontal" className="absolute inset-0" imageClassName={images.frontAlignment.after} />
         <div className="absolute inset-y-0 left-0 overflow-hidden" style={{ width: `${position}%` }}>
           <div className="absolute inset-y-0 left-0 h-full" style={{ width: `${10000 / position}%` }}>
-            <SmartImage src={images.frontBefore} label="Foto de resultado frontal, antes" alt="Paciente antes do tratamento, vista frontal" className="h-full w-full" imageClassName="object-top" />
+            <SmartImage src={images.frontBefore} label="Foto de resultado frontal, antes" alt="Paciente antes do tratamento, vista frontal" className="h-full w-full" imageClassName={images.frontAlignment.before} />
           </div>
         </div>
         <span className="pointer-events-none absolute inset-y-0 z-10 w-px bg-[#e6c38a]" style={{ left: `${position}%` }}>
@@ -41,7 +40,6 @@ export function BeforeAfter() {
   const whatsappHref = getWhatsAppHref("beforeAfter", "Quero avaliar o que é indicado para o meu rosto");
   return (
     <section id="results" className="relative overflow-hidden bg-[#f3ece2] px-5 py-24 text-[#3b2d23] md:px-10 md:py-32">
-      <BrandLightArc tone="light" direction="left-to-right" className="left-[-29%] top-[-10%] h-[120%] w-[82%] opacity-100" />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(197,154,91,.1),transparent_55%)]" />
       <div className="relative z-10 mx-auto max-w-[1280px]">
         <FadeIn className="flex flex-col justify-between gap-8 md:flex-row md:items-end">

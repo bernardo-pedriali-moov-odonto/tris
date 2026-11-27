@@ -26,3 +26,9 @@ A ambientação de Natal e virada de 2027 deve ser discreta, na paleta espresso,
 **Why:** Proibição expressa no briefing visual enviado pelo usuário.
 
 **How to apply:** Usar apenas luzes desfocadas, arcos luminosos e estrelas editoriais discretas; respeitar redução de movimento e nunca prejudicar a leitura ou cobrir fotos clínicas.
+
+O feixe de luz deve continuar até o final da página, sem quebras entre as seções, com menos opacidade para facilitar a leitura e um traço levemente mais grosso.
+
+**Why:** O usuário pediu explicitamente continuidade até o rodapé e corrigiu a intensidade da luz atrás das letras.
+
+**How to apply:** Tratar a luz como um fundo contínuo da página, não como arcos independentes recortados por seção; manter textos e fotos acima dela.

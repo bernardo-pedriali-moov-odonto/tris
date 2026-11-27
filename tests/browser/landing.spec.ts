@@ -24,7 +24,12 @@ test("seasonal copy preserves the current sections, direct contact and mobile He
   await expect(page.getByText("Em dezembro você pensa no presente de todo mundo.", { exact: false })).toBeVisible();
   await expect(page.locator("#results")).toHaveCSS("background-color", "rgb(243, 236, 226)");
   await expect(page.locator("#hero").getByRole("link", { name: "Garantir minha avaliação de final de ano" }))
-    .toHaveAttribute("href", "#contact");
+    .toHaveAttribute("href", /^https:\/\/wa\.me\/5544988468852\?text=/);
+  await expect(page.locator("#contact")).toContainText("R. Pioneiro Exaltino Pereira Boa Sorte, 1328 - Jardim Sao Clemente, Maringá - PR, 87062-005");
+  await expect(page.locator("#contact").getByRole("link", { name: "(44) 98846-8852", exact: true }))
+    .toHaveAttribute("href", "tel:+5544988468852");
+  await expect(page.locator("#contact").getByRole("link", { name: "Conversar no WhatsApp", exact: true }))
+    .toHaveAttribute("href", /^https:\/\/wa\.me\/5544988468852\?text=/);
   await expect(page.getByRole("link", { name: "Converse com a TRIS pelo WhatsApp" })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
 
@@ -38,6 +43,33 @@ test("seasonal copy preserves the current sections, direct contact and mobile He
 test("comparison, lightboxes, complete gallery photos and deadline FAQ stay usable", async ({ page }) => {
   const slider = page.getByRole("slider", { name: "Arraste para comparar as imagens antes e depois" });
   await slider.scrollIntoViewIfNeeded();
+  // Measured pupil centers in the original 768×1024 reference previews.
+  // Compare their displayed coordinates after uniform geometric registration.
+  const eyes = await page.locator("#results img").evaluateAll((images) => {
+    return images.filter((image) => /frontal-(antes|depois)\.jpg$/.test(image.getAttribute("src") ?? ""))
+      .map((element) => {
+        const image = element as HTMLImageElement;
+        const before = image.src.endsWith("frontal-antes.jpg");
+        const points = before ? [[273, 411], [491, 414]] : [[277, 403], [489, 402]];
+        const style = getComputedStyle(image);
+        const origin = style.transformOrigin.split(" ").map(parseFloat);
+        const matrix = new DOMMatrix(style.transform);
+        const parent = image.parentElement!.getBoundingClientRect();
+        return {
+          before,
+          points: points.map(([x, y]) => {
+            const point = new DOMPoint(x / 768 * image.clientWidth - origin[0], y / 1024 * image.clientHeight - origin[1]).matrixTransform(matrix);
+            return { x: parent.x + origin[0] + point.x, y: parent.y + origin[1] + point.y };
+          }),
+        };
+      });
+  });
+  const beforeEyes = eyes.find((image) => image.before)!.points;
+  const afterEyes = eyes.find((image) => !image.before)!.points;
+  for (let index = 0; index < 2; index++) {
+    expect(Math.abs(beforeEyes[index].x - afterEyes[index].x)).toBeLessThan(2);
+    expect(Math.abs(beforeEyes[index].y - afterEyes[index].y)).toBeLessThan(2);
+  }
   await slider.focus();
   await page.keyboard.press("ArrowRight");
   await expect(slider).toHaveValue("51");
@@ -88,23 +120,9 @@ test("decorative effects respect reduced motion", async ({ page }) => {
 test("light moves along the border without rotating it over the photographs", async ({ page, isMobile }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await expect(page.locator(".light-border-frame")).toHaveCount(10);
-  await expect(page.locator(".brand-arc-breathe")).toHaveCount(4);
-  for (const section of ["hero", "results"]) {
-    const positions = await page.locator(`#${section} .arc-glint`).evaluate((element) => {
-      const animation = element.getAnimations().find(
-        (item) => item instanceof CSSAnimation && item.animationName === "arc-glint-forward",
-      );
-      if (!animation) throw new Error("O arco deve avançar da esquerda para a direita.");
-      animation.pause();
-      animation.currentTime = 800;
-      const start = element.getBoundingClientRect().x;
-      animation.currentTime = 6400;
-      const end = element.getBoundingClientRect().x;
-      animation.play();
-      return { start, end };
-    });
-    expect(positions.end).toBeGreaterThan(positions.start);
-  }
+  await expect(page.locator(".tris-continuous-beam")).toHaveCount(1);
+  await expect(page.locator(".brand-arc-breathe")).toHaveCount(0);
+  await expect(page.locator(".tris-beam-core")).toHaveAttribute("stroke-width", "2.9");
   const frame = page.locator("#results .light-border-frame").first();
   await frame.scrollIntoViewIfNeeded();
   const border = () => frame.evaluate((element) => {
@@ -126,5 +144,53 @@ test("light moves along the border without rotating it over the photographs", as
     await primary.hover();
     expect(await primary.evaluate((element) => getComputedStyle(element, "::after").animationName))
       .toBe("light-sweep-hover");
+  }
+});
+
+test("one continuous beam reaches the footer after FAQ changes and viewport resizing", async ({ page }) => {
+  const beam = page.locator(".tris-continuous-beam");
+  await expect(beam).toHaveCSS("pointer-events", "none");
+  const dimensions = () => beam.evaluate((element) => {
+    const svg = element as SVGSVGElement;
+    const core = svg.querySelector<SVGPathElement>(".tris-beam-core")!;
+    const root = svg.parentElement!;
+    const end = core.getPointAtLength(core.getTotalLength());
+    return {
+      gap: Math.abs(svg.viewBox.baseVal.height - root.getBoundingClientRect().height),
+      endGap: Math.abs(end.y - root.getBoundingClientRect().height),
+      widthGap: Math.abs(svg.viewBox.baseVal.width - root.clientWidth),
+      height: svg.viewBox.baseVal.height,
+      starts: (core.getAttribute("d")!.match(/M/g) ?? []).length,
+    };
+  });
+  await expect.poll(async () => (await dimensions()).endGap).toBeLessThan(2);
+  expect((await dimensions()).starts).toBe(1);
+  const original = (await dimensions()).height;
+  await page.getByRole("button", { name: /Dá pra fazer até sábado/ }).click();
+  await expect.poll(async () => (await dimensions()).height).toBeGreaterThan(original);
+  await expect.poll(async () => (await dimensions()).gap).toBeLessThan(2);
+  await page.setViewportSize({ width: 720, height: 1000 });
+  await expect.poll(async () => (await dimensions()).widthGap).toBeLessThan(2);
+  await expect.poll(async () => (await dimensions()).endGap).toBeLessThan(2);
+});
+
+test("official Street View is embedded in the real landing page with touch protection", async ({ page, isMobile }) => {
+  // External requests are blocked in this suite; assert production wiring and
+  // interaction gating here, while the Google panorama is checked separately.
+  const panorama = page.getByTitle("Street View 360° da clínica TRIS", { exact: true });
+  await expect(panorama).toHaveCount(1);
+  const source = new URL((await panorama.getAttribute("src"))!);
+  expect(source.origin).toBe("https://www.google.com");
+  expect(source.pathname).toBe("/maps/embed");
+  expect(source.searchParams.get("pb")).toContain("!1sCAoSHENJQUJJaEFRYWNjX2xGRTVVMU05U3ktSzdCc1A.");
+  await panorama.scrollIntoViewIfNeeded();
+  if (isMobile) {
+    await expect(panorama).toHaveCSS("pointer-events", "none");
+    await page.getByRole("button", { name: "Toque para navegar no Street View 360°", exact: true }).click();
+    await expect(panorama).toHaveCSS("pointer-events", "auto");
+    await page.getByRole("button", { name: "Encerrar 360°", exact: true }).click();
+    await expect(panorama).toHaveCSS("pointer-events", "none");
+  } else {
+    await expect(panorama).toHaveCSS("pointer-events", "auto");
   }
 });

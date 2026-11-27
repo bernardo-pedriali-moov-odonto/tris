@@ -1,7 +1,6 @@
 import { ArrowUpRight, Instagram } from "lucide-react";
 import { FadeIn } from "@/components/FadeIn";
 import { SmartImage } from "@/components/SmartImage";
-import { BrandLightArc } from "@/components/BrandLightArc";
 import { LightBorderFrame } from "@/components/LightBorderFrame";
 import { EditorialDivider } from "@/components/SeasonalDetails";
 import { siteConfig } from "@/config/siteConfig";
@@ -9,7 +8,6 @@ import { siteConfig } from "@/config/siteConfig";
 export function Specialist() {
   return (
     <section id="specialist" className="relative overflow-hidden bg-[#181310] px-5 py-24 text-[#f7f2ea] md:px-10 md:py-32">
-      <BrandLightArc className="right-[-24%] top-[-16%] h-[125%] w-[76%]" />
       <div className="relative z-10 mx-auto grid max-w-[1180px] items-center gap-12 md:grid-cols-[.82fr_1.18fr] md:gap-20">
         <FadeIn className="relative mx-auto w-full max-w-[430px]">
           <LightBorderFrame className="relative aspect-[3/4] w-full" innerClassName="bg-[#221b16]">

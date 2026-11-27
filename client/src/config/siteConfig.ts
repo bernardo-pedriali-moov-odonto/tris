@@ -5,16 +5,17 @@ export const siteConfig = {
   leadDoctor: "Dr. Gabriel Lalla",
   cro: "[CRO NÃO INFORMADO]",
   specialties: [] as string[],
-  whatsappNumber: "5500000000000",
+  whatsappNumber: "5544988468852",
+  phoneDisplay: "(44) 98846-8852",
   campaignDeadline: "19 de dezembro",
   instagramClinic: "https://www.instagram.com/tris.odontologia/",
   instagramDoctor: "https://www.instagram.com/drgabriel.lalla/",
-  address: "[ENDEREÇO COMPLETO A CONFIGURAR]",
+  address: "R. Pioneiro Exaltino Pereira Boa Sorte, 1328 - Jardim Sao Clemente, Maringá - PR, 87062-005",
   hours: "[HORÁRIOS DE ATENDIMENTO A CONFIGURAR]",
   mapsEmbedUrl: "",
-  // Google Maps: Compartilhar > Incorporar imagem > copie somente o src do iframe 360°.
+  // Endereço oficial copiado de Compartilhar > Incorporar um mapa, no panorama.
   // Não cole o link maps.app.goo.gl aqui: esse link não permite incorporação.
-  streetViewEmbedUrl: "",
+  streetViewEmbedUrl: "https://www.google.com/maps/embed?pb=!4v1795808431851!6m8!1m7!1sCAoSHENJQUJJaEFRYWNjX2xGRTVVMU05U3ktSzdCc1A.!2m2!1d-23.46030851398873!2d-51.9583410016895!3f179.8!4f8.329999999999998!5f0.5109000828902961",
   googleMapsLink: "https://maps.app.goo.gl/kG6uJMbMzxTd4DCc8",
   googleMapsDirectionsLink: "https://www.google.com/maps/dir/?api=1&destination=-23.4603085%2C-51.958341",
   doctorCareImage: "/images/dr-gabriel-atendimento.jpg",
@@ -125,6 +126,12 @@ export const siteConfig = {
   featuredBeforeAfter: {
     frontBefore: "/images/antes-depois-frontal-antes.jpg",
     frontAfter: "/images/antes-depois-frontal-depois.jpg",
+    // Align pupil centers/eye spacing geometrically; original clinical files
+    // stay untouched and lightboxes continue to show the original photographs.
+    frontAlignment: {
+      before: "object-top origin-[49.74%_40.28%] rotate-[-0.79deg] scale-[1.02]",
+      after: "object-top origin-[49.87%_39.31%] translate-x-[-0.13%] translate-y-[0.98%] rotate-[0.27deg] scale-[1.0489]",
+    },
     angle45: "/images/antes-depois-angulo-45.jpg",
     title: "Reestruturação facial com foco em naturalidade",
     highlights: [

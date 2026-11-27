@@ -1,7 +1,6 @@
 import { ArrowDown, ArrowUpRight, ShieldCheck } from "lucide-react";
 import { FadeIn } from "@/components/FadeIn";
 import { SmartImage } from "@/components/SmartImage";
-import { BrandLightArc } from "@/components/BrandLightArc";
 import { LightBorderFrame } from "@/components/LightBorderFrame";
 import { ShimmerButton } from "@/components/ShimmerButton";
 import { EditorialStar, SeasonalBadge, SeasonalBokeh } from "@/components/SeasonalDetails";
@@ -16,7 +15,6 @@ export function Hero() {
       </div>
       <div className="absolute inset-0 bg-[#16120f]/60 md:hidden" />
       <div className="absolute inset-0 bg-gradient-to-b from-[#16120f]/80 via-[#16120f]/60 to-[#16120f] md:hidden" />
-      <BrandLightArc direction="left-to-right" className="left-[-20%] top-[-8%] h-[115%] w-[92%] opacity-50 md:left-[-5%] md:w-[62%] md:opacity-100" />
       <SeasonalBokeh className="opacity-80" />
       <div className="relative z-10 mx-auto grid max-w-[1440px] items-center gap-12 px-5 md:grid-cols-[1.06fr_.94fr] md:gap-8 md:px-10">
         <div className="relative z-10 max-w-[720px] py-6 md:py-10">
