@@ -32,3 +32,9 @@ O feixe de luz deve continuar até o final da página, sem quebras entre as seç
 **Why:** O usuário pediu explicitamente continuidade até o rodapé e corrigiu a intensidade da luz atrás das letras.
 
 **How to apply:** Tratar a luz como um fundo contínuo da página, não como arcos independentes recortados por seção; manter textos e fotos acima dela.
+
+No celular, o cabeçalho deve permanecer no início do documento, sem acompanhar a rolagem; textos, logotipo e botões devem ficar centralizados.
+
+**Why:** O usuário pediu “fixo, não deve seguir a tela”; foi interpretado como parado no topo da página, não preso à janela durante a rolagem.
+
+**How to apply:** Não reintroduzir cabeçalho sticky/fixed no mobile. Preservar a legibilidade da faixa de Natal sem cortar o texto em telas pequenas.

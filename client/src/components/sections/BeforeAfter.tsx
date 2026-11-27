@@ -27,9 +27,9 @@ function FrontComparison({ onOpen }: { onOpen: (image: LightboxImage) => void })
         <span className="pointer-events-none absolute left-4 top-4 z-10 border border-[#e6c38a]/35 bg-[#16120f]/75 px-3 py-2 text-[8px] uppercase tracking-[.17em] text-[#f7f2ea]">Antes</span>
         <span className="pointer-events-none absolute right-4 top-4 z-10 border border-[#e6c38a]/40 bg-[#16120f]/80 px-3 py-2 text-[8px] uppercase tracking-[.17em] text-[#e6c38a]">Depois</span>
         <input type="range" min="1" max="99" value={position} aria-label="Arraste para comparar as imagens antes e depois" aria-valuetext={`${position}% da imagem antes`} onChange={(event) => setPosition(Number(event.currentTarget.value))} className="comparison-range absolute inset-0 z-20 h-full w-full cursor-ew-resize opacity-0" />
-        <button type="button" onClick={() => onOpen({ src: images.frontAfter, alt: "Paciente após o tratamento, vista frontal", title: "Resultado frontal · Depois" })} aria-label="Ampliar fotografia frontal" className="absolute bottom-4 right-4 z-30 border border-[#e6c38a]/30 bg-[#16120f]/85 px-3 py-2 text-[8px] uppercase tracking-[.14em] text-[#f7f2ea] transition hover:text-[#e6c38a]">Ampliar</button>
+        <button type="button" onClick={() => onOpen({ src: images.frontAfter, alt: "Paciente após o tratamento, vista frontal", title: "Resultado frontal · Depois" })} aria-label="Ampliar fotografia frontal" className="absolute bottom-4 right-4 z-30 min-h-11 border border-[#e6c38a]/30 bg-[#16120f]/85 px-3 py-2 text-xs uppercase tracking-[.1em] text-[#f7f2ea] transition hover:text-[#e6c38a]">Ampliar</button>
       </LightBorderFrame>
-      <p className="mt-3 text-[9px] uppercase tracking-[.14em] text-[#6a5b4e]">Arraste para comparar o resultado frontal</p>
+       <p className="mt-3 text-center text-[10px] uppercase tracking-[.12em] text-[#6a5b4e]">Arraste para comparar o resultado frontal</p>
     </div>
   );
 }
@@ -42,33 +42,33 @@ export function BeforeAfter() {
     <section id="results" className="relative overflow-hidden bg-[#f3ece2] px-5 py-24 text-[#3b2d23] md:px-10 md:py-32">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(197,154,91,.1),transparent_55%)]" />
       <div className="relative z-10 mx-auto max-w-[1280px]">
-        <FadeIn className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-          <div><span className="editorial-label !text-[#815d37]">{siteConfig.copy.resultEyebrow}</span><h2 className="section-title mt-5 max-w-[760px]">{siteConfig.copy.resultTitle} <em className="text-[#815d37]">{siteConfig.copy.resultEmphasis}</em></h2><p className="mt-5 max-w-xl text-sm leading-relaxed text-[#6a5b4e]">{siteConfig.copy.resultIntro}</p></div>
+        <FadeIn className="flex flex-col justify-between gap-8 text-center md:flex-row md:items-end md:text-left">
+          <div><span className="editorial-label !text-[#815d37]">{siteConfig.copy.resultEyebrow}</span><h2 className="section-title mx-auto mt-5 max-w-[760px] md:mx-0">{siteConfig.copy.resultTitle} <em className="text-[#815d37]">{siteConfig.copy.resultEmphasis}</em></h2><p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-[#6a5b4e] md:mx-0">{siteConfig.copy.resultIntro}</p></div>
         </FadeIn>
         <div className="mt-12 grid gap-10 md:grid-cols-[minmax(0,3fr)_minmax(290px,2fr)] md:gap-12">
           <FadeIn><FrontComparison onOpen={setSelected} /></FadeIn>
           <FadeIn delay={0.1} className="flex flex-col">
-            <button type="button" onClick={() => setSelected({ src: featured.angle45, alt: "Comparação clínica em ângulo de 45 graus, antes acima e depois abaixo", title: "Detalhe em Ângulo 45°" })} aria-label="Ampliar comparação em ângulo de 45 graus" className="group block w-full text-left">
+            <button type="button" onClick={() => setSelected({ src: featured.angle45, alt: "Comparação clínica em ângulo de 45 graus, antes acima e depois abaixo", title: "Detalhe em Ângulo 45°" })} aria-label="Ampliar comparação em ângulo de 45 graus" className="group block w-full text-center md:text-left">
               <LightBorderFrame className="block w-full" innerClassName="relative aspect-[4/5] bg-[#eee5d9]">
                 <SmartImage src={featured.angle45} label="Comparativo clínico em ângulo de 45 graus" alt="Comparação em ângulo de 45 graus: antes na parte superior e depois na parte inferior" fit="contain" className="absolute inset-0" />
-                <span className="absolute bottom-0 left-0 right-0 flex items-center justify-between bg-gradient-to-t from-[#16120f]/90 to-transparent px-4 pb-4 pt-14 text-left text-[8px] uppercase tracking-[.13em] text-[#f7f2ea]">
+                <span className="absolute bottom-0 left-0 right-0 flex items-center justify-center gap-3 bg-gradient-to-t from-[#16120f]/90 to-transparent px-4 pb-4 pt-14 text-center text-xs uppercase tracking-[.1em] text-[#f7f2ea]">
                   <span>Detalhe em Ângulo 45° · Antes (topo) e Depois (base)</span><ArrowUpRight size={14} className="shrink-0 text-[#e6c38a] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </span>
               </LightBorderFrame>
             </button>
-            <div className="mt-8 border-t border-[#3b2d23]/15 pt-7">
-              <p className="text-[9px] uppercase tracking-[.18em] text-[#815d37]">Análise clínica</p>
+            <div className="mt-8 border-t border-[#3b2d23]/15 pt-7 text-center md:text-left">
+              <p className="text-[10px] uppercase tracking-[.15em] text-[#815d37]">Análise clínica</p>
               <h3 className="display-serif mt-3 text-3xl leading-tight text-[#3b2d23]">{featured.title}</h3>
               <ul className="mt-6 space-y-4">
-                {featured.highlights.map((highlight) => <li key={highlight} className="flex gap-3 text-xs leading-relaxed text-[#6a5b4e]"><Check size={15} strokeWidth={1.5} className="mt-0.5 shrink-0 text-[#815d37]" /><span>{highlight}</span></li>)}
+                {featured.highlights.map((highlight) => <li key={highlight} className="flex items-start justify-center gap-3 text-center text-sm leading-relaxed text-[#6a5b4e] md:justify-start md:text-left"><Check size={15} strokeWidth={1.5} className="mt-0.5 shrink-0 text-[#815d37]" /><span>{highlight}</span></li>)}
               </ul>
-              <ShimmerButton href={whatsappHref} target={whatsappHref.startsWith("https://") ? "_blank" : undefined} rel={whatsappHref.startsWith("https://") ? "noreferrer" : undefined} className="mt-8 min-h-12 justify-between gap-5 bg-[#c59a5b] px-5 py-3 text-[9px] uppercase tracking-[.12em] text-[#16120f] transition-colors hover:bg-[#e6c38a]">
+              <ShimmerButton href={whatsappHref} target={whatsappHref.startsWith("https://") ? "_blank" : undefined} rel={whatsappHref.startsWith("https://") ? "noreferrer" : undefined} className="mt-8 min-h-12 w-full justify-center gap-3 bg-[#c59a5b] px-4 py-3 text-[12px] font-semibold uppercase tracking-[.08em] text-[#16120f] transition-colors hover:bg-[#e6c38a]">
                 <span>Quero avaliar o que é indicado para o meu rosto</span><ArrowUpRight size={15} strokeWidth={1.5} />
               </ShimmerButton>
             </div>
           </FadeIn>
         </div>
-        <p className="mt-14 border-t border-[#3b2d23]/15 pt-5 text-[10px] leading-relaxed text-[#6a5b4e]">{siteConfig.copy.resultDisclaimer}</p>
+        <p className="mt-14 border-t border-[#3b2d23]/15 pt-5 text-center text-[11px] leading-relaxed text-[#6a5b4e] md:text-left">{siteConfig.copy.resultDisclaimer}</p>
       </div>
       <Dialog.Root open={!!selected} onOpenChange={(open) => { if (!open) setSelected(null); }}>
         <Dialog.Portal>

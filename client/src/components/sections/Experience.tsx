@@ -15,19 +15,19 @@ export function Experience() {
   return (
     <section id="experience" className="bg-[#faf6f0] px-5 py-24 text-[#3b2d23] md:px-10 md:py-32">
       <div className="mx-auto max-w-[1280px]">
-        <FadeIn className="grid gap-8 md:grid-cols-[.8fr_1.2fr] md:items-end">
+        <FadeIn className="grid gap-8 text-center md:grid-cols-[.8fr_1.2fr] md:items-end md:text-left">
           <div><span className="editorial-label">{siteConfig.copy.experienceEyebrow}</span><h2 className="section-title mt-5">{siteConfig.copy.experienceTitle} <em className="text-[#a77b4b]">{siteConfig.copy.experienceEmphasis}</em></h2></div>
-          <div className="flex items-end justify-between gap-6"><p className="max-w-md text-sm leading-[1.9] text-[#6a5b4e]">{siteConfig.copy.experienceIntro}</p><span className="hidden font-mono text-[9px] text-[#a77b4b] md:block">01 — 05</span></div>
+          <div className="flex items-end justify-center gap-6 md:justify-between"><p className="max-w-md text-sm leading-[1.9] text-[#6a5b4e]">{siteConfig.copy.experienceIntro}</p><span className="hidden font-mono text-[9px] text-[#a77b4b] md:block">01 — 05</span></div>
         </FadeIn>
         <div className="mt-12 grid items-start gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {siteConfig.clinicGallery.map((item, index) => <FadeIn key={item.src} delay={index * .06}>
-            <button type="button" onClick={() => openImage(item)} aria-label={`Ampliar: ${item.title}`} className="group block w-full bg-[#f3ece2] text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c59a5b]">
+            <button type="button" onClick={() => openImage(item)} aria-label={`Ampliar: ${item.title}`} className="group block w-full bg-[#f3ece2] text-center transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c59a5b] md:text-left">
               <LightBorderFrame className="aspect-[9/16] w-full" innerClassName="bg-[#f3ece2]">
                 <SmartImage src={item.src} label={item.title} alt={`${item.title}. ${item.caption}`} fit="contain" tone="light" className="absolute inset-0" />
               </LightBorderFrame>
               <span className="block px-4 py-5">
-                <span className="flex items-start justify-between gap-3"><span className="display-serif text-xl leading-tight">{item.title}</span><ArrowUpRight size={15} strokeWidth={1.4} className="mt-1 shrink-0 text-[#8a6844]" /></span>
-                <span className="mt-3 block text-[11px] leading-relaxed text-[#6a5b4e]">{item.caption}</span>
+                <span className="flex items-start justify-center gap-2 md:justify-between"><span className="display-serif text-xl leading-tight">{item.title}</span><ArrowUpRight size={15} strokeWidth={1.4} className="mt-1 hidden shrink-0 text-[#8a6844] md:block" /></span>
+                <span className="mt-3 block text-xs leading-relaxed text-[#6a5b4e]">{item.caption}</span>
               </span>
             </button>
           </FadeIn>)}

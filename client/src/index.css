@@ -132,6 +132,19 @@
      the one-pixel edge instead of sweeping diagonally across clinical photos. */
   @keyframes border-beam { to { --beam-angle: 360deg; } }
   .shimmer-button { position: relative; isolation: isolate; overflow: hidden; }
+  .shimmer-button > span { max-width: 100%; flex-wrap: nowrap; text-align: center; font-size: clamp(12px, 3.25vw, 14px); line-height: 1.35; }
+  .shimmer-button svg { flex-shrink: 0; }
+  @media (max-width: 767px) {
+    .tris-page-shell .shimmer-button {
+      min-height: 64px;
+      width: 100%;
+      max-width: 360px;
+      margin-inline: auto;
+      justify-content: center;
+      padding: 12px 16px;
+      text-align: center;
+    }
+  }
   .shimmer-button::before {
     content: "";
     position: absolute;

@@ -20,7 +20,7 @@ export const siteConfig = {
   googleMapsDirectionsLink: "https://www.google.com/maps/dir/?api=1&destination=-23.4603085%2C-51.958341",
   doctorCareImage: "/images/dr-gabriel-atendimento.jpg",
   showAdditionalSpotlight: false,
-  campaignLabel: "Edição Especial · Natal & Virada 2027",
+  campaignLabel: "Condição especial de Natal",
   copy: {
     heroEyebrow: "Harmonização orofacial",
     heroTitle: "Comece 2027 com a autoestima renovada",
@@ -87,7 +87,7 @@ export const siteConfig = {
     form: "Olá! Vim pelo site da TRIS e gostaria de conversar sobre uma avaliação."
   } satisfies Record<WhatsAppSource, string>,
   navigation: [
-    { label: "Campanha", href: "#hero" },
+    { label: "Início", href: "#hero" },
     { label: "Antes e depois", href: "#results" },
     { label: "Protocolos", href: "#protocols" },
     { label: "A experiência", href: "#experience" },

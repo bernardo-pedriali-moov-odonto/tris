@@ -31,7 +31,7 @@ test("seasonal copy preserves the current sections, direct contact and mobile He
   await expect(page.locator("#contact")).toContainText("Segunda a sexta: 9h às 12h e 13h30 às 18h");
   await expect(page.locator("#contact")).toContainText("Sábado: 9h às 12h");
   await expect(page.locator("#specialist")).toContainText("CRO 34109");
-  await expect(page.locator("footer")).toContainText("CRO 34109");
+  await expect(page.locator("footer")).not.toContainText("Responsável técnico");
   await expect(page.locator("#contact").getByRole("link", { name: "Conversar no WhatsApp", exact: true }))
     .toHaveAttribute("href", /^https:\/\/wa\.me\/5544988468852\?text=/);
   await expect(page.getByRole("link", { name: "Converse com a TRIS pelo WhatsApp" })).toBeVisible();
@@ -42,6 +42,47 @@ test("seasonal copy preserves the current sections, direct contact and mobile He
     await expect(image).toHaveAttribute("src", "/images/dr-gabriel-atendimento.jpg");
     await expect(image).toHaveCount(1);
   }
+});
+
+test("updated header, treatment cards and minimal footer remain responsive", async ({ page, isMobile }) => {
+  const nav = page.getByRole("navigation", { name: "Navegação principal" });
+  const hero = page.locator("#hero");
+  const protocols = page.locator("#protocols");
+  await expect(hero).not.toContainText("Harmonização orofacial");
+  await expect(protocols.getByRole("tab")).toHaveCount(0);
+  await expect(protocols.getByRole("tabpanel")).toHaveCount(0);
+  await expect(protocols.getByRole("button", { expanded: false })).toHaveCount(0);
+  for (const title of ["Contorno & expressão natural", "Sustentação & colágeno", "Pele luminosa"]) {
+    await expect(protocols.getByRole("heading", { name: title, exact: true })).toBeVisible();
+  }
+  await expect(protocols.getByText("Toxina botulínica", { exact: true })).toBeVisible();
+  await expect(protocols.getByText("Fios APTOS", { exact: true })).toBeVisible();
+  const footer = page.locator("footer");
+  await expect(footer.getByText("Explore", { exact: true })).toHaveCount(0);
+  await expect(footer.getByText("Acompanhe", { exact: true })).toHaveCount(0);
+  await expect(footer.getByRole("link", { name: "Protocolos", exact: true })).toHaveCount(0);
+  await expect(nav).toHaveCSS("background-color", "rgb(197, 154, 91)");
+  if (isMobile) {
+    await expect(page.locator(".campaign-topbar")).toContainText("Condição especial de Natal");
+    await expect(hero.locator("h1")).toHaveCSS("text-align", "center");
+    await page.getByRole("button", { name: "Abrir menu", exact: true }).click();
+    await expect(nav.getByRole("link", { name: /^Início/ })).toBeVisible();
+    await expect(nav.getByRole("link", { name: /^Campanha/ })).toHaveCount(0);
+    await page.getByRole("button", { name: "Fechar menu", exact: true }).click();
+    await page.evaluate(() => window.scrollTo(0, 600));
+    await expect.poll(() => nav.evaluate((element) => element.getBoundingClientRect().bottom)).toBeLessThan(0);
+    await page.setViewportSize({ width: 320, height: 740 });
+    await page.evaluate(() => window.scrollTo(0, 0));
+    const topbar = page.locator(".campaign-topbar");
+    expect(await topbar.evaluate((element) => element.scrollWidth <= element.clientWidth && element.scrollHeight <= element.clientHeight + 1)).toBe(true);
+    for (const button of await hero.locator(".shimmer-button").all()) {
+      await expect(button).toHaveCSS("text-align", "center");
+      expect(await button.evaluate((element) => parseFloat(getComputedStyle(element).fontSize))).toBeGreaterThanOrEqual(12);
+    }
+  } else {
+    await expect(nav.getByRole("link", { name: "Início", exact: true })).toBeVisible();
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
 });
 
 test("comparison, lightboxes, complete gallery photos and deadline FAQ stay usable", async ({ page }) => {
