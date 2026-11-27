@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      body { margin: 0; background: #ddd; }
+      button { width: 100%; height: 300px; touch-action: none; }
+    </style>
+  </head>
+  <body>
+    <button type="button">Interações: 0</button>
+    <script>
+      let count = 0;
+      const button = document.querySelector("button");
+      button.addEventListener("click", () => {
+        button.textContent = `Interações: ${++count}`;
+      });
+      // Like an embedded map, consume gestures instead of scrolling the parent.
+      document.addEventListener("touchmove", (event) => event.preventDefault(), { passive: false });
+      document.addEventListener("wheel", (event) => event.preventDefault(), { passive: false });
+    </script>
+  </body>
+</html>
