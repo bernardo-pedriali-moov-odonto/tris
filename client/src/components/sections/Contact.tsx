@@ -1,6 +1,7 @@
 import { ArrowUpRight, Instagram, MapPin, Clock3, Phone } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import { getWhatsAppHref, siteConfig } from "@/config/siteConfig";
+import { LocationMap } from "@/components/LocationMap";
 
 export function Contact() {
   const whatsappHref = getWhatsAppHref("form");
@@ -18,8 +19,7 @@ export function Contact() {
             <div className="flex gap-4"><Clock3 size={17} className="mt-0.5 shrink-0 text-[#e6c38a]" strokeWidth={1.4} /><div><p className="text-[9px] uppercase tracking-[.16em] text-[#e6c38a]">Horários</p><p className="mt-1 text-sm text-[#bfb4a6]">{siteConfig.hours}</p></div></div>
             <div className="flex gap-4"><Phone size={17} className="mt-0.5 shrink-0 text-[#e6c38a]" strokeWidth={1.4} /><div><p className="text-[9px] uppercase tracking-[.16em] text-[#e6c38a]">WhatsApp</p><p className="mt-1 text-sm text-[#bfb4a6]">{phoneReady ? siteConfig.whatsappNumber : "[NÚMERO A CONFIGURAR]"}</p></div></div>
           </div>
-          {siteConfig.mapsEmbedUrl ? <iframe title="Localização da clínica TRIS" src={siteConfig.mapsEmbedUrl} loading="lazy" className="mt-8 h-48 w-full border border-[#e6c38a]/20 grayscale" /> : <div className="mt-8 flex h-36 items-center justify-between border border-[#e6c38a]/20 bg-[radial-gradient(ellipse_at_70%_40%,rgba(197,154,91,.1),transparent_58%)] p-5"><div><p className="text-[9px] uppercase tracking-[.16em] text-[#e6c38a]">Localização</p><p className="mt-2 text-xs text-[#bfb4a6]">{siteConfig.copy.locationPending}</p></div><MapPin size={25} className="text-[#e6c38a]/55" strokeWidth={1.2} /></div>}
-          <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(siteConfig.address.startsWith("[") ? siteConfig.clinicName : siteConfig.address)}`} target="_blank" rel="noreferrer" className="mt-5 inline-block text-xs text-[#e6c38a] underline underline-offset-4">Consultar no Google Maps</a>
+          <LocationMap />
           <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
             <a href={siteConfig.instagramClinic} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-[9px] uppercase tracking-[.13em] text-[#bfb4a6] hover:text-[#e6c38a]"><Instagram size={14} /> @tris.odontologia</a>
             <a href={siteConfig.instagramDoctor} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-[9px] uppercase tracking-[.13em] text-[#bfb4a6] hover:text-[#e6c38a]"><Instagram size={14} /> @drgabriel.lalla</a>

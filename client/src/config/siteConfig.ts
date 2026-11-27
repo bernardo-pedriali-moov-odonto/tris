@@ -12,6 +12,12 @@ export const siteConfig = {
   address: "[ENDEREÇO COMPLETO A CONFIGURAR]",
   hours: "[HORÁRIOS DE ATENDIMENTO A CONFIGURAR]",
   mapsEmbedUrl: "",
+  // Google Maps: Compartilhar > Incorporar imagem > copie somente o src do iframe 360°.
+  // Não cole o link maps.app.goo.gl aqui: esse link não permite incorporação.
+  streetViewEmbedUrl: "",
+  googleMapsLink: "https://maps.app.goo.gl/kG6uJMbMzxTd4DCc8",
+  googleMapsDirectionsLink: "https://www.google.com/maps/dir/?api=1&destination=-23.4603085%2C-51.958341",
+  doctorCareImage: "/images/dr-gabriel-atendimento.jpg",
   showAdditionalSpotlight: false,
   campaignLabel: "Campanha de Final de Ano · 2027",
   copy: {
@@ -38,10 +44,9 @@ export const siteConfig = {
     resultEyebrow: "Resultados reais · Naturalidade",
     resultTitle: "Equilíbrio que se nota no espelho,",
     resultEmphasis: "sem parecer que você fez.",
-    resultIntro: "Quando os casos forem liberados pela clínica, você poderá explorar cada comparação. Nenhum resultado é prometido: cada rosto e planejamento são únicos.",
-    resultFilters: ["Todos", "Harmonização Facial", "Preenchimento Labial", "Toxina & Rejuvenescimento", "Pele & Colágeno"],
-    resultDisclaimer: "As imagens de casos clínicos reais serão publicadas mediante autorização. Os resultados variam conforme a anatomia e o planejamento individual de cada paciente.",
-    resultCta: "Quero avaliar um caso parecido",
+    resultIntro: "Um olhar individual para o rosto como um todo. Explore o resultado frontal e os detalhes em ângulo deste caso clínico.",
+    resultDisclaimer: "Caso clínico real autorizado pela paciente. Os resultados variam conforme a anatomia e o planejamento individual definido em avaliação.",
+    resultCta: "Quero avaliar o que é indicado para o meu rosto",
     protocolEyebrow: "Protocolos & cuidado da pele",
     protocolTitle: "O que faz sentido",
     protocolEmphasis: "para você.",
@@ -84,7 +89,7 @@ export const siteConfig = {
   },
   whatsappMessages: {
     hero: "Olá! Gostaria de conversar sobre uma avaliação de harmonização natural para o final de ano.",
-    beforeAfter: "Olá! Gostaria de avaliar um caso semelhante aos resultados apresentados no site.",
+    beforeAfter: "Olá! Vim pelo estudo de caso da TRIS. Quero avaliar o que é indicado para o meu rosto.",
     protocols: "Olá! Gostaria de entender qual protocolo pode fazer sentido para mim.",
     urgency: "Olá! Quero consultar a disponibilidade de avaliação antes do final do ano.",
     floating: "Olá! Encontrei a TRIS pelo site e gostaria de tirar uma dúvida.",
@@ -120,18 +125,24 @@ export const siteConfig = {
       procedures: ["Clareamento dental em consultório e caseiro", "Gengivoplastia / gengivectomia", "Próteses", "Implantes", "Restaurações", "Profilaxia", "Bruxismo e ronco"]
     }
   ],
-  experience: [
-    { title: "Conforto durante o cuidado", caption: "Cadeira de massagem e TV", file: "clinica-cadeira-massagem.jpg" },
-    { title: "Respiro e luz natural", caption: "Vista para o jardim de inverno", file: "clinica-jardim-inverno.jpg" },
-    { title: "Boas-vindas em cada detalhe", caption: "Menu exclusivo de recepção", file: "clinica-menu-exclusivo.jpg" },
-    { title: "Tempo para você", caption: "Ambiente amplo e atendimento próximo", file: "clinica-ambiente.jpg" }
+  clinicGallery: [
+    { title: "Arquitetura pensada para acolher desde a chegada", caption: "A experiência começa na chegada", src: "/images/clinica-fachada.jpg", imageClassName: "object-center" },
+    { title: "Ambiente Amplo e Design em Arcos", caption: "Privacidade, divisórias contemporâneas e iluminação acolhedora", src: "/images/clinica-sala-arcos.jpg", imageClassName: "object-center" },
+    { title: "Vista para o Jardim de Inverno", caption: "Luz natural e contato visual com o verde durante o atendimento", src: "/images/clinica-jardim-inverno.jpg", imageClassName: "object-center" },
+    { title: "Cadeira de Massagem e TV no Teto", caption: "Conforto para relaxar durante o atendimento", src: "/images/clinica-sala-harmonizacao.jpg", imageClassName: "object-right-top scale-[1.06]" },
+    { title: "Menu Exclusivo e Detalhes de Acolhimento", caption: "Cuidado em cada detalhe", src: "/images/clinica-detalhe-acolhimento.jpg", imageClassName: "object-top" }
   ],
-  beforeAfterCases: [
-    { id: "caso-01", title: "Harmonização facial", category: "Harmonização Facial", description: "Planejamento global com preservação dos traços.", before: "antes-depois-01-antes.jpg", after: "antes-depois-01-depois.jpg" },
-    { id: "caso-02", title: "Preenchimento labial", category: "Preenchimento Labial", description: "Proporção e contorno respeitando a expressão.", before: "antes-depois-02-antes.jpg", after: "antes-depois-02-depois.jpg" },
-    { id: "caso-03", title: "Toxina & rejuvenescimento", category: "Toxina & Rejuvenescimento", description: "Suavização planejada sem apagar a naturalidade.", before: "antes-depois-03-antes.jpg", after: "antes-depois-03-depois.jpg" },
-    { id: "caso-04", title: "Pele & colágeno", category: "Pele & Colágeno", description: "Cuidado progressivo para textura e luminosidade.", before: "antes-depois-04-antes.jpg", after: "antes-depois-04-depois.jpg" }
-  ],
+  featuredBeforeAfter: {
+    frontBefore: "/images/antes-depois-frontal-antes.jpg",
+    frontAfter: "/images/antes-depois-frontal-depois.jpg",
+    angle45: "/images/antes-depois-angulo-45.jpg",
+    title: "Reestruturação facial com foco em naturalidade",
+    highlights: [
+      "Sustentação do terço médio e contorno mais descansado",
+      "Suavização de sulcos sem volume artificial",
+      "Expressão e traços originais preservados",
+    ],
+  },
   videoTestimonials: [
     { title: "Relato em vídeo 01", file: "relato-video-01.mp4", poster: "relato-video-01.jpg", source: "" },
     { title: "Relato em vídeo 02", file: "relato-video-02.mp4", poster: "relato-video-02.jpg", source: "" },

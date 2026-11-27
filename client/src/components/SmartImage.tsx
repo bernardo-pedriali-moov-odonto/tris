@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Image as ImageIcon } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 type SmartImageProps = {
   src: string;
@@ -17,7 +18,7 @@ export function SmartImage({ src, label, className = "", imageClassName = "", to
   const [failed, setFailed] = useState(placeholder);
   const light = tone === "light";
   return (
-    <div className={`smart-image relative isolate overflow-hidden ${light ? "smart-image-light" : "smart-image-dark"} ${className}`}>
+    <div className={cn(failed ? "smart-image" : "", "relative isolate overflow-hidden", light ? "smart-image-light" : "smart-image-dark", className)}>
       {!failed && <img src={src} alt={alt || label} loading={loading} onError={() => setFailed(true)} className={`absolute inset-0 h-full w-full ${fit === "contain" ? "object-contain" : "object-cover"} ${imageClassName}`} />}
       {failed && <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-5 text-center">
         <span className="flex h-11 w-11 items-center justify-center rounded-full border border-current/25"><ImageIcon size={17} strokeWidth={1.4} /></span>

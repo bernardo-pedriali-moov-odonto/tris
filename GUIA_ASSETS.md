@@ -16,25 +16,43 @@ Imagens são carregadas automaticamente na próxima visita/recarregamento. Não 
 | `images/destaque-editorial-tris.jpg` | Recebido — opcional, ativar `showAdditionalSpotlight` | 3:4 |
 | `images/hero-harmonizacao.jpg` | Aguardando — retrato principal e fundo mobile | 4:5 ou 3:4 |
 
-## Clínica — fotos aguardando envio
+## Clínica e atendimento — fotos recebidas e aplicadas
 
-| Arquivo em `client/public/images/` | Proporção |
+| Arquivo em `client/public/images/` | Uso e enquadramento |
 | --- | --- |
-| `clinica-cadeira-massagem.jpg` | 3:2 |
-| `clinica-jardim-inverno.jpg` | 3:2 |
-| `clinica-menu-exclusivo.jpg` | 3:2 |
-| `clinica-ambiente.jpg` | 3:2 |
+| `clinica-fachada.jpg` | Destaque largo da galeria e fallback da localização |
+| `clinica-sala-arcos.jpg` | Ambiente amplo com divisórias em arcos |
+| `clinica-jardim-inverno.jpg` | Sala com vista para o jardim de inverno |
+| `clinica-sala-harmonizacao.jpg` | Cadeira e TV: `object-right-top scale-[1.06]` |
+| `clinica-detalhe-acolhimento.jpg` | Luminária, painel e jardim: `object-top` |
+| `dr-gabriel-atendimento.jpg` | Manifesto, enquadramento 4:5 com posição central |
 
-## Antes e depois — todos aguardando envio e autorização
+As cinco fotos da clínica vieram em WebP e foram convertidas para os nomes JPEG solicitados. Todas podem ser ampliadas, mostrando a foto inteira sem o recorte do card.
 
-Todos os pares devem ter proporção 4:5, ângulo e iluminação consistentes.
+## Antes e depois — único caso real recebido
 
-| Antes em `client/public/images/` | Depois em `client/public/images/` |
+| Arquivo em `client/public/images/` | Uso |
 | --- | --- |
-| `antes-depois-01-antes.jpg` | `antes-depois-01-depois.jpg` |
-| `antes-depois-02-antes.jpg` | `antes-depois-02-depois.jpg` |
-| `antes-depois-03-antes.jpg` | `antes-depois-03-depois.jpg` |
-| `antes-depois-04-antes.jpg` | `antes-depois-04-depois.jpg` |
+| `antes-depois-frontal-antes.jpg` | Lado esquerdo do comparador frontal, proporção 3:4 |
+| `antes-depois-frontal-depois.jpg` | Lado direito do comparador frontal, proporção 3:4 |
+| `antes-depois-angulo-45.jpg` | Comparativo antes no topo e depois na base, com ampliação |
+
+Os JPEGs do caso clínico foram preservados sem retoque, alteração de cor ou recompressão. O arquivo recebido como `antes-depos-angulo-45` foi normalizado para o nome solicitado. A seção utiliza apenas `featuredBeforeAfter`, sem filtros ou casos adicionais.
+
+## Street View 360° e mapa
+
+O link enviado foi configurado em `googleMapsLink`: <https://maps.app.goo.gl/kG6uJMbMzxTd4DCc8>. O botão de rotas usa as coordenadas do mesmo link. Este link abre o Google Maps, mas **não é um endereço de incorporação**.
+
+Para incorporar o 360° dentro da página:
+
+1. Abra o panorama no Google Maps e procure **Compartilhar / Incorporar imagem**.
+2. Copie apenas o valor `src` do iframe gerado pelo Google.
+3. Cole-o em `streetViewEmbedUrl` em `client/src/config/siteConfig.ts`.
+4. Para o mapa tradicional, use **Compartilhar > Incorporar um mapa** e cole o `src` em `mapsEmbedUrl`.
+
+Não cole o iframe completo nem o link curto nesses campos. Ambos permanecem vazios até receber os endereços próprios de incorporação. Enquanto isso, a foto real da fachada aparece com links para o 360° e as rotas no Google Maps.
+
+Em celular/touch, o iframe começa bloqueado para não prender a rolagem. “Toque para navegar no Street View 360°” ativa a navegação; “Encerrar 360°” devolve a rolagem da página. Ao trocar de aba, a proteção é reativada. O mapa tradicional recebe a mesma proteção.
 
 ## Relatos — todos aguardando envio e autorização
 
