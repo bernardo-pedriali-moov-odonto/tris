@@ -14,7 +14,7 @@ Imagens são carregadas automaticamente na próxima visita/recarregamento. Não 
 | `brand/logo-transparente-preta.png` | Recebido — disponível para fundos claros | Original preservada, com margens transparentes removidas |
 | `images/dr-gabriel-lalla.jpg` | Recebido — seção do profissional | Enquadramento 3:4 |
 | `images/destaque-editorial-tris.jpg` | Recebido — opcional, ativar `showAdditionalSpotlight` | 3:4 |
-| `images/hero-harmonizacao.jpg` | Aguardando — retrato principal e fundo mobile | 4:5 ou 3:4 |
+| `images/dr-gabriel-atendimento.jpg` | Recebido — foto principal do Hero e fundo mobile | Retrato vertical, enquadramento central |
 
 ## Clínica e atendimento — fotos recebidas e aplicadas
 
@@ -25,7 +25,7 @@ Imagens são carregadas automaticamente na próxima visita/recarregamento. Não 
 | `clinica-jardim-inverno.jpg` | Sala com vista para o jardim de inverno |
 | `clinica-sala-harmonizacao.jpg` | Cadeira e TV, fotografia inteira sem recorte |
 | `clinica-detalhe-acolhimento.jpg` | Luminária, painel e jardim, fotografia inteira sem recorte |
-| `dr-gabriel-atendimento.jpg` | Manifesto, enquadramento 4:5 com posição central |
+| `dr-gabriel-atendimento.jpg` | Hero (desktop e fundo mobile) e Manifesto, com posição central |
 
 As cinco fotos da clínica vieram em WebP e foram convertidas para os nomes JPEG solicitados. A galeria apresenta todas por inteiro com `object-contain`, sem zoom e com as legendas abaixo das imagens. Todas também podem ser ampliadas.
 

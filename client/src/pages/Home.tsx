@@ -1,6 +1,5 @@
 import { Navbar } from "@/components/sections/Navbar";
 import { Hero } from "@/components/sections/Hero";
-import { Manifesto } from "@/components/sections/Manifesto";
 import { BeforeAfter } from "@/components/sections/BeforeAfter";
 import { Treatments } from "@/components/sections/Treatments";
 import { Experience } from "@/components/sections/Experience";
@@ -16,7 +15,6 @@ export default function Home() {
     <main className="min-h-[100dvh] font-sans">
       <Navbar />
       <Hero />
-      <Manifesto />
       <BeforeAfter />
       <Treatments />
       <Experience />

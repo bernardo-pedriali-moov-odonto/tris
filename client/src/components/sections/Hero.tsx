@@ -10,8 +10,8 @@ export function Hero() {
         <div className="absolute inset-[3%] rounded-[50%] border border-[#c59a5b]/20 shadow-[0_0_100px_rgba(197,154,91,.06)]" />
       </div>
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_48%,rgba(197,154,91,.13),transparent_40%)] md:hidden" />
-      <div className="absolute inset-0 opacity-25 md:hidden">
-        <SmartImage src="/images/hero-harmonizacao.jpg" loading="eager" label="Foto real: retrato de harmonização" className="h-full w-full" imageClassName="object-top" />
+      <div className="absolute inset-0 md:hidden">
+        <SmartImage src={siteConfig.doctorCareImage} loading="eager" label="Dr. Gabriel em atendimento" alt="Dr. Gabriel Lalla realizando um atendimento na TRIS" className="h-full w-full" imageClassName="object-center" />
       </div>
       <div className="absolute inset-0 bg-[#16120f]/60 md:hidden" />
       <div className="absolute inset-0 bg-gradient-to-b from-[#16120f]/80 via-[#16120f]/60 to-[#16120f] md:hidden" />
@@ -35,10 +35,10 @@ export function Hero() {
         <FadeIn delay={0.14} className="relative hidden md:block">
           <div className="relative ml-auto h-[620px] w-full max-w-[490px] border border-[#e6c38a]/30 p-3">
             <div className="absolute -left-5 top-12 z-10 bg-[#16120f] px-3 py-2 text-[9px] uppercase tracking-[.17em] text-[#e6c38a]">TRIS · olhar individual</div>
-            <SmartImage src="/images/hero-harmonizacao.jpg" loading="eager" label="Foto real: retrato de harmonização" className="h-full w-full" imageClassName="object-top" />
+            <SmartImage src={siteConfig.doctorCareImage} loading="eager" label="Dr. Gabriel em atendimento" alt="Dr. Gabriel Lalla realizando um atendimento na TRIS" className="h-full w-full" imageClassName="object-center" />
             <div className="absolute -bottom-5 -right-5 h-32 w-32 border-b border-r border-[#e6c38a]/60" />
           </div>
-          <p className="mt-6 text-right text-[9px] uppercase tracking-[.17em] text-[#bfb4a6]/60">Imagem em atualização · aguardando envio</p>
+          <p className="mt-6 text-right text-[9px] uppercase tracking-[.17em] text-[#bfb4a6]/60">{siteConfig.leadDoctor} · Em atendimento</p>
         </FadeIn>
       </div>
       <div className="relative mx-auto mt-12 flex max-w-[1440px] items-center justify-between border-t border-[#e6c38a]/10 px-5 pt-5 text-[9px] uppercase tracking-[.16em] text-[#bfb4a6]/65 md:px-10">
