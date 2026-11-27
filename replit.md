@@ -6,7 +6,7 @@ The active page is TRIS Odontologia e Harmonização's year-end campaign, replac
 
 `POST /api/leads` validates the shared campaign schema and persists in the existing PostgreSQL `inquiries` store: interest is stored in `service`, while period and contact consent metadata are stored in `message` as JSON. It never uses an ephemeral JSON file. The old `/api/inquiries` endpoint is preserved for compatibility. Run campaign regression checks using `npx tsx --test server/leads.test.ts`.
 
-The public page now uses WhatsApp-only contact, with no registration form or testimonial section. Existing lead endpoints and stored contacts are retained, but the public page does not submit leads. The official WhatsApp and address have been provided and configured; CRO and opening hours still need confirmation. Unconfigured WhatsApp links must route to the contact section instead of using a fictional number. Never represent pending patient media as real published outcomes.
+The public page now uses WhatsApp-only contact, with no registration form or testimonial section. Existing lead endpoints and stored contacts are retained, but the public page does not submit leads. The official WhatsApp, address, CRO and opening hours have been provided and configured. Unconfigured WhatsApp links must route to the contact section instead of using a fictional number. Never represent pending patient media as real published outcomes.
 
 The remaining overview is historical context from the previous website.
 

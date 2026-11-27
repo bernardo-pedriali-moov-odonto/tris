@@ -28,6 +28,10 @@ test("seasonal copy preserves the current sections, direct contact and mobile He
   await expect(page.locator("#contact")).toContainText("R. Pioneiro Exaltino Pereira Boa Sorte, 1328 - Jardim Sao Clemente, Maringá - PR, 87062-005");
   await expect(page.locator("#contact").getByRole("link", { name: "(44) 98846-8852", exact: true }))
     .toHaveAttribute("href", "tel:+5544988468852");
+  await expect(page.locator("#contact")).toContainText("Segunda a sexta: 9h às 12h e 13h30 às 18h");
+  await expect(page.locator("#contact")).toContainText("Sábado: 9h às 12h");
+  await expect(page.locator("#specialist")).toContainText("CRO 34109");
+  await expect(page.locator("footer")).toContainText("CRO 34109");
   await expect(page.locator("#contact").getByRole("link", { name: "Conversar no WhatsApp", exact: true }))
     .toHaveAttribute("href", /^https:\/\/wa\.me\/5544988468852\?text=/);
   await expect(page.getByRole("link", { name: "Converse com a TRIS pelo WhatsApp" })).toBeVisible();

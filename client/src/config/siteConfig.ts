@@ -3,7 +3,7 @@ export type WhatsAppSource = "hero" | "beforeAfter" | "protocols" | "urgency" | 
 export const siteConfig = {
   clinicName: "TRIS Odontologia e Harmonização",
   leadDoctor: "Dr. Gabriel Lalla",
-  cro: "[CRO NÃO INFORMADO]",
+  cro: "CRO 34109",
   specialties: [] as string[],
   whatsappNumber: "5544988468852",
   phoneDisplay: "(44) 98846-8852",
@@ -11,7 +11,7 @@ export const siteConfig = {
   instagramClinic: "https://www.instagram.com/tris.odontologia/",
   instagramDoctor: "https://www.instagram.com/drgabriel.lalla/",
   address: "R. Pioneiro Exaltino Pereira Boa Sorte, 1328 - Jardim Sao Clemente, Maringá - PR, 87062-005",
-  hours: "[HORÁRIOS DE ATENDIMENTO A CONFIGURAR]",
+  hours: "Segunda a sexta: 9h às 12h e 13h30 às 18h\nSábado: 9h às 12h",
   mapsEmbedUrl: "",
   // Endereço oficial copiado de Compartilhar > Incorporar um mapa, no panorama.
   // Não cole o link maps.app.goo.gl aqui: esse link não permite incorporação.

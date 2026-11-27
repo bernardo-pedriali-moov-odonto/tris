@@ -82,7 +82,7 @@ Configure `videoTestimonials[].source` em `client/src/config/siteConfig.ts` com 
 
 ## Dados a confirmar antes da campanha
 
-WhatsApp oficial e endereço já foram informados pela clínica e configurados em `client/src/config/siteConfig.ts`. Confirmar ainda horários, CRO, especialidades e prazo da campanha. Se o telefone for removido da configuração, os CTAs levam à seção de contato, sem abrir um número fictício.
+WhatsApp oficial, endereço, horários e CRO já foram informados pela clínica e configurados em `client/src/config/siteConfig.ts`. Confirmar ainda especialidades e prazo da campanha. Se o telefone for removido da configuração, os CTAs levam à seção de contato, sem abrir um número fictício.
 
 O contato da página acontece diretamente pelo WhatsApp, sem formulário ou cadastro. Os botões estão ativos com o número oficial; o telefone exibido também permite iniciar uma ligação. A seção de histórias reais foi retirada da página; os arquivos de relatos acima ficam apenas como referência caso a clínica decida reativá-la.
 O retrato editorial extra fica desativado por padrão: não atribuir nome ou profissão sem confirmação.
