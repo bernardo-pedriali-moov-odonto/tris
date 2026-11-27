@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
+import { ShimmerButton } from "@/components/ShimmerButton";
 import { siteConfig, getWhatsAppHref } from "@/config/siteConfig";
 
 export function Navbar() {
@@ -31,9 +32,9 @@ export function Navbar() {
           <div className="hidden items-center gap-6 xl:flex">
             {siteConfig.navigation.map((item) => <a key={item.href} href={item.href} className="shine-link text-[10px] uppercase tracking-[.13em] text-[#f7f2ea]/75 transition hover:text-[#e6c38a]">{item.label}</a>)}
           </div>
-          <a href={cta} className="hidden items-center gap-2 border border-[#e6c38a]/65 px-5 py-3 text-[9px] font-semibold uppercase tracking-[.16em] text-[#e6c38a] transition hover:bg-[#c59a5b] hover:text-[#16120f] sm:flex">
+          <ShimmerButton href={cta} className="hidden items-center gap-2 border border-[#e6c38a]/65 px-5 py-3 text-[9px] font-semibold uppercase tracking-[.16em] text-[#e6c38a] transition hover:bg-[#c59a5b] hover:text-[#16120f] sm:flex">
             Agendar avaliação <ArrowUpRight size={14} strokeWidth={1.5} />
-          </a>
+          </ShimmerButton>
           <button type="button" className="flex h-11 w-11 items-center justify-center border border-[#e6c38a]/25 text-[#f7f2ea] xl:hidden" onClick={() => setOpen((value) => !value)} aria-expanded={open} aria-label={open ? "Fechar menu" : "Abrir menu"}>
             {open ? <X size={19} strokeWidth={1.5} /> : <Menu size={19} strokeWidth={1.5} />}
           </button>
@@ -43,7 +44,7 @@ export function Navbar() {
             {siteConfig.navigation.map((item, index) => <a key={item.href} href={item.href} onClick={() => setOpen(false)} className="flex items-center justify-between border-b border-[#e6c38a]/10 py-4 text-sm text-[#f7f2ea]/85">
               <span className="display-serif text-xl">{item.label}</span><span className="font-mono text-[9px] text-[#c59a5b]">0{index + 1}</span>
             </a>)}
-            <a href={cta} onClick={() => setOpen(false)} className="mt-5 block bg-[#c59a5b] px-5 py-4 text-center text-[10px] font-semibold uppercase tracking-[.15em] text-[#16120f]">Agendar avaliação</a>
+            <ShimmerButton href={cta} onClick={() => setOpen(false)} className="mt-5 w-full bg-[#c59a5b] px-5 py-4 text-center text-[10px] font-semibold uppercase tracking-[.15em] text-[#16120f]">Agendar avaliação</ShimmerButton>
           </div>
         </div>
       </nav>

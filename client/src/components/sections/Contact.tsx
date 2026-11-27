@@ -2,6 +2,7 @@ import { ArrowUpRight, Instagram, MapPin, Clock3, Phone } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import { getWhatsAppHref, siteConfig } from "@/config/siteConfig";
 import { LocationMap } from "@/components/LocationMap";
+import { ShimmerButton } from "@/components/ShimmerButton";
 
 export function Contact() {
   const whatsappHref = getWhatsAppHref("form");
@@ -29,9 +30,9 @@ export function Contact() {
               </div>
               <p className="mt-4 text-sm leading-relaxed text-[#bfb4a6]">{siteConfig.copy.contactCtaDescription}</p>
               {phoneReady ? (
-                <a href={whatsappHref} className="mt-5 inline-flex items-center justify-center gap-3 bg-[#c59a5b] px-5 py-3.5 text-[10px] font-semibold uppercase tracking-[.14em] text-[#16120f] transition hover:bg-[#e6c38a]">
+                <ShimmerButton href={whatsappHref} className="mt-5 items-center justify-center gap-3 bg-[#c59a5b] px-5 py-3.5 text-[10px] font-semibold uppercase tracking-[.14em] text-[#16120f] transition hover:bg-[#e6c38a]">
                   {siteConfig.copy.contactCtaLabel} <ArrowUpRight size={16} />
-                </a>
+                </ShimmerButton>
               ) : (
                 <div className="mt-5">
                   <button type="button" disabled className="inline-flex items-center gap-3 border border-[#e6c38a]/25 px-5 py-3.5 text-[10px] uppercase tracking-[.14em] text-[#bfb4a6] disabled:cursor-not-allowed">{siteConfig.copy.contactCtaLabel}</button>

@@ -3,6 +3,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { ArrowUpRight, X } from "lucide-react";
 import { FadeIn } from "@/components/FadeIn";
 import { SmartImage } from "@/components/SmartImage";
+import { LightBorderFrame } from "@/components/LightBorderFrame";
 import { siteConfig } from "@/config/siteConfig";
 
 type GalleryImage = (typeof siteConfig.clinicGallery)[number];
@@ -20,8 +21,10 @@ export function Experience() {
         </FadeIn>
         <div className="mt-12 grid items-start gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {siteConfig.clinicGallery.map((item, index) => <FadeIn key={item.src} delay={index * .06}>
-            <button type="button" onClick={() => openImage(item)} aria-label={`Ampliar: ${item.title}`} className="group block w-full border border-[#3b2d23]/10 bg-[#f3ece2] text-left transition-colors hover:border-[#c59a5b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c59a5b]">
-              <SmartImage src={item.src} label={item.title} alt={`${item.title}. ${item.caption}`} fit="contain" tone="light" className="aspect-[9/16] w-full" />
+            <button type="button" onClick={() => openImage(item)} aria-label={`Ampliar: ${item.title}`} className="group block w-full bg-[#f3ece2] text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c59a5b]">
+              <LightBorderFrame className="aspect-[9/16] w-full" innerClassName="bg-[#f3ece2]">
+                <SmartImage src={item.src} label={item.title} alt={`${item.title}. ${item.caption}`} fit="contain" tone="light" className="absolute inset-0" />
+              </LightBorderFrame>
               <span className="block px-4 py-5">
                 <span className="flex items-start justify-between gap-3"><span className="display-serif text-xl leading-tight">{item.title}</span><ArrowUpRight size={15} strokeWidth={1.4} className="mt-1 shrink-0 text-[#8a6844]" /></span>
                 <span className="mt-3 block text-[11px] leading-relaxed text-[#6a5b4e]">{item.caption}</span>

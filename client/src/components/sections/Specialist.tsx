@@ -1,22 +1,31 @@
 import { ArrowUpRight, Instagram } from "lucide-react";
 import { FadeIn } from "@/components/FadeIn";
 import { SmartImage } from "@/components/SmartImage";
+import { BrandLightArc } from "@/components/BrandLightArc";
+import { LightBorderFrame } from "@/components/LightBorderFrame";
+import { EditorialDivider } from "@/components/SeasonalDetails";
 import { siteConfig } from "@/config/siteConfig";
 
 export function Specialist() {
   return (
     <section id="specialist" className="relative overflow-hidden bg-[#181310] px-5 py-24 text-[#f7f2ea] md:px-10 md:py-32">
-      <div className="pointer-events-none absolute -right-[20%] top-[-30%] h-[900px] w-[58%] rounded-[50%] border border-[#e6c38a]/15" />
-      <div className="relative mx-auto grid max-w-[1180px] items-center gap-12 md:grid-cols-[.82fr_1.18fr] md:gap-20">
+      <BrandLightArc className="right-[-24%] top-[-16%] h-[125%] w-[76%]" />
+      <div className="relative z-10 mx-auto grid max-w-[1180px] items-center gap-12 md:grid-cols-[.82fr_1.18fr] md:gap-20">
         <FadeIn className="relative mx-auto w-full max-w-[430px]">
-          <div className="absolute -left-3 -top-3 h-full w-full border border-[#e6c38a]/35" />
-          <SmartImage src="/images/dr-gabriel-lalla.jpg" alt="Dr. Gabriel Lalla" label="Retrato real: Dr. Gabriel Lalla" className="relative aspect-[3/4] w-full" imageClassName="object-cover" />
+          <LightBorderFrame className="relative aspect-[3/4] w-full" innerClassName="bg-[#221b16]">
+            <SmartImage src="/images/dr-gabriel-lalla.jpg" alt="Dr. Gabriel Lalla" label="Retrato real: Dr. Gabriel Lalla" className="h-full w-full" imageClassName="object-cover" />
+          </LightBorderFrame>
           <p className="relative mt-3 text-[9px] uppercase tracking-[.16em] text-[#bfb4a6]/65">Retrato fornecido pela clínica</p>
         </FadeIn>
         <FadeIn delay={0.12}>
           <span className="editorial-label !text-[#e6c38a]">{siteConfig.copy.specialistEyebrow}</span>
           <h2 className="mt-5 text-5xl leading-[.98] md:text-7xl">{siteConfig.leadDoctor}<span className="block display-serif mt-1 italic text-[#e6c38a]">{siteConfig.copy.specialistEmphasis}</span></h2>
           {siteConfig.copy.specialistParagraphs.map((paragraph) => <p key={paragraph} className="mt-7 max-w-[600px] text-sm leading-[1.95] text-[#bfb4a6]">{paragraph}</p>)}
+          <EditorialDivider className="my-8 max-w-[420px]" />
+          <blockquote className="max-w-[660px] border-l border-[#e6c38a]/50 pl-5">
+            <p className="display-serif text-2xl leading-[1.35] text-[#f7f2ea] md:text-[1.75rem]">“{siteConfig.copy.specialistQuote}”</p>
+            <cite className="mt-4 block not-italic text-[9px] uppercase tracking-[.18em] text-[#e6c38a]">{siteConfig.copy.specialistQuoteAttribution} · TRIS</cite>
+          </blockquote>
           {siteConfig.specialties.length > 0 && <p className="mt-5 text-sm text-[#e6c38a]">{siteConfig.specialties.join(" · ")}</p>}
           <div className="mt-8 flex flex-wrap items-center gap-5 border-t border-[#e6c38a]/15 pt-6">
             <span className="border border-[#e6c38a]/25 px-3 py-2 font-mono text-[9px] text-[#e6c38a]">{siteConfig.cro}</span>

@@ -19,7 +19,7 @@ export const siteConfig = {
   googleMapsDirectionsLink: "https://www.google.com/maps/dir/?api=1&destination=-23.4603085%2C-51.958341",
   doctorCareImage: "/images/dr-gabriel-atendimento.jpg",
   showAdditionalSpotlight: false,
-  campaignLabel: "Campanha de Final de Ano · 2027",
+  campaignLabel: "Edição Especial · Natal & Virada 2027",
   copy: {
     heroEyebrow: "Harmonização orofacial",
     heroTitle: "Comece 2027 com a autoestima renovada",
@@ -28,19 +28,6 @@ export const siteConfig = {
     heroPrimaryCta: "Garantir minha avaliação de final de ano",
     heroSecondaryCta: "Ver antes e depois",
     trustMarkers: ["Avaliação individual", "Naturalidade sem exageros", "Agenda até"],
-    manifestoEyebrow: "Um novo jeito de começar",
-    manifestoTitle: "A promessa de cuidar de você não precisa esperar mais um ano.",
-    manifestoParagraphs: [
-      "Todo final de ano, a mesma promessa. Em cada foto da ceia ou das férias, aquele incômodo que você já conhece. E, junto dele, o receio de perder os próprios traços.",
-      "Na TRIS, você não precisa chegar sabendo o que fazer. Pode chegar apenas com uma pergunta."
-    ],
-    manifestoQuote: "Nada começa pelo procedimento. Olhamos seu rosto em equilíbrio, ouvimos o que deseja e indicamos apenas o que faz sentido. Muitas vezes, a melhor indicação é fazer menos.",
-    manifestoQuoteAttribution: "O cuidado começa na conversa / TRIS",
-    manifestoPrinciples: [
-      { title: "Naturalidade preservada", detail: "Seus traços continuam sendo seus." },
-      { title: "Planejamento individual", detail: "Uma conversa antes de qualquer plano." },
-      { title: "Investimento previsível", detail: "Indicação e valores explicados com clareza." }
-    ],
     resultEyebrow: "Resultados reais · Naturalidade",
     resultTitle: "Equilíbrio que se nota no espelho,",
     resultEmphasis: "sem parecer que você fez.",
@@ -58,9 +45,11 @@ export const siteConfig = {
     specialistEyebrow: "Olhar clínico, conversa honesta",
     specialistEmphasis: "e a escolha do que é seu.",
     specialistParagraphs: [
-      "Um atendimento que começa com escuta e avaliação individual. O plano é construído a partir dos seus traços, das suas expectativas e do que pode ser feito com responsabilidade — sem padronizar rostos.",
-      "Credenciais e registro profissional serão publicados após confirmação pela clínica."
+      "Dezembro tem amigo secreto, confraternização, ceia de Natal, Réveillon — e muita foto. Janeiro traz praia, viagem e mais fotos ainda. Em toda ceia, tem alguém que vira o rosto, foge da câmera e promete de novo: “ano que vem eu cuido de mim”.",
+      "Academia, viajar mais, cuidar de mim. Em 2027, esse último item pode ser o primeiro a sair do papel."
     ],
+    specialistQuote: "Aqui nada começa pelo procedimento. Eu olho o seu rosto como um todo, escuto o que você quer e te mostro o que realmente é indicado. Tem vez que a melhor indicação é fazer menos.",
+    specialistQuoteAttribution: "Dr. Gabriel Lalla",
     testimonialsEyebrow: "Histórias reais",
     testimonialsTitle: "A experiência,",
     testimonialsEmphasis: "contada por quem viveu.",
@@ -73,8 +62,9 @@ export const siteConfig = {
       { title: "Avaliação individual", text: "Olhamos seu rosto como um todo, alinhamos expectativas e explicamos o que faz sentido." },
       { title: "Condição de final de ano", text: "Planejamento transparente e seguro para você entrar em 2027 se sentindo bem em cada foto." }
     ],
-    urgencyTitle: "Avaliações até",
-    urgencyDetail: "As condições da campanha se aplicam a avaliações até esta data. Consulte a equipe para confirmar horários e o prazo adequado para cada procedimento.",
+    urgencyEyebrow: "O seu presente de final de ano",
+    urgencyTitle: "Em dezembro você pensa no presente de todo mundo. Este ano, não deixe o seu para depois.",
+    urgencyDetail: "Condições especiais de final de ano válidas para quem agendar a avaliação até {deadline} — para você entrar em 2027 de autoestima renovada e curtir as férias se sentindo bem em cada foto.",
     faqEyebrow: "Dúvidas frequentes",
     faqTitle: "Tudo bem perguntar.",
     faqIntro: "Decidir com tranquilidade começa por entender o processo. Se sua dúvida não estiver aqui, converse com a equipe pelo WhatsApp.",
@@ -156,7 +146,7 @@ export const siteConfig = {
   ],
   faq: [
     { question: "Tenho medo de ficar com o rosto artificial. Como a TRIS evita isso?", answer: "A avaliação começa por você, não por um procedimento. O Dr. Gabriel observa o rosto como um todo, escuta o que incomoda e conversa sobre limites e possibilidades. A melhor indicação pode ser fazer menos — ou não fazer agora." },
-    { question: "Ainda dá tempo de fazer minha harmonização antes do Natal, Réveillon ou férias?", answer: "O prazo depende do procedimento, da sua avaliação e do tempo de recuperação. As condições da campanha valem para avaliações agendadas até {deadline}. A agenda poderá ser confirmada pela equipe." },
+    { question: "“Dá pra fazer até sábado?” — Ainda consigo estar pronta antes do Natal e das férias?", answer: "Os últimos meses do ano costumam ser os mais concorridos da agenda. O primeiro passo é garantir sua avaliação individual o quanto antes, até {deadline}, para conversar sobre o que faz sentido e planejar cada procedimento com tempo hábil para uma recuperação natural antes das festas e das viagens de janeiro. O prazo varia conforme o procedimento e cada pessoa; a equipe pode confirmar a disponibilidade e orientar você com honestidade." },
     { question: "Como saber qual procedimento é ideal sem gastar com o que não preciso?", answer: "Na consulta, suas expectativas e características são avaliadas com calma. Você recebe uma recomendação individual e transparente, sem obrigação de seguir com algo que não faça sentido." },
     { question: "Os procedimentos são desconfortáveis?", answer: "A experiência varia conforme o procedimento e cada pessoa. A equipe explica cada etapa e considera seu conforto durante o atendimento. A clínica informa cadeira de massagem e TV nas salas." },
     { question: "Como funcionam os valores e as condições especiais de final de ano?", answer: "Os valores dependem do plano individual. As condições especiais são válidas para avaliações até {deadline}. Converse com a equipe para receber as informações aplicáveis ao seu caso." },

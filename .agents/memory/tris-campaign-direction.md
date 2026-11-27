@@ -14,3 +14,15 @@ Na seção “A Experiência TRIS”, mostrar as fotos inteiras, mesmo que seja 
 **Why:** O usuário pediu explicitamente que as fotos apareçam inteiras, substituindo as instruções anteriores de enquadramento aproximado.
 
 **How to apply:** Preservar todo o conteúdo da foto nos cards e na ampliação; manter os textos fora da área fotográfica para não cobrir detalhes.
+
+Adaptar textos futuros que mencionem o Manifesto às seções atuais, sem restaurá-lo. A narrativa de festas, férias e promessas pode aparecer na área do Dr. Gabriel.
+
+**Why:** O usuário escolheu “Adaptar às seções atuais” quando um briefing posterior voltou a citar a seção já removida.
+
+**How to apply:** Preservar a estrutura atual e usar o bloco de urgência já existente. Manter o Antes e Depois claro, mesmo quando um briefing genérico o chamar de seção escura.
+
+A ambientação de Natal e virada de 2027 deve ser discreta, na paleta espresso, marfim e champagne; não usar vermelho, verde, neve, gorros, pinheiros ou presentes caricatos.
+
+**Why:** Proibição expressa no briefing visual enviado pelo usuário.
+
+**How to apply:** Usar apenas luzes desfocadas, arcos luminosos e estrelas editoriais discretas; respeitar redução de movimento e nunca prejudicar a leitura ou cobrir fotos clínicas.

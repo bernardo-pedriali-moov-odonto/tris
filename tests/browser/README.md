@@ -1,4 +1,4 @@
-# LocationMap: regressões no navegador
+# Página TRIS e LocationMap: regressões no navegador
 
 ```sh
 npx playwright install chromium
@@ -28,6 +28,11 @@ Os testes verificam:
 - restauração do bloqueio ao trocar de aba, nos dois sentidos;
 - rolagem real por gesto touch sobre o mapa protegido, antes e após encerrar;
 - navegação direta no desktop, sem a proteção de toque.
+
+`landing.spec.ts` usa uma segunda página isolada que importa a landing page real,
+sem alterar configurações. Confere a ordem atual das seções, o Hero no celular,
+o contato sem cadastro, os textos sazonais, o comparador por teclado, as ampliações,
+as cinco fotos completas, o FAQ com prazo e o respeito à redução de movimento.
 
 `Input.dispatchTouchEvent` usa o protocolo do Chromium para enviar gestos reais.
 Os resultados, screenshots de falha e traces ficam em

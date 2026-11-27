@@ -3,6 +3,9 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { ArrowUpRight, X, ChevronsLeftRight, Check } from "lucide-react";
 import { FadeIn } from "@/components/FadeIn";
 import { SmartImage } from "@/components/SmartImage";
+import { BrandLightArc } from "@/components/BrandLightArc";
+import { LightBorderFrame } from "@/components/LightBorderFrame";
+import { ShimmerButton } from "@/components/ShimmerButton";
 import { getWhatsAppHref, siteConfig } from "@/config/siteConfig";
 
 type LightboxImage = { src: string; alt: string; title: string };
@@ -12,7 +15,7 @@ function FrontComparison({ onOpen }: { onOpen: (image: LightboxImage) => void })
   const images = siteConfig.featuredBeforeAfter;
   return (
     <div>
-      <div className="group relative aspect-[3/4] w-full touch-pan-y overflow-hidden border border-[#e6c38a]/20 bg-[#221b16]">
+      <LightBorderFrame className="group relative aspect-[3/4] w-full touch-pan-y" innerClassName="bg-[#eee5d9]">
         <SmartImage src={images.frontAfter} label="Foto de resultado frontal, depois" alt="Paciente após o tratamento, vista frontal" className="absolute inset-0" imageClassName="object-top" />
         <div className="absolute inset-y-0 left-0 overflow-hidden" style={{ width: `${position}%` }}>
           <div className="absolute inset-y-0 left-0 h-full" style={{ width: `${10000 / position}%` }}>
@@ -26,7 +29,7 @@ function FrontComparison({ onOpen }: { onOpen: (image: LightboxImage) => void })
         <span className="pointer-events-none absolute right-4 top-4 z-10 border border-[#e6c38a]/40 bg-[#16120f]/80 px-3 py-2 text-[8px] uppercase tracking-[.17em] text-[#e6c38a]">Depois</span>
         <input type="range" min="1" max="99" value={position} aria-label="Arraste para comparar as imagens antes e depois" aria-valuetext={`${position}% da imagem antes`} onChange={(event) => setPosition(Number(event.currentTarget.value))} className="comparison-range absolute inset-0 z-20 h-full w-full cursor-ew-resize opacity-0" />
         <button type="button" onClick={() => onOpen({ src: images.frontAfter, alt: "Paciente após o tratamento, vista frontal", title: "Resultado frontal · Depois" })} aria-label="Ampliar fotografia frontal" className="absolute bottom-4 right-4 z-30 border border-[#e6c38a]/30 bg-[#16120f]/85 px-3 py-2 text-[8px] uppercase tracking-[.14em] text-[#f7f2ea] transition hover:text-[#e6c38a]">Ampliar</button>
-      </div>
+      </LightBorderFrame>
       <p className="mt-3 text-[9px] uppercase tracking-[.14em] text-[#6a5b4e]">Arraste para comparar o resultado frontal</p>
     </div>
   );
@@ -38,9 +41,9 @@ export function BeforeAfter() {
   const whatsappHref = getWhatsAppHref("beforeAfter", "Quero avaliar o que é indicado para o meu rosto");
   return (
     <section id="results" className="relative overflow-hidden bg-[#f3ece2] px-5 py-24 text-[#3b2d23] md:px-10 md:py-32">
-      <div className="pointer-events-none absolute -left-[25%] top-0 h-[680px] w-[60%] rounded-[50%] border border-[#c59a5b]/20" />
+      <BrandLightArc tone="light" className="left-[-29%] top-[-10%] h-[120%] w-[82%] opacity-70" />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(197,154,91,.1),transparent_55%)]" />
-      <div className="relative mx-auto max-w-[1280px]">
+      <div className="relative z-10 mx-auto max-w-[1280px]">
         <FadeIn className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <div><span className="editorial-label !text-[#815d37]">{siteConfig.copy.resultEyebrow}</span><h2 className="section-title mt-5 max-w-[760px]">{siteConfig.copy.resultTitle} <em className="text-[#815d37]">{siteConfig.copy.resultEmphasis}</em></h2><p className="mt-5 max-w-xl text-sm leading-relaxed text-[#6a5b4e]">{siteConfig.copy.resultIntro}</p></div>
         </FadeIn>
@@ -48,12 +51,12 @@ export function BeforeAfter() {
           <FadeIn><FrontComparison onOpen={setSelected} /></FadeIn>
           <FadeIn delay={0.1} className="flex flex-col">
             <button type="button" onClick={() => setSelected({ src: featured.angle45, alt: "Comparação clínica em ângulo de 45 graus, antes acima e depois abaixo", title: "Detalhe em Ângulo 45°" })} aria-label="Ampliar comparação em ângulo de 45 graus" className="group block w-full text-left">
-              <span className="relative block overflow-hidden border border-[#e6c38a]/20 bg-[#221b16]">
-                <SmartImage src={featured.angle45} label="Comparativo clínico em ângulo de 45 graus" alt="Comparação em ângulo de 45 graus: antes na parte superior e depois na parte inferior" fit="contain" className="aspect-[4/5] w-full" />
+              <LightBorderFrame className="block w-full" innerClassName="relative aspect-[4/5] bg-[#eee5d9]">
+                <SmartImage src={featured.angle45} label="Comparativo clínico em ângulo de 45 graus" alt="Comparação em ângulo de 45 graus: antes na parte superior e depois na parte inferior" fit="contain" className="absolute inset-0" />
                 <span className="absolute bottom-0 left-0 right-0 flex items-center justify-between bg-gradient-to-t from-[#16120f]/90 to-transparent px-4 pb-4 pt-14 text-left text-[8px] uppercase tracking-[.13em] text-[#f7f2ea]">
                   <span>Detalhe em Ângulo 45° · Antes (topo) e Depois (base)</span><ArrowUpRight size={14} className="shrink-0 text-[#e6c38a] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </span>
-              </span>
+              </LightBorderFrame>
             </button>
             <div className="mt-8 border-t border-[#3b2d23]/15 pt-7">
               <p className="text-[9px] uppercase tracking-[.18em] text-[#815d37]">Análise clínica</p>
@@ -61,9 +64,9 @@ export function BeforeAfter() {
               <ul className="mt-6 space-y-4">
                 {featured.highlights.map((highlight) => <li key={highlight} className="flex gap-3 text-xs leading-relaxed text-[#6a5b4e]"><Check size={15} strokeWidth={1.5} className="mt-0.5 shrink-0 text-[#815d37]" /><span>{highlight}</span></li>)}
               </ul>
-              <a href={whatsappHref} target={whatsappHref.startsWith("https://") ? "_blank" : undefined} rel={whatsappHref.startsWith("https://") ? "noreferrer" : undefined} className="mt-8 inline-flex min-h-12 items-center justify-between gap-5 bg-[#c59a5b] px-5 py-3 text-[9px] uppercase tracking-[.12em] text-[#16120f] transition-colors hover:bg-[#e6c38a]">
+              <ShimmerButton href={whatsappHref} target={whatsappHref.startsWith("https://") ? "_blank" : undefined} rel={whatsappHref.startsWith("https://") ? "noreferrer" : undefined} className="mt-8 min-h-12 justify-between gap-5 bg-[#c59a5b] px-5 py-3 text-[9px] uppercase tracking-[.12em] text-[#16120f] transition-colors hover:bg-[#e6c38a]">
                 <span>Quero avaliar o que é indicado para o meu rosto</span><ArrowUpRight size={15} strokeWidth={1.5} />
-              </a>
+              </ShimmerButton>
             </div>
           </FadeIn>
         </div>

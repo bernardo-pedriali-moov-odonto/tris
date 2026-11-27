@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ArrowUpRight, Plus, Minus, Sparkles } from "lucide-react";
 import { FadeIn } from "@/components/FadeIn";
+import { ShimmerButton } from "@/components/ShimmerButton";
 import { getWhatsAppHref, siteConfig } from "@/config/siteConfig";
 
 export function Treatments() {
@@ -22,7 +23,7 @@ export function Treatments() {
           <div className="lg:pl-10">
             {siteConfig.pillars.map((pillar, index) => <div key={pillar.title} className="border-b border-[#e6c38a]/20 lg:hidden">
               <button type="button" aria-expanded={active === index} onClick={() => setActive(active === index ? -1 : index)} className="flex w-full items-center justify-between py-5 text-left"><span className="display-serif text-2xl">{pillar.title}</span>{active === index ? <Minus size={17} /> : <Plus size={17} />}</button>
-              {active === index && <div className="pb-6"><p className="text-sm leading-relaxed text-[#bfb4a6]">{pillar.summary}</p><div className="mt-5 flex flex-wrap gap-2">{pillar.procedures.map((tag) => <span key={tag} className="border border-[#e6c38a]/20 px-3 py-2 text-[10px] text-[#bfb4a6]">{tag}</span>)}</div><a href={getWhatsAppHref("protocols")} className="mt-6 inline-flex items-center gap-2 text-[9px] font-semibold uppercase tracking-[.15em] text-[#e6c38a]">Consultar indicação na avaliação <ArrowUpRight size={13} /></a></div>}
+              {active === index && <div className="pb-6"><p className="text-sm leading-relaxed text-[#bfb4a6]">{pillar.summary}</p><div className="mt-5 flex flex-wrap gap-2">{pillar.procedures.map((tag) => <span key={tag} className="border border-[#e6c38a]/20 px-3 py-2 text-[10px] text-[#bfb4a6]">{tag}</span>)}</div><ShimmerButton href={getWhatsAppHref("protocols")} className="mt-6 items-center gap-2 border border-[#e6c38a]/45 px-4 py-3 text-[9px] font-semibold uppercase tracking-[.15em] text-[#e6c38a]">Consultar indicação na avaliação <ArrowUpRight size={13} /></ShimmerButton></div>}
             </div>)}
             {active >= 0 && <div id={`protocol-panel-${active}`} role="tabpanel" aria-labelledby={`protocol-tab-${active}`} className="hidden min-h-[380px] py-12 lg:block">
               <div className="max-w-[660px]">
@@ -30,7 +31,7 @@ export function Treatments() {
                 <h3 className="display-serif mt-5 text-4xl leading-tight md:text-5xl">{siteConfig.pillars[active].title}</h3>
                 <p className="mt-5 max-w-lg text-sm leading-[1.9] text-[#bfb4a6]">{siteConfig.pillars[active].summary}</p>
                 <div className="mt-7 flex flex-wrap gap-2">{siteConfig.pillars[active].procedures.map((tag) => <span key={tag} className="border border-[#e6c38a]/20 bg-[#221b16] px-3 py-2 text-[10px] text-[#bfb4a6]">{tag}</span>)}</div>
-                <a href={getWhatsAppHref("protocols")} className="mt-9 inline-flex items-center gap-2 border-b border-[#c59a5b]/55 pb-2 text-[9px] font-semibold uppercase tracking-[.15em] text-[#e6c38a]">Consultar indicação na avaliação <ArrowUpRight size={13} /></a>
+                <ShimmerButton href={getWhatsAppHref("protocols")} className="mt-9 items-center gap-2 border border-[#e6c38a]/45 px-4 py-3 text-[9px] font-semibold uppercase tracking-[.15em] text-[#e6c38a]">Consultar indicação na avaliação <ArrowUpRight size={13} /></ShimmerButton>
               </div>
             </div>}
           </div>
