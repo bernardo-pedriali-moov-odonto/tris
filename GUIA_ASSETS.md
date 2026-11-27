@@ -52,7 +52,7 @@ Configure `videoTestimonials[].source` em `client/src/config/siteConfig.ts` com 
 
 ## Dados a confirmar antes da campanha
 
-Em `client/src/config/siteConfig.ts`, confirmar WhatsApp oficial, endereço, horários, CRO, especialidades e prazo da campanha. Enquanto o telefone estiver sem configuração, os CTAs levam ao formulário, sem abrir um número fictício.
+Em `client/src/config/siteConfig.ts`, confirmar WhatsApp oficial, endereço, horários, CRO, especialidades e prazo da campanha. Enquanto o telefone estiver sem configuração, os CTAs levam à seção de contato, sem abrir um número fictício.
 
-Os leads são validados e gravados no PostgreSQL existente. O formulário pede consentimento para contato e não mostra dados de pacientes publicamente.
+O contato da página acontece diretamente pelo WhatsApp, sem formulário ou cadastro. Configure o número oficial para ativar o botão. A seção de histórias reais foi retirada da página; os arquivos de relatos acima ficam apenas como referência caso a clínica decida reativá-la.
 O retrato editorial extra fica desativado por padrão: não atribuir nome ou profissão sem confirmação.

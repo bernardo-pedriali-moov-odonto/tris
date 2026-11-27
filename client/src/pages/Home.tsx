@@ -5,7 +5,6 @@ import { BeforeAfter } from "@/components/sections/BeforeAfter";
 import { Treatments } from "@/components/sections/Treatments";
 import { Experience } from "@/components/sections/Experience";
 import { Specialist } from "@/components/sections/Specialist";
-import { Testimonials } from "@/components/sections/Testimonials";
 import { Process } from "@/components/sections/Process";
 import { FAQ } from "@/components/sections/FAQ";
 import { Contact } from "@/components/sections/Contact";
@@ -22,7 +21,6 @@ export default function Home() {
       <Treatments />
       <Experience />
       <Specialist />
-      <Testimonials />
       <Process />
       <FAQ />
       <Contact />

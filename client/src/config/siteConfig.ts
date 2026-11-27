@@ -17,7 +17,7 @@ export const siteConfig = {
   copy: {
     heroEyebrow: "Harmonização orofacial",
     heroTitle: "Comece 2027 com a autoestima renovada",
-    heroEmphasis: "— e um resultado que parece 100% você.",
+    heroEmphasis: "e um resultado que parece 100% você.",
     heroSubtitle: "Condições especiais de final de ano para você aproveitar as festas, as férias e cada foto com naturalidade. Tudo começa com uma avaliação individual do seu rosto como um todo.",
     heroPrimaryCta: "Garantir minha avaliação de final de ano",
     heroSecondaryCta: "Ver antes e depois",
@@ -64,7 +64,7 @@ export const siteConfig = {
     processTitle: "Um caminho simples,",
     processEmphasis: "com você no centro.",
     processSteps: [
-      { title: "Contato rápido", text: "Conte o que gostaria de cuidar pelo formulário ou fale com a equipe." },
+      { title: "Contato rápido", text: "Chame a equipe pelo WhatsApp e conte o que gostaria de cuidar." },
       { title: "Avaliação individual", text: "Olhamos seu rosto como um todo, alinhamos expectativas e explicamos o que faz sentido." },
       { title: "Condição de final de ano", text: "Planejamento transparente e seguro para você entrar em 2027 se sentindo bem em cada foto." }
     ],
@@ -72,10 +72,13 @@ export const siteConfig = {
     urgencyDetail: "As condições da campanha se aplicam a avaliações até esta data. Consulte a equipe para confirmar horários e o prazo adequado para cada procedimento.",
     faqEyebrow: "Dúvidas frequentes",
     faqTitle: "Tudo bem perguntar.",
-    faqIntro: "Decidir com tranquilidade começa por entender o processo. Se sua dúvida não estiver aqui, envie seus dados para a equipe.",
+    faqIntro: "Decidir com tranquilidade começa por entender o processo. Se sua dúvida não estiver aqui, converse com a equipe pelo WhatsApp.",
     contactEyebrow: "Uma conversa começa aqui",
-    contactTitle: "Conte o que está buscando.",
-    contactIntro: "Compartilhe seus dados e preferências. A equipe poderá retornar para entender suas expectativas e orientar os próximos passos.",
+    contactTitle: "Vamos conversar pelo WhatsApp.",
+    contactIntro: "Fale diretamente com a equipe da TRIS para tirar dúvidas e agendar sua avaliação. Sem cadastro, com atendimento humano.",
+    contactCtaTitle: "Seu próximo passo é uma conversa.",
+    contactCtaDescription: "Conte o que você gostaria de cuidar. Nossa equipe vai orientar você sobre a avaliação e os horários disponíveis.",
+    contactCtaLabel: "Conversar no WhatsApp",
     formTitle: "Vamos começar pela escuta.",
     locationPending: "Mapa disponível após confirmação do endereço."
   },
@@ -85,7 +88,7 @@ export const siteConfig = {
     protocols: "Olá! Gostaria de entender qual protocolo pode fazer sentido para mim.",
     urgency: "Olá! Quero consultar a disponibilidade de avaliação antes do final do ano.",
     floating: "Olá! Encontrei a TRIS pelo site e gostaria de tirar uma dúvida.",
-    form: "Olá! Acabei de enviar meus dados pelo site e gostaria de continuar a conversa."
+    form: "Olá! Vim pelo site da TRIS e gostaria de conversar sobre uma avaliação."
   } satisfies Record<WhatsAppSource, string>,
   navigation: [
     { label: "Campanha", href: "#hero" },
@@ -146,7 +149,7 @@ export const siteConfig = {
     { question: "Como saber qual procedimento é ideal sem gastar com o que não preciso?", answer: "Na consulta, suas expectativas e características são avaliadas com calma. Você recebe uma recomendação individual e transparente, sem obrigação de seguir com algo que não faça sentido." },
     { question: "Os procedimentos são desconfortáveis?", answer: "A experiência varia conforme o procedimento e cada pessoa. A equipe explica cada etapa e considera seu conforto durante o atendimento. A clínica informa cadeira de massagem e TV nas salas." },
     { question: "Como funcionam os valores e as condições especiais de final de ano?", answer: "Os valores dependem do plano individual. As condições especiais são válidas para avaliações até {deadline}. Converse com a equipe para receber as informações aplicáveis ao seu caso." },
-    { question: "Qual o endereço e como funciona o agendamento?", answer: "Endereço, horários e telefone ainda estão sendo configurados. Envie seus dados no formulário e a equipe poderá retornar quando o canal de atendimento estiver disponível." }
+    { question: "Qual o endereço e como funciona o agendamento?", answer: "O agendamento é feito diretamente com a equipe pelo WhatsApp. Por lá, você pode confirmar o endereço, os horários disponíveis e combinar sua avaliação." }
   ]
 };
 
