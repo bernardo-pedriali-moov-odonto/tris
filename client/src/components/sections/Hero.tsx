@@ -11,7 +11,7 @@ export function Hero() {
     <section id="hero" className="relative min-h-[700px] overflow-hidden bg-[#16120f] pb-14 pt-3 text-center text-[#f7f2ea] md:min-h-[820px] md:pb-20 md:pt-4 md:text-left">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_48%,rgba(197,154,91,.13),transparent_40%)] md:hidden" />
       <div className="absolute inset-0 md:hidden">
-        <SmartImage src={siteConfig.doctorCareImage} loading="eager" label="Dr. Gabriel em atendimento" alt="Dr. Gabriel Lalla realizando um atendimento na TRIS" className="h-full w-full" imageClassName="object-center" />
+        <SmartImage src={siteConfig.doctorCareImage} loading="eager" fetchPriority="high" sizes="(min-width: 768px) 390px, 100vw" label="Dr. Gabriel em atendimento" alt="Dr. Gabriel Lalla realizando um atendimento na TRIS" className="h-full w-full" imageClassName="object-center" />
       </div>
       <div className="absolute inset-0 bg-[#16120f]/60 md:hidden" />
       <div className="absolute inset-0 bg-gradient-to-b from-[#16120f]/80 via-[#16120f]/60 to-[#16120f] md:hidden" />
@@ -37,7 +37,7 @@ export function Hero() {
           <LightBorderFrame className="ml-auto aspect-[9/16] w-full max-w-[390px]" innerClassName="bg-[#16120f] p-3">
             <div className="relative h-full w-full">
               <div className="absolute left-3 top-12 z-10 bg-[#16120f] px-3 py-2 text-[9px] uppercase tracking-[.17em] text-[#e6c38a]">TRIS · olhar individual</div>
-              <SmartImage src={siteConfig.doctorCareImage} loading="eager" label="Dr. Gabriel em atendimento" alt="Dr. Gabriel Lalla realizando um atendimento na TRIS" className="h-full w-full" imageClassName="object-center" />
+              <SmartImage src={siteConfig.doctorCareImage} loading="eager" fetchPriority="high" sizes="(min-width: 768px) 390px, 100vw" label="Dr. Gabriel em atendimento" alt="Dr. Gabriel Lalla realizando um atendimento na TRIS" className="h-full w-full" imageClassName="object-center" />
               <div className="absolute -bottom-5 -right-5 h-32 w-32 border-b border-r border-[#e6c38a]/60" />
             </div>
           </LightBorderFrame>

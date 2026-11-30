@@ -273,3 +273,25 @@ test("Mapa Rotas shows the regional Google map instead of a facade photo", async
   await expect(page.getByRole("link", { name: "Traçar rota no Google Maps", exact: true }))
     .toHaveAttribute("href", /https:\/\/www\.google\.com\/maps\/dir\//);
 });
+
+test("optimized photos load as WebP while clinical originals stay untouched", async ({ page }) => {
+  const propWarnings: string[] = [];
+  page.on("console", (message) => {
+    if (message.text().includes("does not recognize")) propWarnings.push(message.text());
+  });
+  await page.reload();
+  const hero = page.locator("#hero img:visible");
+  await expect(hero).toHaveAttribute("fetchpriority", "high");
+  await expect.poll(() => hero.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);
+  expect(await hero.evaluate((image: HTMLImageElement) => image.currentSrc)).toMatch(/\/optimized\/dr-gabriel-atendimento(?:-480)?\.webp$/);
+  const gallery = page.locator("#experience img").first();
+  await gallery.scrollIntoViewIfNeeded();
+  await expect.poll(() => gallery.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);
+  expect(await gallery.evaluate((image: HTMLImageElement) => image.currentSrc)).toMatch(/\/optimized\/clinica-.*\.webp$/);
+  for (const image of await page.locator("#results img").all()) {
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0)).toBe(true);
+    expect(await image.evaluate((element: HTMLImageElement) => element.currentSrc)).toMatch(/\.jpg$/);
+  }
+  expect(propWarnings).toEqual([]);
+});
