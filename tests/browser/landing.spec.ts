@@ -17,6 +17,9 @@ test("seasonal copy preserves the current sections, direct contact and mobile He
   await expect(page.getByText("Um novo jeito de começar", { exact: true })).toHaveCount(0);
   await expect(page.locator("form")).toHaveCount(0);
   await expect(page.locator("#hero")).toContainText(/Edição especial/i);
+  await expect(page.locator("#hero").getByRole("heading", { level: 1 })).toContainText("Comece 2027 com a autoestima renovada.");
+  await expect(page.locator("#hero")).not.toContainText(/100% você|100% com você/);
+  await expect(page.locator("#hero")).toContainText("procedimentos odontológicos e harmonização facial");
   await expect(page.locator("#specialist")).toContainText(
     "Aqui nada começa pelo procedimento. Eu olho o seu rosto como um todo",
   );
@@ -52,9 +55,23 @@ test("updated header, treatment cards and minimal footer remain responsive", asy
   await expect(protocols.getByRole("tab")).toHaveCount(0);
   await expect(protocols.getByRole("tabpanel")).toHaveCount(0);
   await expect(protocols.getByRole("button", { expanded: false })).toHaveCount(0);
-  for (const title of ["Contorno & expressão natural", "Sustentação & colágeno", "Pele luminosa"]) {
+  for (const title of ["Contorno & expressão natural", "Sustentação & colágeno", "Pele luminosa", "Complemento do sorriso"]) {
     await expect(protocols.getByRole("heading", { name: title, exact: true })).toBeVisible();
   }
+  const protocolCards = protocols.getByRole("heading").filter({ hasText: /Contorno|Sustentação|Pele luminosa|Complemento/ }).locator("..");
+  await expect(protocolCards).toHaveCount(4);
+  for (const card of await protocolCards.all()) {
+    const icon = card.locator("svg").first();
+    await expect(icon).toBeVisible();
+    await expect(icon).toHaveAttribute("stroke-width", "1.5");
+    await expect(icon).toHaveCSS("color", "rgb(197, 154, 91)");
+  }
+  const scheduleCtas = protocols.getByRole("link", { name: "Agendar avaliação", exact: true });
+  await expect(scheduleCtas).toHaveCount(4);
+  for (const cta of await scheduleCtas.all()) {
+    await expect(cta).toHaveAttribute("href", /^https:\/\/wa\.me\/5544988468852\?text=/);
+  }
+  await expect(protocols).not.toContainText("Consultar indicação");
   await expect(protocols.getByText("Toxina botulínica", { exact: true })).toBeVisible();
   await expect(protocols.getByText("Fios APTOS", { exact: true })).toBeVisible();
   const footer = page.locator("footer");

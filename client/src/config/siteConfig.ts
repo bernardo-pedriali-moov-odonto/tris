@@ -23,9 +23,9 @@ export const siteConfig = {
   campaignLabel: "Condição especial de Natal",
   copy: {
     heroEyebrow: "Harmonização orofacial",
-    heroTitle: "Comece 2027 com a autoestima renovada",
-    heroEmphasis: "e um resultado que parece 100% você.",
-    heroSubtitle: "Condições especiais de final de ano para você aproveitar as festas, as férias e cada foto com naturalidade. Tudo começa com uma avaliação individual do seu rosto como um todo.",
+    heroTitle: "Comece 2027 com a",
+    heroEmphasis: "autoestima renovada.",
+    heroSubtitle: "Condições especiais de final de ano em procedimentos odontológicos e harmonização facial para você aproveitar as festas, as férias e cada foto com naturalidade. Tudo começa com uma avaliação individual.",
     heroPrimaryCta: "Garantir minha avaliação de final de ano",
     heroSecondaryCta: "Ver antes e depois",
     trustMarkers: ["Avaliação individual", "Naturalidade sem exageros", "Agenda até"],
