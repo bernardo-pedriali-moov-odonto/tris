@@ -1,2 +1,3 @@
 - [Direção da campanha TRIS](tris-campaign-direction.md) — ordem exata do briefing confirmada; manter as fontes atuais e remover imagens da clínica anterior.
 - [Street View incorporado](streetview-embedding.md) — obter o endereço oficial de incorporação; o identificador do panorama pode mudar de formato.
+- [Caches Vite independentes](vite-test-cache.md) — separar o cache do servidor de testes para não deixar o preview em branco durante verificações paralelas.

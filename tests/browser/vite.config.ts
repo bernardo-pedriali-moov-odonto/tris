@@ -7,6 +7,7 @@ const workspace = path.resolve(import.meta.dirname, "../..");
 // A test-only entry point; no routes, flags or example URLs in the real app.
 export default defineConfig({
   root: path.join(import.meta.dirname, "fixtures"),
+  cacheDir: path.join(workspace, "node_modules/.vite-browser-tests"),
   publicDir: path.join(workspace, "client/public"),
   plugins: [react()],
   resolve: { alias: { "@": path.join(workspace, "client/src") } },

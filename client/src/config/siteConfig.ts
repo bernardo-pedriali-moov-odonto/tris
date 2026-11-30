@@ -12,7 +12,7 @@ export const siteConfig = {
   instagramDoctor: "https://www.instagram.com/drgabriel.lalla/",
   address: "R. Pioneiro Exaltino Pereira Boa Sorte, 1328 - Jardim Sao Clemente, Maringá - PR, 87062-005",
   hours: "Segunda a sexta: 9h às 12h e 13h30 às 18h\nSábado: 9h às 12h",
-  mapsEmbedUrl: "",
+  mapsEmbedUrl: "https://www.google.com/maps?q=-23.4603085%2C-51.958341&z=15&output=embed",
   // Endereço oficial copiado de Compartilhar > Incorporar um mapa, no panorama.
   // Não cole o link maps.app.goo.gl aqui: esse link não permite incorporação.
   streetViewEmbedUrl: "https://www.google.com/maps/embed?pb=!4v1795808431851!6m8!1m7!1sCAoSHENJQUJJaEFRYWNjX2xGRTVVMU05U3ktSzdCc1A.!2m2!1d-23.46030851398873!2d-51.9583410016895!3f179.8!4f8.329999999999998!5f0.5109000828902961",

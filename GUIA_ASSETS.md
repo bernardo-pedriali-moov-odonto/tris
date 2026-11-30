@@ -59,9 +59,9 @@ Para substituir o panorama futuramente:
 4. Para o mapa tradicional, use **Compartilhar > Incorporar um mapa** e cole o `src` em `mapsEmbedUrl`.
 
 Não cole o iframe completo nem o link curto nesses campos. `streetViewEmbedUrl`
-contém o panorama oficial; `mapsEmbedUrl` continua vazio. A aba Mapa / Rotas
-mantém a foto real da fachada e o botão de rotas enquanto não houver endereço de
-incorporação do mapa tradicional.
+contém o panorama oficial; `mapsEmbedUrl` exibe o mapa da região nas coordenadas
+da clínica. A aba Mapa / Rotas mostra o mapa incorporado e mantém o link externo
+para traçar a rota no Google Maps.
 
 O Street View aceita gestos diretamente no celular, sem barreira de ativação. Somente o mapa tradicional, caso configurado, mantém a proteção por toque para não prender a rolagem; ao voltar para essa aba, a proteção é reativada.
 

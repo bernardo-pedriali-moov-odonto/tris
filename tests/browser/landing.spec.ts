@@ -155,10 +155,15 @@ test("comparison, lightboxes, complete gallery photos and deadline FAQ stay usab
   await expect(page.getByRole("dialog").locator(".light-border-frame")).toHaveCount(1);
   await page.getByRole("button", { name: "Fechar fotografia" }).click();
 
-  const timing = page.getByRole("button", { name: /Dá pra fazer até sábado/ });
-  await timing.click();
-  await expect(timing).toHaveAttribute("aria-expanded", "true");
-  const answer = page.locator(`[id="${await timing.getAttribute("aria-controls")}"]`);
+  const faq = page.locator("#faq");
+  await expect(faq.getByRole("button")).toHaveCount(0);
+  const cards = faq.getByRole("article");
+  await expect(cards).toHaveCount(6);
+  for (const card of await cards.all()) {
+    await expect(card.getByRole("heading", { level: 3 })).toBeVisible();
+    await expect(card.locator("p").last()).toBeVisible();
+  }
+  const answer = cards.filter({ has: page.getByRole("heading", { name: /Dá pra fazer até sábado/ }) });
   await expect(answer).toContainText("19 de dezembro");
   await expect(answer).toContainText(/recuperação/);
 });
@@ -210,7 +215,7 @@ test("light moves along the border without rotating it over the photographs", as
   }
 });
 
-test("one continuous beam reaches the footer after FAQ changes and viewport resizing", async ({ page }) => {
+test("one continuous beam reaches the footer after content reflow and viewport resizing", async ({ page }) => {
   const beam = page.locator(".tris-continuous-beam");
   await expect(beam).toHaveCSS("pointer-events", "none");
   const dimensions = () => beam.evaluate((element) => {
@@ -229,7 +234,7 @@ test("one continuous beam reaches the footer after FAQ changes and viewport resi
   await expect.poll(async () => (await dimensions()).endGap).toBeLessThan(2);
   expect((await dimensions()).starts).toBe(1);
   const original = (await dimensions()).height;
-  await page.getByRole("button", { name: /Dá pra fazer até sábado/ }).click();
+  await page.locator("#faq").evaluate((element) => { element.style.paddingBottom = "300px"; });
   await expect.poll(async () => (await dimensions()).height).toBeGreaterThan(original);
   await expect.poll(async () => (await dimensions()).gap).toBeLessThan(2);
   await page.setViewportSize({ width: 720, height: 1000 });
@@ -250,4 +255,21 @@ test("official Street View is immediately interactive in the real landing page",
   await expect(panorama).toHaveCSS("pointer-events", "auto");
   await expect(panorama).toHaveAttribute("tabindex", "0");
   await expect(page.getByRole("button", { name: /Toque para navegar no Street View|Encerrar 360°/ })).toHaveCount(0);
+});
+
+test("Mapa Rotas shows the regional Google map instead of a facade photo", async ({ page, isMobile }) => {
+  await page.getByRole("tab", { name: "Mapa / Rotas", exact: true }).click();
+  const panel = page.getByRole("tabpanel", { name: "Mapa / Rotas" });
+  await expect(panel.locator("img")).toHaveCount(0);
+  const map = page.getByTitle("Mapa da clínica TRIS", { exact: true });
+  const src = new URL((await map.getAttribute("src"))!);
+  expect(src.origin).toBe("https://www.google.com");
+  expect(src.searchParams.get("q")).toBe("-23.4603085,-51.958341");
+  expect(src.searchParams.get("output")).toBe("embed");
+  if (isMobile) {
+    await page.getByRole("button", { name: "Toque para navegar no mapa", exact: true }).click();
+  }
+  await expect(map).toHaveCSS("pointer-events", "auto");
+  await expect(page.getByRole("link", { name: "Traçar rota no Google Maps", exact: true }))
+    .toHaveAttribute("href", /https:\/\/www\.google\.com\/maps\/dir\//);
 });
