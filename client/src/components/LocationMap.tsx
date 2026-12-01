@@ -35,7 +35,7 @@ export function LocationMap() {
   }
 
   return (
-    <div className="mt-8">
+    <div className="mt-8 md:mt-0">
       <div role="tablist" aria-label="Visualizar a localização da TRIS" className="mb-3 grid grid-cols-2 gap-2 text-center">
         {tabs.map(({ value, label }, index) => (
           <button
@@ -101,7 +101,7 @@ export function LocationMap() {
         )}
       </div>
       </LightBorderFrame>
-      {frameUrl && <a href={tab === "street" ? mapsLink : siteConfig.googleMapsDirectionsLink} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center justify-center gap-2 text-center text-sm text-[#c5a16f] underline underline-offset-4"><Navigation size={14} /> {tab === "street" ? "Abrir no Google Maps" : "Traçar rota no Google Maps"}</a>}
+      {frameUrl && <a href={tab === "street" ? mapsLink : siteConfig.googleMapsDirectionsLink} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center justify-center gap-2 text-center text-sm text-[#c5a16f] underline underline-offset-4 md:mt-3"><Navigation size={14} /> {tab === "street" ? "Abrir no Google Maps" : "Traçar rota no Google Maps"}</a>}
     </div>
   );
 }
