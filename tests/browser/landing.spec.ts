@@ -25,7 +25,7 @@ test("seasonal copy preserves the current sections, direct contact and mobile He
   );
   await expect(page.locator("#specialist")).toContainText("Academia, viajar mais, cuidar de mim.");
   await expect(page.getByText("Em dezembro você pensa no presente de todo mundo.", { exact: false })).toBeVisible();
-  await expect(page.locator("#results")).toHaveCSS("background-color", "rgb(243, 236, 226)");
+  await expect(page.locator("#results")).toHaveCSS("background-color", "rgb(234, 218, 196)");
   await expect(page.locator("#hero").getByRole("link", { name: "Garantir minha avaliação de final de ano" }))
     .toHaveAttribute("href", /^https:\/\/wa\.me\/5544988468852\?text=/);
   await expect(page.locator("#contact")).toContainText("R. Pioneiro Exaltino Pereira Boa Sorte, 1328 - Jardim Sao Clemente, Maringá - PR, 87062-005");
@@ -64,7 +64,7 @@ test("updated header, treatment cards and minimal footer remain responsive", asy
     const icon = card.locator("svg").first();
     await expect(icon).toBeVisible();
     await expect(icon).toHaveAttribute("stroke-width", "1.5");
-    await expect(icon).toHaveCSS("color", "rgb(197, 154, 91)");
+    await expect(icon).toHaveCSS("color", "rgb(197, 161, 111)");
   }
   const scheduleCtas = protocols.getByRole("link", { name: "Agendar avaliação", exact: true });
   await expect(scheduleCtas).toHaveCount(4);
@@ -78,10 +78,10 @@ test("updated header, treatment cards and minimal footer remain responsive", asy
   await expect(footer.getByText("Explore", { exact: true })).toHaveCount(0);
   await expect(footer.getByText("Acompanhe", { exact: true })).toHaveCount(0);
   await expect(footer.getByRole("link", { name: "Protocolos", exact: true })).toHaveCount(0);
-  await expect(nav).toHaveCSS("background-color", "rgb(22, 18, 15)");
+  await expect(nav).toHaveCSS("background-color", "rgb(53, 32, 21)");
   if (isMobile) {
     await expect(page.locator(".campaign-topbar")).toContainText("Condição especial de Natal");
-    await expect(page.locator(".campaign-topbar")).toHaveCSS("background-color", "rgb(197, 154, 91)");
+    await expect(page.locator(".campaign-topbar")).toHaveCSS("background-color", "rgb(197, 161, 111)");
     await expect(hero.locator("h1")).toHaveCSS("text-align", "center");
     await page.getByRole("button", { name: "Abrir menu", exact: true }).click();
     await expect(nav.getByRole("link", { name: /^Início/ })).toBeVisible();
@@ -107,7 +107,7 @@ test("updated header, treatment cards and minimal footer remain responsive", asy
     expect(first!.width).toBeLessThan(160);
     expect(first!.height).toBeLessThan(300);
   } else {
-    await expect(page.locator(".campaign-topbar")).toHaveCSS("background-color", "rgb(34, 27, 22)");
+    await expect(page.locator(".campaign-topbar")).toHaveCSS("background-color", "rgb(71, 44, 30)");
     await expect(nav.getByRole("link", { name: "Início", exact: true })).toBeVisible();
   }
   const contact = page.locator("#contact");

@@ -117,17 +117,17 @@ export function ContinuousPageBeam() {
     >
       <defs>
         <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2={size.height} gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#C59A5B" stopOpacity=".18" />
-          <stop offset="18%" stopColor="#E6C38A" stopOpacity=".34" />
-          <stop offset="37%" stopColor="#FFF3D6" stopOpacity=".4" />
-          <stop offset="63%" stopColor="#C59A5B" stopOpacity=".32" />
-          <stop offset="82%" stopColor="#E6C38A" stopOpacity=".38" />
-          <stop offset="100%" stopColor="#C59A5B" stopOpacity=".15" />
+          <stop offset="0%" stopColor="#C5A16F" stopOpacity=".18" />
+          <stop offset="18%" stopColor="#EADAC4" stopOpacity=".34" />
+          <stop offset="37%" stopColor="#F8F5EF" stopOpacity=".4" />
+          <stop offset="63%" stopColor="#C5A16F" stopOpacity=".32" />
+          <stop offset="82%" stopColor="#EADAC4" stopOpacity=".38" />
+          <stop offset="100%" stopColor="#C5A16F" stopOpacity=".15" />
         </linearGradient>
       </defs>
-      <path className="tris-beam-halo" d={path} stroke="#C59A5B" strokeWidth="9" />
+      <path className="tris-beam-halo" d={path} stroke="#C5A16F" strokeWidth="9" />
       <path className="tris-beam-core" d={path} stroke={`url(#${gradientId})`} strokeWidth="2.9" />
-      <path className="tris-beam-highlight" d={path} stroke="#E6C38A" strokeWidth="2.9" pathLength="1" strokeDasharray=".02 .98" strokeLinecap="round" />
+      <path className="tris-beam-highlight" d={path} stroke="#EADAC4" strokeWidth="2.9" pathLength="1" strokeDasharray=".02 .98" strokeLinecap="round" />
       <path className="tris-beam-trace" d={path} transform="translate(2.5 0)" stroke={`url(#${gradientId})`} strokeWidth="1" />
     </svg>
   );

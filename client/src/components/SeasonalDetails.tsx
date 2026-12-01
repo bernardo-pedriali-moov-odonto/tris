@@ -11,7 +11,7 @@ export function EditorialStar({ className = "", size = 14 }: { className?: strin
 
 export function SeasonalBadge({ className = "", children = "Edição especial · Natal & Virada 2027" }: SeasonalBadgeProps) {
   return (
-    <span className={`seasonal-badge inline-flex items-center gap-2 px-3 py-2 text-[8px] uppercase tracking-[.15em] text-[#e6c38a] ${className}`}>
+    <span className={`seasonal-badge inline-flex items-center gap-2 px-3 py-2 text-[8px] uppercase tracking-[.15em] text-[#c5a16f] ${className}`}>
       <EditorialStar size={11} /> {children}
     </span>
   );

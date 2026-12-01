@@ -54,12 +54,12 @@ export function LocationMap() {
               selectTab(next.value);
               document.getElementById(`location-tab-${next.value}`)?.focus();
             }}
-            className={`min-h-11 rounded-full border px-3 py-2 text-[11px] leading-snug tracking-[.04em] transition ${tab === value ? "border-[#c59a5b] bg-[#c59a5b] text-[#16120f]" : "border-[#e6c38a]/25 text-[#e6c38a] hover:border-[#e6c38a]"}`}
+            className={`min-h-11 rounded-full border px-3 py-2 text-[11px] leading-snug tracking-[.04em] transition ${tab === value ? "border-[#c5a16f] bg-[#c5a16f] text-[#352015]" : "border-[#c5a16f]/30 text-[#c5a16f] hover:border-[#c5a16f]"}`}
           >{label}</button>
         ))}
       </div>
-      <LightBorderFrame className="rounded-2xl" innerClassName="rounded-[15px] bg-[#221b16]">
-      <div id="location-map-panel" role="tabpanel" aria-labelledby={`location-tab-${tab}`} className="relative h-[300px] w-full overflow-hidden bg-[#221b16] sm:h-[360px]">
+      <LightBorderFrame className="rounded-2xl" innerClassName="rounded-[15px] bg-[#472c1e]">
+      <div id="location-map-panel" role="tabpanel" aria-labelledby={`location-tab-${tab}`} className="relative h-[300px] w-full overflow-hidden bg-[#472c1e] sm:h-[360px]">
         {frameUrl ? (
           <>
             <iframe
@@ -73,15 +73,15 @@ export function LocationMap() {
               className={`h-full w-full border-0 ${blocked ? "pointer-events-none" : "pointer-events-auto"}`}
             />
             {blocked && (
-              <div className="absolute inset-0 flex items-center justify-center bg-[#16120f]/55 p-6 text-center backdrop-blur-[2px]">
-                <button type="button" onClick={() => setInteractive(true)} className="flex max-w-xs flex-col items-center gap-4 rounded-2xl border border-[#e6c38a]/50 bg-[#221b16]/95 px-6 py-5 text-center text-sm leading-relaxed text-[#f7f2ea]">
-                  <Rotate3D size={27} strokeWidth={1.5} className="text-[#e6c38a]" />
+              <div className="absolute inset-0 flex items-center justify-center bg-[#352015]/55 p-6 text-center backdrop-blur-[2px]">
+                <button type="button" onClick={() => setInteractive(true)} className="flex max-w-xs flex-col items-center gap-4 rounded-2xl border border-[#c5a16f]/55 bg-[#472c1e]/95 px-6 py-5 text-center text-sm leading-relaxed text-[#f8f5ef]">
+                  <Rotate3D size={27} strokeWidth={1.5} className="text-[#c5a16f]" />
                   Toque para navegar no mapa
                 </button>
               </div>
             )}
             {tab === "map" && touchDevice && interactive && (
-                <button type="button" onClick={() => setInteractive(false)} className="absolute right-3 top-3 inline-flex min-h-11 items-center gap-2 rounded-full border border-[#e6c38a]/50 bg-[#16120f]/95 px-4 py-2 text-xs text-[#f7f2ea]">
+                <button type="button" onClick={() => setInteractive(false)} className="absolute right-3 top-3 inline-flex min-h-11 items-center gap-2 rounded-full border border-[#c5a16f]/55 bg-[#352015]/95 px-4 py-2 text-xs text-[#f8f5ef]">
                 <X size={14} /> Encerrar navegação
               </button>
             )}
@@ -89,11 +89,11 @@ export function LocationMap() {
         ) : (
           <>
             <SmartImage src="/images/clinica-fachada.jpg" alt="Fachada da TRIS Odontologia e Harmonização" label="Fachada da clínica TRIS" className="absolute inset-0" imageClassName="object-center" />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#16120f]/95 via-[#16120f]/20 to-[#16120f]/25" />
-            <span className="absolute left-4 top-4 rounded-full border border-[#e6c38a]/50 bg-[#16120f]/85 px-3 py-2 text-[10px] tracking-[.12em] text-[#e6c38a]">{tab === "street" ? "Street View 360°" : "Mapa / Rotas"}</span>
+            <div className="absolute inset-0 bg-gradient-to-t from-[#352015]/95 via-[#352015]/20 to-[#352015]/25" />
+            <span className="absolute left-4 top-4 rounded-full border border-[#c5a16f]/55 bg-[#352015]/85 px-3 py-2 text-[10px] tracking-[.12em] text-[#c5a16f]">{tab === "street" ? "Street View 360°" : "Mapa / Rotas"}</span>
             <div className="absolute inset-x-0 bottom-0 flex flex-col items-center p-5 text-center">
-              <p className="mb-4 text-sm leading-relaxed text-[#f7f2ea]">{tab === "street" ? "Explore a clínica em 360° pelo Google Maps." : "Veja a localização e planeje sua chegada à TRIS."}</p>
-              <a href={tab === "street" ? mapsLink : siteConfig.googleMapsDirectionsLink} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[#e6c38a]/60 bg-[#221b16]/90 px-4 py-2 text-sm text-[#e6c38a]">
+              <p className="mb-4 text-sm leading-relaxed text-[#f8f5ef]">{tab === "street" ? "Explore a clínica em 360° pelo Google Maps." : "Veja a localização e planeje sua chegada à TRIS."}</p>
+              <a href={tab === "street" ? mapsLink : siteConfig.googleMapsDirectionsLink} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[#c5a16f]/60 bg-[#472c1e]/90 px-4 py-2 text-sm text-[#c5a16f]">
                 {tab === "street" ? "Abrir no Google Maps" : "Traçar rota no Google Maps"} <ArrowUpRight size={14} />
               </a>
             </div>
@@ -101,7 +101,7 @@ export function LocationMap() {
         )}
       </div>
       </LightBorderFrame>
-      {frameUrl && <a href={tab === "street" ? mapsLink : siteConfig.googleMapsDirectionsLink} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center justify-center gap-2 text-center text-sm text-[#e6c38a] underline underline-offset-4"><Navigation size={14} /> {tab === "street" ? "Abrir no Google Maps" : "Traçar rota no Google Maps"}</a>}
+      {frameUrl && <a href={tab === "street" ? mapsLink : siteConfig.googleMapsDirectionsLink} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center justify-center gap-2 text-center text-sm text-[#c5a16f] underline underline-offset-4"><Navigation size={14} /> {tab === "street" ? "Abrir no Google Maps" : "Traçar rota no Google Maps"}</a>}
     </div>
   );
 }
