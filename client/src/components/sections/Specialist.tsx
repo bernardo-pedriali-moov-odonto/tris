@@ -7,7 +7,7 @@ import { siteConfig } from "@/config/siteConfig";
 
 export function Specialist() {
   return (
-    <section id="specialist" className="relative overflow-hidden bg-[#3d2519] px-5 py-24 text-[#f8f5ef] md:px-10 md:py-12 lg:py-14">
+    <section id="specialist" className="relative overflow-hidden bg-[#3d2519] px-5 py-24 text-[#f8f5ef] md:px-10 md:py-14 lg:py-16 xl:py-20">
       <div className="relative z-10 mx-auto grid max-w-[1180px] items-center gap-12 md:grid-cols-[.82fr_1.18fr] md:gap-12 lg:gap-16">
         <FadeIn className="relative mx-auto w-full max-w-[300px] md:max-w-[300px] lg:max-w-[330px]">
           <LightBorderFrame className="relative aspect-[2/3] w-full" innerClassName="bg-[#472c1e]">

@@ -21,7 +21,7 @@ test("seasonal copy preserves the current sections, direct contact and mobile He
   await expect(page.locator("#hero")).not.toContainText(/100% você|100% com você/);
   await expect(page.locator("#hero")).toContainText("procedimentos odontológicos e harmonização facial");
   await expect(page.locator("#specialist")).toContainText(
-    "Aqui nada começa pelo procedimento. Eu olho o seu rosto como um todo",
+    "Aqui nada começa pelo procedimento. Eu olho seu rosto como um todo, escuto o que você quer e te mostro o que realmente é indicado. Muitas vezes a melhor indicação é fazer menos.",
   );
   await expect(page.locator("#specialist")).toContainText("Academia, viajar mais, cuidar de mim.");
   await expect(page.getByText("Em dezembro você pensa no presente de todo mundo.", { exact: false })).toBeVisible();
@@ -161,7 +161,8 @@ test("comparison, lightboxes, complete gallery photos and deadline FAQ stay usab
 
   const gallery = page.locator("#experience");
   const images = gallery.locator("img");
-  await expect(images).toHaveCount(5);
+  await expect(images).toHaveCount(3);
+  await expect(gallery).not.toContainText(/Menu Exclusivo|Cadeira de Massagem/i);
   for (const image of await images.all()) {
     await image.scrollIntoViewIfNeeded();
     await expect(image).toHaveCSS("object-fit", "contain");
@@ -204,7 +205,7 @@ test("decorative effects respect reduced motion", async ({ page }) => {
 
 test("light moves along the border without rotating it over the photographs", async ({ page, isMobile }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await expect(page.locator(".light-border-frame")).toHaveCount(10);
+  await expect(page.locator(".light-border-frame")).toHaveCount(8);
   await expect(page.locator(".tris-continuous-beam")).toHaveCount(1);
   await expect(page.locator(".brand-arc-breathe")).toHaveCount(0);
   await expect(page.locator(".tris-beam-core")).toHaveAttribute("stroke-width", "2.9");

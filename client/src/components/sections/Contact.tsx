@@ -9,7 +9,7 @@ export function Contact() {
   const phoneReady = whatsappHref !== "#contact";
 
   return (
-    <section id="contact" className="bg-[#3d2519] px-5 py-20 text-center text-[#f8f5ef] md:px-10 md:py-10 lg:py-12 md:text-left">
+    <section id="contact" className="bg-[#3d2519] px-5 py-20 text-center text-[#f8f5ef] md:px-10 md:py-12 lg:py-14 xl:py-20 md:text-left">
       <div className="mx-auto max-w-[1280px]">
         <div className="grid items-end gap-6 text-center lg:grid-cols-2 lg:gap-10 lg:text-left">
           <div>

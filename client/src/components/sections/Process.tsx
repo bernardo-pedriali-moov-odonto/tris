@@ -8,8 +8,8 @@ const icons = [MessageCircleMore, ClipboardList, CalendarClock];
 
 export function Process() {
   return (
-    <section id="process" className="relative overflow-hidden bg-[#352015] px-5 py-24 text-[#f8f5ef] md:px-10 md:py-12 lg:py-14">
-      <div className="pointer-events-none absolute -right-[26%] top-[-26%] h-[850px] w-[65%] rounded-[50%] border border-[#c5a16f]/20" />
+    <section id="process" className="relative overflow-hidden bg-[#352015] px-5 py-24 text-[#f8f5ef] md:px-10 md:py-14 lg:py-16 xl:py-20">
+      <div className="pointer-events-none absolute right-[-220px] top-[-220px] h-[760px] w-[760px] rounded-full border border-[#c5a16f]/20" />
       <div className="relative z-10 mx-auto max-w-[1280px]">
         <FadeIn className="text-center md:text-left"><span className="editorial-label !text-[#c5a16f]">{siteConfig.copy.processEyebrow}</span><h2 className="section-title mx-auto mt-5 max-w-[700px] md:mx-0 md:mt-2.5 md:!text-5xl">{siteConfig.copy.processTitle} <em className="text-[#c5a16f]">{siteConfig.copy.processEmphasis}</em></h2></FadeIn>
         <div className="mt-14 grid gap-8 text-center md:mt-8 md:grid-cols-3 md:gap-6 md:text-left">

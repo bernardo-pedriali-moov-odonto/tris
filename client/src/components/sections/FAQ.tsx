@@ -3,7 +3,7 @@ import { siteConfig } from "@/config/siteConfig";
 
 export function FAQ() {
   return (
-    <section id="faq" className="bg-[#f8f5ef] px-5 py-24 text-[#352015] md:px-10 md:py-9 lg:py-10">
+    <section id="faq" className="bg-[#f8f5ef] px-5 py-24 text-[#352015] md:px-10 md:py-12 lg:py-14 xl:py-20">
       <div className="mx-auto grid max-w-[1280px] gap-12 text-center md:grid-cols-1 md:gap-5 md:text-left">
         <FadeIn className="md:flex md:items-end md:justify-between md:gap-8">
           <div>

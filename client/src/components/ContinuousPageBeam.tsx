@@ -16,6 +16,8 @@ const SECTION_POSITIONS: Record<string, { x: number; mobileX?: number }> = {
 
 function getPath(width: number, height: number, isMobile: boolean, root: HTMLElement): string {
   const rootTop = root.getBoundingClientRect().top;
+  const contentWidth = isMobile ? width : Math.min(width, 1280);
+  const contentLeft = isMobile ? 0 : (width - contentWidth) / 2;
   const anchors: Point[] = [];
 
   for (const [id, position] of Object.entries(SECTION_POSITIONS)) {
@@ -24,7 +26,7 @@ function getPath(width: number, height: number, isMobile: boolean, root: HTMLEle
     const rect = section.getBoundingClientRect();
     const sectionTop = rect.top - rootTop;
     const sectionHeight = rect.height;
-    const x = width * (isMobile ? (position.mobileX ?? position.x) : position.x);
+    const x = contentLeft + contentWidth * (isMobile ? (position.mobileX ?? position.x) : position.x);
     const y = sectionTop + sectionHeight * (id === "hero" ? 0.37 : 0.52);
     anchors.push({ x, y });
   }
@@ -33,13 +35,13 @@ function getPath(width: number, height: number, isMobile: boolean, root: HTMLEle
   if (footer) {
     const rect = footer.getBoundingClientRect();
     anchors.push({
-      x: width * (isMobile ? 0.24 : 0.3),
+      x: contentLeft + contentWidth * (isMobile ? 0.24 : 0.3),
       y: rect.top - rootTop + rect.height * 0.88,
     });
   }
 
   if (anchors.length < 2) {
-    return `M ${width * 0.2} 0 C ${width * 0.7} ${height * 0.2}, ${width * 0.2} ${height * 0.6}, ${width * 0.4} ${height}`;
+    return `M ${contentLeft + contentWidth * 0.2} 0 C ${contentLeft + contentWidth * 0.7} ${height * 0.2}, ${contentLeft + contentWidth * 0.2} ${height * 0.6}, ${contentLeft + contentWidth * 0.4} ${height}`;
   }
 
   const first = anchors[0];
@@ -62,7 +64,7 @@ function getPath(width: number, height: number, isMobile: boolean, root: HTMLEle
   }
 
   const last = anchors[anchors.length - 1];
-  path += ` C ${last.x} ${last.y + height * 0.035}, ${width * 0.4} ${height * 0.985}, ${width * 0.36} ${height}`;
+  path += ` C ${last.x} ${last.y + height * 0.035}, ${contentLeft + contentWidth * 0.4} ${height * 0.985}, ${contentLeft + contentWidth * 0.36} ${height}`;
   return path;
 }
 

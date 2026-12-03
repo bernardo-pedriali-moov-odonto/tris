@@ -18,7 +18,7 @@ export function Navbar() {
         <span>{siteConfig.campaignLabel}</span><span className="hidden opacity-45 sm:inline">/</span><span>Agende sua avaliação até {siteConfig.campaignDeadline}</span>
       </div>
       <nav className="relative z-50 border-b border-[#c5a16f]/25 bg-[#352015] text-[#f8f5ef]" aria-label="Navegação principal">
-        <div className="relative mx-auto flex h-[92px] max-w-[1440px] items-center justify-between px-4 sm:px-5 md:h-[64px] md:px-10">
+        <div className="relative mx-auto flex h-[92px] max-w-[1280px] items-center justify-between px-4 sm:px-5 md:h-[64px] md:px-10">
           <a href="#hero" className="flex h-[76px] w-[150px] items-center justify-center md:h-[52px] md:justify-start max-md:absolute max-md:left-1/2 max-md:-translate-x-1/2" aria-label={`${siteConfig.clinicName}, início`}>
             <img src="/brand/logo-transparente-branca.png" alt="TRIS Odontologia e Harmonização" className="h-full w-auto object-contain" />
           </a>

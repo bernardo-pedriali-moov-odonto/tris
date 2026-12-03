@@ -1,5 +1,4 @@
-import { motion, useReducedMotion } from "framer-motion";
-import { ReactNode } from "react";
+import { ReactNode, useEffect, useRef, useState } from "react";
 
 interface FadeInProps {
   children: ReactNode;
@@ -8,36 +7,65 @@ interface FadeInProps {
   className?: string;
 }
 
+const OFFSETS = {
+  up: "translate3d(0, 28px, 0)",
+  down: "translate3d(0, -28px, 0)",
+  left: "translate3d(28px, 0, 0)",
+  right: "translate3d(-28px, 0, 0)",
+  none: "translate3d(0, 0, 0)",
+} as const;
+
 export function FadeIn({ children, delay = 0, direction = "up", className = "" }: FadeInProps) {
-  const shouldReduceMotion = useReducedMotion();
-  const directions = {
-    up: { y: 40, x: 0 },
-    down: { y: -40, x: 0 },
-    left: { x: 40, y: 0 },
-    right: { x: -40, y: 0 },
-    none: { x: 0, y: 0 },
-  };
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(() => {
+    if (typeof window === "undefined") return true;
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  });
+
+  useEffect(() => {
+    if (visible) return;
+    const node = ref.current;
+    if (!node || typeof IntersectionObserver === "undefined") {
+      setVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "0px 0px -60px 0px", threshold: 0.01 },
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [visible]);
+
+  const reduced =
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   return (
-    <motion.div
-      initial={{
-        opacity: shouldReduceMotion ? 1 : 0,
-        ...(shouldReduceMotion ? { x: 0, y: 0 } : directions[direction]),
-      }}
-      whileInView={{
-        opacity: 1,
-        x: 0,
-        y: 0,
-      }}
-      viewport={{ once: true, margin: "-100px" }}
-      transition={{
-        duration: shouldReduceMotion ? 0 : 0.55,
-        ease: "easeOut",
-        delay: shouldReduceMotion ? 0 : delay,
-      }}
+    <div
+      ref={ref}
       className={className}
+      style={
+        reduced
+          ? undefined
+          : {
+              opacity: visible ? 1 : 0,
+              transform: visible ? "translate3d(0, 0, 0)" : OFFSETS[direction],
+              transitionProperty: "opacity, transform",
+              transitionDuration: "520ms",
+              transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
+              transitionDelay: `${Math.round(delay * 1000)}ms`,
+            }
+      }
     >
       {children}
-    </motion.div>
+    </div>
   );
 }

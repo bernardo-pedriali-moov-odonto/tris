@@ -7,7 +7,7 @@ const protocolIcons = [Sparkles, Layers, Sun, Smile] as const;
 
 export function Treatments() {
   return (
-    <section id="protocols" className="bg-[#352015] px-5 py-24 text-[#f8f5ef] md:px-10 md:py-32">
+    <section id="protocols" className="bg-[#352015] px-5 py-24 text-[#f8f5ef] md:px-10 md:py-20 lg:py-24">
       <div className="mx-auto max-w-[1280px]">
         <FadeIn className="mb-12 flex flex-col justify-between gap-6 text-center md:flex-row md:items-end md:text-left">
           <div><span className="editorial-label !text-[#c5a16f]">{siteConfig.copy.protocolEyebrow}</span><h2 className="section-title mt-5 max-w-[650px]">{siteConfig.copy.protocolTitle} <em className="text-[#c5a16f]">{siteConfig.copy.protocolEmphasis}</em></h2></div>

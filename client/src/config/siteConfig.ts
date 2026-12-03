@@ -49,7 +49,7 @@ export const siteConfig = {
       "Dezembro tem amigo secreto, confraternização, ceia de Natal, Réveillon — e muita foto. Janeiro traz praia, viagem e mais fotos ainda. Em toda ceia, tem alguém que vira o rosto, foge da câmera e promete de novo: “ano que vem eu cuido de mim”.",
       "Academia, viajar mais, cuidar de mim. Em 2027, esse último item pode ser o primeiro a sair do papel."
     ],
-    specialistQuote: "Aqui nada começa pelo procedimento. Eu olho o seu rosto como um todo, escuto o que você quer e te mostro o que realmente é indicado. Tem vez que a melhor indicação é fazer menos.",
+    specialistQuote: "Aqui nada começa pelo procedimento. Eu olho seu rosto como um todo, escuto o que você quer e te mostro o que realmente é indicado. Muitas vezes a melhor indicação é fazer menos.",
     specialistQuoteAttribution: "Dr. Gabriel Lalla",
     testimonialsEyebrow: "Histórias reais",
     testimonialsTitle: "A experiência,",
@@ -119,9 +119,7 @@ export const siteConfig = {
   clinicGallery: [
     { title: "Arquitetura pensada para acolher desde a chegada", caption: "A experiência começa na chegada", src: "/images/clinica-fachada.jpg" },
     { title: "Ambiente Amplo e Design em Arcos", caption: "Privacidade, divisórias contemporâneas e iluminação acolhedora", src: "/images/clinica-sala-arcos.jpg" },
-    { title: "Vista para o Jardim de Inverno", caption: "Luz natural e contato visual com o verde durante o atendimento", src: "/images/clinica-jardim-inverno.jpg" },
-    { title: "Cadeira de Massagem e TV no Teto", caption: "Conforto para relaxar durante o atendimento", src: "/images/clinica-sala-harmonizacao.jpg" },
-    { title: "Menu Exclusivo e Detalhes de Acolhimento", caption: "Cuidado em cada detalhe", src: "/images/clinica-detalhe-acolhimento.jpg" }
+    { title: "Vista para o Jardim de Inverno", caption: "Luz natural e contato visual com o verde durante o atendimento", src: "/images/clinica-jardim-inverno.jpg" }
   ],
   featuredBeforeAfter: {
     frontBefore: "/images/antes-depois-frontal-antes.jpg",

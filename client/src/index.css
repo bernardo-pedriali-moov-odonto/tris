@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -114,7 +113,7 @@
     50% { opacity: .46; }
     100% { opacity: 0; offset-distance: 85%; }
   }
-  .light-border-frame { position: relative; isolation: isolate; overflow: hidden; padding: 1px; }
+  .light-border-frame { position: relative; isolation: isolate; overflow: hidden; padding: 1px; contain: layout style paint; }
   .light-border-frame::before {
     content: "";
     position: absolute;
@@ -127,15 +126,20 @@
     -webkit-mask-composite: xor;
     mask-composite: exclude;
     animation: border-beam 7s linear infinite;
+    animation-play-state: paused;
     opacity: .75;
     pointer-events: none;
   }
+  .light-border-frame[data-in-view="true"]::before { animation-play-state: running; }
   .light-border-frame:hover::before, .light-border-frame:focus-within::before { opacity: 1; }
   /* Rotate only the gradient, never the masked rectangle: the light stays on
      the one-pixel edge instead of sweeping diagonally across clinical photos. */
   @keyframes border-beam { to { --beam-angle: 360deg; } }
   .shimmer-button { position: relative; isolation: isolate; overflow: hidden; }
-  .shimmer-button > span { max-width: 100%; flex-wrap: nowrap; text-align: center; font-size: clamp(12px, 3.25vw, 14px); line-height: 1.35; }
+  .shimmer-button > span { max-width: 100%; flex-wrap: nowrap; text-align: center; font-size: clamp(12px, 3.25vw, 13px); line-height: 1.35; }
+  @media (min-width: 768px) {
+    .shimmer-button > span { font-size: 12px; }
+  }
   .shimmer-button svg { flex-shrink: 0; }
   @media (max-width: 767px) {
     .tris-page-shell .shimmer-button {
@@ -160,7 +164,12 @@
     mask-composite: exclude;
     pointer-events: none;
     animation: border-beam 7s linear infinite;
-    opacity: .82;
+    animation-play-state: paused;
+    opacity: .55;
+  }
+  .shimmer-button:hover::before, .shimmer-button:focus-visible::before {
+    animation-play-state: running;
+    opacity: .9;
   }
   .shimmer-button::after {
     content: "";
@@ -168,21 +177,22 @@
     z-index: 1;
     top: -50%;
     bottom: -50%;
-    left: -60%;
-    width: 35%;
+    left: 0;
+    width: 38%;
     pointer-events: none;
     background: linear-gradient(105deg, transparent, rgba(248,245,239,.35), transparent);
-    transform: skewX(-18deg);
+    transform: translate3d(-180%, 0, 0) skewX(-18deg);
     opacity: 0;
+    will-change: transform, opacity;
   }
   .shimmer-button:hover::after, .shimmer-button:focus-visible::after { opacity: 1; animation: light-sweep-hover 850ms ease-out both; }
   .shimmer-button.shimmer-loop::after { opacity: 0; animation: light-sweep 6s ease-in-out infinite; }
   .shimmer-button.shimmer-loop:hover::after, .shimmer-button.shimmer-loop:focus-visible::after { animation: light-sweep-hover 850ms ease-out both; }
-  @keyframes light-sweep { 0%, 78% { left: -60%; opacity: 0; } 82% { opacity: .9; } 100% { left: 130%; opacity: 0; } }
-  @keyframes light-sweep-hover { 0% { left: -60%; opacity: 0; } 15% { opacity: .9; } 100% { left: 130%; opacity: 0; } }
-  .seasonal-bokeh { position: absolute; width: 11px; height: 11px; border-radius: 999px; pointer-events: none; background: radial-gradient(circle, rgba(248,245,239,.68), rgba(197,161,111,.22) 35%, transparent 72%); filter: blur(5px); animation: bokeh-drift 11s ease-in-out infinite alternate; }
-  .seasonal-bokeh:nth-child(2n) { width: 18px; height: 18px; filter: blur(8px); animation-duration: 14s; }
-  .seasonal-bokeh:nth-child(3n) { width: 8px; height: 8px; filter: blur(3px); animation-duration: 9s; }
+  @keyframes light-sweep { 0%, 78% { transform: translate3d(-180%, 0, 0) skewX(-18deg); opacity: 0; } 82% { opacity: .9; } 100% { transform: translate3d(380%, 0, 0) skewX(-18deg); opacity: 0; } }
+  @keyframes light-sweep-hover { 0% { transform: translate3d(-180%, 0, 0) skewX(-18deg); opacity: 0; } 15% { opacity: .9; } 100% { transform: translate3d(380%, 0, 0) skewX(-18deg); opacity: 0; } }
+  .seasonal-bokeh { position: absolute; width: 20px; height: 20px; border-radius: 999px; pointer-events: none; background: radial-gradient(circle, rgba(248,245,239,.48) 0%, rgba(197,161,111,.16) 42%, transparent 72%); animation: bokeh-drift 11s ease-in-out infinite alternate; will-change: transform, opacity; }
+  .seasonal-bokeh:nth-child(2n) { width: 32px; height: 32px; animation-duration: 14s; }
+  .seasonal-bokeh:nth-child(3n) { width: 14px; height: 14px; animation-duration: 9s; }
   @keyframes bokeh-drift { from { opacity: .07; transform: translate3d(0, 6px, 0); } to { opacity: .18; transform: translate3d(8px, -10px, 0); } }
   .seasonal-badge { position: relative; isolation: isolate; }
   .seasonal-badge::before { content: ""; position: absolute; inset: 0; border: 1px solid rgba(197,161,111,.55); animation: badge-hairline 4s ease-in-out infinite; pointer-events: none; }
@@ -194,11 +204,9 @@
   .tris-page-shell > section > :not(.absolute), .tris-page-shell > footer > :not(.absolute) { position: relative; z-index: 2; }
   .tris-continuous-beam { position: absolute; z-index: 1; top: 0; left: 0; display: block; overflow: hidden; pointer-events: none; opacity: .76; }
   .tris-beam-halo { opacity: .11; }
-  .tris-beam-core { opacity: .78; animation: tris-beam-breathe 9s ease-in-out infinite; }
+  .tris-beam-core { opacity: .78; }
   .tris-beam-trace { opacity: .2; }
-  .tris-beam-highlight { opacity: .16; animation: tris-beam-travel 40s linear infinite; }
-  @keyframes tris-beam-travel { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-  @keyframes tris-beam-breathe { 0%, 100% { opacity: .64; } 50% { opacity: .88; } }
+  .tris-beam-highlight { opacity: .14; }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   }

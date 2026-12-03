@@ -14,7 +14,7 @@ function FrontComparison({ onOpen }: { onOpen: (image: LightboxImage) => void })
   const images = siteConfig.featuredBeforeAfter;
   return (
     <div>
-      <LightBorderFrame className="group relative aspect-[3/4] w-full touch-pan-y md:mx-auto md:max-w-[min(100%,calc((100svh-260px)*0.75))]" innerClassName="bg-[#e2ceb4]">
+      <LightBorderFrame className="group relative aspect-[3/4] w-full touch-pan-y md:mx-auto md:max-w-[min(100%,400px,calc((100svh-260px)*0.75))]" innerClassName="bg-[#e2ceb4]">
         <SmartImage src={images.frontAfter} label="Foto de resultado frontal, depois" alt="Paciente após o tratamento, vista frontal" className="absolute inset-0" imageClassName={images.frontAlignment.after} />
         <div className="absolute inset-y-0 left-0 overflow-hidden" style={{ width: `${position}%` }}>
           <div className="absolute inset-y-0 left-0 h-full" style={{ width: `${10000 / position}%` }}>
@@ -39,7 +39,7 @@ export function BeforeAfter() {
   const featured = siteConfig.featuredBeforeAfter;
   const whatsappHref = getWhatsAppHref("beforeAfter", "Quero avaliar o que é indicado para o meu rosto");
   return (
-    <section id="results" className="relative overflow-hidden bg-[#eadac4] px-5 py-24 text-[#352015] md:px-10 md:py-8 lg:py-9">
+    <section id="results" className="relative overflow-hidden bg-[#eadac4] px-5 py-24 text-[#352015] md:px-10 md:py-10 lg:py-12 xl:py-16">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(197,161,111,.14),transparent_55%)]" />
       <div className="relative z-10 mx-auto max-w-[1280px]">
         <FadeIn className="flex flex-col justify-between gap-8 text-center md:flex-row md:items-end md:gap-8 md:text-left">
@@ -50,7 +50,7 @@ export function BeforeAfter() {
           <FadeIn><FrontComparison onOpen={setSelected} /></FadeIn>
           <FadeIn delay={0.1} className="flex flex-col lg:grid lg:grid-cols-[minmax(0,280px)_1fr] lg:items-center lg:gap-8">
             <button type="button" onClick={() => setSelected({ src: featured.angle45, alt: "Comparação clínica em ângulo de 45 graus, antes acima e depois abaixo", title: "Detalhe em Ângulo 45°" })} aria-label="Ampliar comparação em ângulo de 45 graus" className="group block w-full text-center md:text-left">
-              <LightBorderFrame className="block w-full" innerClassName="relative aspect-[4/5] bg-[#e2ceb4]">
+              <LightBorderFrame className="block w-full" innerClassName="relative aspect-[3/4] bg-[#e2ceb4]">
                 <SmartImage src={featured.angle45} label="Comparativo clínico em ângulo de 45 graus" alt="Comparação em ângulo de 45 graus: antes na parte superior e depois na parte inferior" fit="contain" className="absolute inset-0" />
                 <span className="absolute bottom-0 left-0 right-0 flex items-center justify-center gap-3 bg-gradient-to-t from-[#352015]/90 to-transparent px-4 pb-4 pt-14 text-center text-xs uppercase tracking-[.1em] text-[#f8f5ef]">
                   <span>Detalhe em Ângulo 45° · Antes (topo) e Depois (base)</span><ArrowUpRight size={14} className="shrink-0 text-[#c5a16f] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
