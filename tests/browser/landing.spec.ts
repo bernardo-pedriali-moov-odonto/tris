@@ -121,7 +121,7 @@ test("updated header, treatment cards and minimal footer remain responsive", asy
 });
 
 test("comparison, lightboxes, complete gallery photos and deadline FAQ stay usable", async ({ page }) => {
-  const slider = page.getByRole("slider", { name: "Arraste para comparar as imagens antes e depois" });
+  const slider = page.getByRole("slider", { name: "Arraste para comparar as imagens antes e depois", exact: true });
   await slider.scrollIntoViewIfNeeded();
   // Measured pupil centers in the original 768×1024 reference previews.
   // Compare their displayed coordinates after uniform geometric registration.
@@ -153,7 +153,11 @@ test("comparison, lightboxes, complete gallery photos and deadline FAQ stay usab
   await slider.focus();
   await page.keyboard.press("ArrowRight");
   await expect(slider).toHaveValue("51");
-  await page.getByRole("button", { name: "Ampliar comparação em ângulo de 45 graus" }).click();
+  const profileSlider = page.getByRole("slider", { name: "Arraste para comparar o resultado de perfil antes e depois", exact: true });
+  await profileSlider.focus();
+  await page.keyboard.press("ArrowLeft");
+  await expect(profileSlider).toHaveValue("49");
+  await page.getByRole("button", { name: "Ampliar fotografia de perfil" }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
   await expect(page.getByRole("dialog").locator(".light-border-frame")).toHaveCount(1);
   await page.getByRole("button", { name: "Fechar", exact: true }).click();
